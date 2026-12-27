@@ -1,0 +1,87 @@
+# Menschenwerkstatt
+
+**Design people and their motion, and take them into your game.** Free program, free data, commercial use allowed.
+[Deutsche Fassung](README.de.md)
+
+![Eight people from the program](docs/bilder/gesichter.jpg)
+
+## What it does
+
+- **People:** age, sex, build, proportions, face, skin, eyes, hair, beard, clothes. By slider or by chance, one or a whole crowd in which nobody looks like the next.
+- **Heads from pictures:** one or more photo-like pictures of a face, for example invented ones from ChatGPT, become shape and skin of the head. [How to](docs/koepfe_aus_bildern.md)
+- **Expression:** 55 face shapes, 17 moods, lip movement from text in English and German, blinking, glances, breathing.
+- **Motion:** 132 recorded motions, a walk with free speed, length and character, layers for parts of the body, your own joint keys, hands and grips. Feet stay where they step.
+- **Export:** GLB, FBX, BVH and Godot `.res`, with up to four detail levels, baked textures and motions.
+- **Batch mode** for everything, without a window in the way.
+
+![Six people from head to toe](docs/bilder/koerper.jpg)
+![Walking](docs/bilder/gehen.jpg)
+![Expressions](docs/bilder/mimik.jpg)
+![The window](docs/bilder/fenster_bewegung.jpg)
+
+## How good is it?
+
+Reviews by an independent AI that did not know our goal gave **5.0 to 5.3 out of 10** in eight rounds, where 10 is the best of current big
+productions. Good enough for people in the background and at medium distance, not for long close-ups. Skin does best, hair and hands worst.
+All marks and the reasons are in [docs/noten.md](docs/noten.md) (German).
+
+## Start
+
+You need [Godot 4.8](https://godotengine.org/download) (standard version) and a graphics card with Vulkan. Tested on Windows 11 only.
+
+```
+godot --headless --path app --import     once, takes about a minute
+godot --path app
+```
+
+The language can be changed at the top right. People and motions are saved as small JSON files, heads from pictures take about half a megabyte.
+
+## Batch mode
+
+`menschen.cmd` on Windows, `./menschen.sh` elsewhere. The variable `GODOT` may name the program file of Godot.
+
+```
+menschen person  --out anna.json --seed 7 --sex 0 --age 30-40 --outfit casual --build athletic
+menschen photo   front.png left.png right.png --out karl.json --sex 1 --hair crop
+menschen export  anna.json --out anna.glb --levels 4 --motions walk_w,run_w,@walk:1.6
+menschen export  anna.json --out anna.res --format res --motions walk_w
+menschen crowd   --out crowd --count 12 --seed 3 --outfit work
+menschen picture anna.json --out anna.png --view half
+menschen list    motions
+menschen help
+```
+
+Ready examples are in [examples/](examples): three people, a greeting with walk, gesture and speech, and a job file. Try them with
+
+```
+cd examples
+../menschen.sh run jobs.json
+```
+
+On Windows: `..\menschen.cmd run jobs.json`
+
+## Into a game
+
+- **GLB:** drag into the project. One skeleton with 80 bones in Godot's humanoid names, meshes `Face_LOD0` … `Hair_LOD3`, 55 blend shapes on `Face_LOD0`.
+- **FBX:** made by a [Blender](https://www.blender.org) on your computer. Name it in the window or in the variable `BLENDER`.
+- **`.res`:** a person on a small rig with 54 bones. Copy `app/addons/menschen/game_rig.gd` and call `make(load("res://anna.res"))`.
+
+A person has about 100,000, 45,000, 18,000 and 8,000 triangles and takes 25 to 42 MB, 12 MB with small textures and without expressions.
+
+![Export loaded in a separate Godot project, three detail levels](docs/bilder/export_godot.jpg)
+
+## Tests
+
+```
+godot --headless --path app -s tests/run.gd
+```
+
+## Licences
+
+The code is under the [MIT licence](LICENSE). The data come from ICT-FaceKit (MIT), MakeHuman (CC0), Quaternius (CC0), ACCAD (CC BY 3.0) and MediaPipe (Apache 2.0).
+**If you use exports, name what [SOURCES.md](SOURCES.md) asks for:** the MIT notice of the head model, and one line when you use motions from ACCAD.
+No real person is built in. For heads from pictures please use only invented people, yourself, or people who agreed.
+
+## More
+
+[Design](docs/entwurf.md), [research with sources](docs/recherche), [list of motions](docs/bewegungen.md) and [how the data are built](pipeline/README.md). Most of it is in German.

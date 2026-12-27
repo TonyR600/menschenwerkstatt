@@ -1,0 +1,4279 @@
+{
+ "meta": {
+  "thema": "Gesicht: Maße, Mimik, Sprache, Blick",
+  "sprache": "de",
+  "stand": "2026-12-27",
+  "einheiten": "mm, Grad, Sekunden, sofern nicht anders angegeben; Gewichte 0 bis 1",
+  "pruefstufen": {
+   "geprueft": "Zahl in der geöffneten Quelle gesehen (bei manchen nur in der Zusammenfassung)",
+   "berechnet": "aus geprüften Daten selbst berechnet",
+   "eigener_startwert": "von uns gesetzt, keine Messung, muss am Bild abgestimmt werden",
+   "nicht_geprueft": "Zahl nur aus Suchauszug oder Fachwissen"
+  }
+ },
+ "quellen": {
+  "niosh": {
+   "titel": "NIOSH Anthropometric Data and ISO Digital Headforms, Datensatz RD-10130-2020-0 (Rohdaten, 3997 Personen, Erhebung 2003)",
+   "url": "https://data.cdc.gov/dataset/c2hx-eeis",
+   "status": "geoeffnet"
+  },
+  "zhuang2010": {
+   "titel": "Zhuang u. a. 2010, Facial Anthropometric Differences among Gender, Ethnicity, and Age Groups",
+   "url": "https://stacks.cdc.gov/view/cdc/187926",
+   "status": "geoeffnet"
+  },
+  "du2008": {
+   "titel": "Du u. a. 2008, Head-and-Face Anthropometric Survey of Chinese Workers",
+   "url": "https://stacks.cdc.gov/view/cdc/189638",
+   "status": "geoeffnet"
+  },
+  "fang2011": {
+   "titel": "Fang, Clapham, Chung 2011, Interethnic variability in facial dimensions (Variationskoeffizienten aus 27 Gruppen)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3074358/",
+   "status": "geoeffnet"
+  },
+  "periokular": {
+   "titel": "Normative periocular anthropometric measurements, 760 Augen, Australien",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10371930/",
+   "status": "geoeffnet"
+  },
+  "hwang2012": {
+   "titel": "Hwang u. a. 2012, 3D-Weichteilasymmetrie, 48 Personen",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3481973/",
+   "status": "geoeffnet"
+  },
+  "asym_ct": {
+   "titel": "Fluctuating asymmetry of the normal facial skeleton, 54 CT-Modelle",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5845815/",
+   "status": "geoeffnet"
+  },
+  "facs_wiki": {
+   "titel": "Wikipedia: Facial Action Coding System (AU-Liste, Muskeln, EMFACS-Tabelle)",
+   "url": "https://en.wikipedia.org/wiki/Facial_Action_Coding_System",
+   "status": "geoeffnet"
+  },
+  "srinivasan2018": {
+   "titel": "Srinivasan und Martinez 2018, Cross-Cultural and Cultural-Specific Production of Facial Expressions",
+   "url": "https://arxiv.org/abs/1808.04399",
+   "status": "geoeffnet"
+  },
+  "arkit": {
+   "titel": "Apple ARKit, ARFaceAnchor.BlendShapeLocation",
+   "url": "https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation",
+   "status": "geoeffnet"
+  },
+  "ict": {
+   "titel": "ICT-FaceKit README (Zuordnung AU zu Formen) und LICENSE (MIT)",
+   "url": "https://github.com/ICT-VGL/ICT-FaceKit",
+   "status": "geoeffnet"
+  },
+  "oculus": {
+   "titel": "Meta/Oculus Viseme Reference (15 Viseme)",
+   "url": "https://developers.meta.com/horizon/documentation/unity/audio-ovrlipsync-viseme-reference/",
+   "status": "nur Suchauszug"
+  },
+  "talkinghead": {
+   "titel": "TalkingHead, build-visemes-from-arkit.py und lipsync-de.mjs (MIT)",
+   "url": "https://github.com/met4citizen/TalkingHead",
+   "status": "geoeffnet"
+  },
+  "chandra2009": {
+   "titel": "Chandrasekaran u. a. 2009, The natural statistics of audiovisual speech",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2700967/",
+   "status": "geoeffnet"
+  },
+  "elevenlabs": {
+   "titel": "ElevenLabs API, text-to-speech with-timestamps",
+   "url": "https://elevenlabs.io/docs/api-reference/text-to-speech/convert-with-timestamps",
+   "status": "geoeffnet"
+  },
+  "schmidt2006": {
+   "titel": "Schmidt u. a. 2006, Movement Differences between Deliberate and Spontaneous Facial Expressions",
+   "url": "https://sites.pitt.edu/~kschmidt/schmidt06DS.pdf",
+   "status": "geoeffnet"
+  },
+  "schmidt2009": {
+   "titel": "Schmidt, Bhattacharya, Denlinger 2009, Lächeln und Brauenheben, gestellt und spontan",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2843933/",
+   "status": "geoeffnet"
+  },
+  "bekerman2014": {
+   "titel": "Bekerman u. a. 2014, Variations in eyeball diameters of the healthy adults (250 CT)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4238270/",
+   "status": "geoeffnet"
+  },
+  "ruefer2005": {
+   "titel": "Rüfer u. a. 2005, White-to-white corneal diameter (390 Personen, Zusammenfassung)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15778595/",
+   "status": "geoeffnet"
+  },
+  "pupille": {
+   "titel": "Watson/Yellott 2012 und Stanley/Davies 1995, Formeln abgedruckt in einer offenen Arbeit",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7335057/",
+   "status": "geoeffnet"
+  },
+  "kwon2013": {
+   "titel": "Kwon u. a. 2013, High-speed camera characterization of voluntary eye blinking",
+   "url": "https://discovery.ucl.ac.uk/id/eprint/1396599/",
+   "status": "geoeffnet"
+  },
+  "sforza2008": {
+   "titel": "Sforza u. a. 2008, Spontaneous blinking in healthy persons (Zusammenfassung)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/18565090/",
+   "status": "geoeffnet"
+  },
+  "bentivoglio1997": {
+   "titel": "Bentivoglio u. a. 1997, Analysis of blink rate patterns (Zusammenfassung)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/9399231/",
+   "status": "geoeffnet"
+  },
+  "wouters2001": {
+   "titel": "Wouters u. a. 2001, Upper Eyelid Motility in Blepharoptosis and in the Aging Eyelid",
+   "url": "https://repub.eur.nl/pub/9595",
+   "status": "geoeffnet"
+  },
+  "duchowski2017": {
+   "titel": "Duchowski u. a. 2017, Inverse-Linear Logistic Model of the Main Sequence",
+   "url": "https://bop.unibe.ch/JEMR/article/view/3603",
+   "status": "geoeffnet"
+  },
+  "collewijn1988": {
+   "titel": "Collewijn u. a. 1988, Binocular co-ordination of human horizontal saccades (Zusammenfassung)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/3253429/",
+   "status": "geoeffnet"
+  },
+  "mikrosakkaden": {
+   "titel": "Übersichtsarbeit zu Fixationsbewegungen",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3522523/",
+   "status": "geoeffnet"
+  },
+  "stahl1999": {
+   "titel": "Stahl 1999, Amplitude of human head movements associated with horizontal saccades (Zusammenfassung)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/10333006/",
+   "status": "geoeffnet"
+  },
+  "erkelens1989": {
+   "titel": "Erkelens u. a. 1989, Ocular vergence under natural conditions II (Zusammenfassung)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/2567520/",
+   "status": "geoeffnet"
+  },
+  "rogers2018": {
+   "titel": "Rogers u. a. 2018, Dual eye tracking during social interaction",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5844880/",
+   "status": "geoeffnet"
+  },
+  "ho2015": {
+   "titel": "Ho, Foulsham, Kingstone 2015, Speaking and Listening with the Eyes",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4550266/",
+   "status": "geoeffnet"
+  },
+  "jimenez2010": {
+   "titel": "Jimenez u. a. 2010, A Practical Appearance Model for Dynamic Facial Color",
+   "url": "https://www.iryoku.com/skincolor/",
+   "status": "geoeffnet"
+  },
+  "pbrt": {
+   "titel": "Pharr, Jakob, Humphreys: Physically Based Rendering 4, Scattering from Hair",
+   "url": "https://pbr-book.org/4ed/Reflection_Models/Scattering_from_Hair",
+   "status": "geoeffnet"
+  }
+ },
+ "gesichtsmasse": {
+  "quelle": [
+   "niosh",
+   "du2008"
+  ],
+  "pruefung": "berechnet (NIOSH, ungewichtet aus Rohdaten); geprueft (China, SD-Spalten der PDF-Tabelle waren verschoben und wurden der Reihe nach zugeordnet, Lippe, Gesichtsbreite, Gesichtslänge, Kiefer und Nasenvorsprung stimmen mit Tabelle 7 derselben Arbeit überein)",
+  "hinweis": "Gruppennamen stammen aus der Erhebung in den USA und sind grob. Sie dienen als Startbereiche, nie als Zwang. \"andere\" ist eine Restgruppe.",
+  "stichprobe": {
+   "mann_alle": 2543,
+   "mann_weiss": 1367,
+   "mann_schwarz": 634,
+   "mann_hispanisch": 412,
+   "mann_andere": 130,
+   "mann_alter_18_29": 551,
+   "mann_alter_30_44": 1095,
+   "mann_alter_45_66": 897,
+   "frau_alle": 1454,
+   "frau_weiss": 519,
+   "frau_schwarz": 589,
+   "frau_hispanisch": 126,
+   "frau_andere": 220,
+   "frau_alter_18_29": 307,
+   "frau_alter_30_44": 508,
+   "frau_alter_45_66": 639,
+   "mann_china": 2026,
+   "frau_china": 974
+  },
+  "masse": {
+   "kopfumfang": {
+    "bezeichnung": "Kopfumfang",
+    "niosh_feld": "HEADCIRC",
+    "mittel_sd": {
+     "mann_alle": {
+      "mittel": 576.1,
+      "sd": 17.5
+     },
+     "mann_weiss": {
+      "mittel": 576.6,
+      "sd": 16.7
+     },
+     "mann_schwarz": {
+      "mittel": 580.2,
+      "sd": 18.9
+     },
+     "mann_hispanisch": {
+      "mittel": 569.5,
+      "sd": 16.4
+     },
+     "mann_andere": {
+      "mittel": 571.5,
+      "sd": 16.2
+     },
+     "mann_alter_18_29": {
+      "mittel": 572.8,
+      "sd": 17.5
+     },
+     "mann_alter_30_44": {
+      "mittel": 576.4,
+      "sd": 17.6
+     },
+     "mann_alter_45_66": {
+      "mittel": 577.7,
+      "sd": 17.3
+     },
+     "frau_alle": {
+      "mittel": 558.7,
+      "sd": 20.7
+     },
+     "frau_weiss": {
+      "mittel": 553.1,
+      "sd": 16.1
+     },
+     "frau_schwarz": {
+      "mittel": 567.9,
+      "sd": 22.1
+     },
+     "frau_hispanisch": {
+      "mittel": 554.0,
+      "sd": 18.8
+     },
+     "frau_andere": {
+      "mittel": 550.2,
+      "sd": 17.8
+     },
+     "frau_alter_18_29": {
+      "mittel": 556.3,
+      "sd": 19.0
+     },
+     "frau_alter_30_44": {
+      "mittel": 558.8,
+      "sd": 19.3
+     },
+     "frau_alter_45_66": {
+      "mittel": 559.9,
+      "sd": 22.3
+     },
+     "mann_china": {
+      "mittel": 567.0,
+      "sd": 13.6
+     },
+     "frau_china": {
+      "mittel": 546.2,
+      "sd": 17.2
+     }
+    }
+   },
+   "kopfbreite": {
+    "bezeichnung": "Kopfbreite",
+    "niosh_feld": "HEADBR",
+    "mittel_sd": {
+     "mann_alle": {
+      "mittel": 153.1,
+      "sd": 6.0
+     },
+     "mann_weiss": {
+      "mittel": 152.8,
+      "sd": 5.8
+     },
+     "mann_schwarz": {
+      "mittel": 153.3,
+      "sd": 6.1
+     },
+     "mann_hispanisch": {
+      "mittel": 153.6,
+      "sd": 6.0
+     },
+     "mann_andere": {
+      "mittel": 154.0,
+      "sd": 6.5
+     },
+     "mann_alter_18_29": {
+      "mittel": 152.1,
+      "sd": 6.0
+     },
+     "mann_alter_30_44": {
+      "mittel": 152.8,
+      "sd": 5.8
+     },
+     "mann_alter_45_66": {
+      "mittel": 154.1,
+      "sd": 6.0
+     },
+     "frau_alle": {
+      "mittel": 147.0,
+      "sd": 5.8
+     },
+     "frau_weiss": {
+      "mittel": 146.5,
+      "sd": 5.5
+     },
+     "frau_schwarz": {
+      "mittel": 146.7,
+      "sd": 5.7
+     },
+     "frau_hispanisch": {
+      "mittel": 146.8,
+      "sd": 5.5
+     },
+     "frau_andere": {
+      "mittel": 149.1,
+      "sd": 6.3
+     },
+     "frau_alter_18_29": {
+      "mittel": 146.8,
+      "sd": 5.2
+     },
+     "frau_alter_30_44": {
+      "mittel": 146.5,
+      "sd": 5.7
+     },
+     "frau_alter_45_66": {
+      "mittel": 147.5,
+      "sd": 6.0
+     },
+     "mann_china": {
+      "mittel": 157.2,
+      "sd": 5.3
+     },
+     "frau_china": {
+      "mittel": 150.5,
+      "sd": 7.1
+     }
+    }
+   },
+   "kopflaenge": {
+    "bezeichnung": "Kopflänge (Stirn bis Hinterkopf)",
+    "niosh_feld": "HEADLTH",
+    "mittel_sd": {
+     "mann_alle": {
+      "mittel": 197.4,
+      "sd": 7.5
+     },
+     "mann_weiss": {
+      "mittel": 198.1,
+      "sd": 7.1
+     },
+     "mann_schwarz": {
+      "mittel": 199.1,
+      "sd": 7.2
+     },
+     "mann_hispanisch": {
+      "mittel": 193.2,
+      "sd": 7.5
+     },
+     "mann_andere": {
+      "mittel": 193.7,
+      "sd": 7.6
+     },
+     "mann_alter_18_29": {
+      "mittel": 196.3,
+      "sd": 7.8
+     },
+     "mann_alter_30_44": {
+      "mittel": 197.8,
+      "sd": 7.4
+     },
+     "mann_alter_45_66": {
+      "mittel": 197.5,
+      "sd": 7.5
+     },
+     "frau_alle": {
+      "mittel": 187.6,
+      "sd": 7.6
+     },
+     "frau_weiss": {
+      "mittel": 188.3,
+      "sd": 6.8
+     },
+     "frau_schwarz": {
+      "mittel": 190.0,
+      "sd": 6.9
+     },
+     "frau_hispanisch": {
+      "mittel": 184.7,
+      "sd": 7.0
+     },
+     "frau_andere": {
+      "mittel": 181.1,
+      "sd": 7.3
+     },
+     "frau_alter_18_29": {
+      "mittel": 187.5,
+      "sd": 7.7
+     },
+     "frau_alter_30_44": {
+      "mittel": 187.5,
+      "sd": 7.3
+     },
+     "frau_alter_45_66": {
+      "mittel": 187.6,
+      "sd": 7.8
+     },
+     "mann_china": {
+      "mittel": 185.7,
+      "sd": 5.8
+     },
+     "frau_china": {
+      "mittel": 176.7,
+      "sd": 7.5
+     }
+    }
+   },
+   "stirnbreite_min": {
+    "bezeichnung": "Kleinste Stirnbreite",
+    "niosh_feld": "MINFRBR",
+    "mittel_sd": {
+     "mann_alle": {
+      "mittel": 105.7,
+      "sd": 5.8
+     },
+     "mann_weiss": {
+      "mittel": 105.5,
+      "sd": 5.6
+     },
+     "mann_schwarz": {
+      "mittel": 106.6,
+      "sd": 5.8
+     },
+     "mann_hispanisch": {
+      "mittel": 105.1,
+      "sd": 6.1
+     },
+     "mann_andere": {
+      "mittel": 104.8,
+      "sd": 5.7
+     },
+     "mann_alter_18_29": {
+      "mittel": 104.4,
+      "sd": 6.0
+     },
+     "mann_alter_30_44": {
+      "mittel": 105.3,
+      "sd": 5.7
+     },
+     "mann_alter_45_66": {
+      "mittel": 106.9,
+      "sd": 5.6
+     },
+     "frau_alle": {
+      "mittel": 103.2,
+      "sd": 5.5
+     },
+     "frau_weiss": {
+      "mittel": 102.9,
+      "sd": 5.3
+     },
+     "frau_schwarz": {
+      "mittel": 104.7,
+      "sd": 5.4
+     },
+     "frau_hispanisch": {
+      "mittel": 102.4,
+      "sd": 5.2
+     },
+     "frau_andere": {
+      "mittel": 100.7,
+      "sd": 5.5
+     },
+     "frau_alter_18_29": {
+      "mittel": 102.8,
+      "sd": 5.4
+     },
+     "frau_alter_30_44": {
+      "mittel": 103.3,
+      "sd": 5.6
+     },
+     "frau_alter_45_66": {
+      "mittel": 103.4,
+      "sd": 5.5
+     },
+     "mann_china": {
+      "mittel": 108.7,
+      "sd": 5.1
+     },
+     "frau_china": {
+      "mittel": 106.6,
+      "sd": 7.5
+     }
+    }
+   },
+   "stirnbreite_max": {
+    "bezeichnung": "Größte Stirnbreite",
+    "niosh_feld": "MAXFRBR",
+    "mittel_sd": {
+     "mann_alle": {
+      "mittel": 112.7,
+      "sd": 5.6
+     },
+     "mann_weiss": {
+      "mittel": 111.9,
+      "sd": 5.4
+     },
+     "mann_schwarz": {
+      "mittel": 114.5,
+      "sd": 5.4
+     },
+     "mann_hispanisch": {
+      "mittel": 112.9,
+      "sd": 5.9
+     },
+     "mann_andere": {
+      "mittel": 112.1,
+      "sd": 5.5
+     },
+     "mann_alter_18_29": {
+      "mittel": 111.8,
+      "sd": 5.9
+     },
+     "mann_alter_30_44": {
+      "mittel": 112.5,
+      "sd": 5.4
+     },
+     "mann_alter_45_66": {
+      "mittel": 113.5,
+      "sd": 5.4
+     },
+     "frau_alle": {
+      "mittel": 109.5,
+      "sd": 5.5
+     },
+     "frau_weiss": {
+      "mittel": 108.0,
+      "sd": 5.1
+     },
+     "frau_schwarz": {
+      "mittel": 111.6,
+      "sd": 5.3
+     },
+     "frau_hispanisch": {
+      "mittel": 109.0,
+      "sd": 5.0
+     },
+     "frau_andere": {
+      "mittel": 108.1,
+      "sd": 5.3
+     },
+     "frau_alter_18_29": {
+      "mittel": 108.7,
+      "sd": 5.5
+     },
+     "frau_alter_30_44": {
+      "mittel": 109.6,
+      "sd": 5.6
+     },
+     "frau_alter_45_66": {
+      "mittel": 109.9,
+      "sd": 5.3
+     },
+     "mann_china": {
+      "mittel": 120.6,
+      "sd": 5.7
+     },
+     "frau_china": {
+      "mittel": 116.9,
+      "sd": 7.5
+     }
+    }
+   },
+   "gesichtsbreite": {
+    "bezeichnung": "Gesichtsbreite (Jochbein zu Jochbein)",
+    "niosh_feld": "BIZYGOBR",
+    "mittel_sd": {
+     "mann_alle": {
+      "mittel": 143.9,
+      "sd": 6.9
+     },
+     "mann_weiss": {
+      "mittel": 142.9,
+      "sd": 6.7
+     },
+     "mann_schwarz": {
+      "mittel": 144.6,
+      "sd": 6.8
+     },
+     "mann_hispanisch": {
+      "mittel": 145.7,
+      "sd": 6.9
+     },
+     "mann_andere": {
+      "mittel": 144.7,
+      "sd": 7.1
+     },
+     "mann_alter_18_29": {
+      "mittel": 142.5,
+      "sd": 7.3
+     },
+     "mann_alter_30_44": {
+      "mittel": 143.4,
+      "sd": 6.6
+     },
+     "mann_alter_45_66": {
+      "mittel": 145.4,
+      "sd": 6.5
+     },
+     "frau_alle": {
+      "mittel": 136.2,
+      "sd": 6.5
+     },
+     "frau_weiss": {
+      "mittel": 133.8,
+      "sd": 6.2
+     },
+     "frau_schwarz": {
+      "mittel": 137.5,
+      "sd": 6.2
+     },
+     "frau_hispanisch": {
+      "mittel": 137.7,
+      "sd": 6.5
+     },
+     "frau_andere": {
+      "mittel": 137.8,
+      "sd": 6.4
+     },
+     "frau_alter_18_29": {
+      "mittel": 135.0,
+      "sd": 6.4
+     },
+     "frau_alter_30_44": {
+      "mittel": 136.2,
+      "sd": 6.8
+     },
+     "frau_alter_45_66": {
+      "mittel": 136.9,
+      "sd": 6.3
+     },
+     "mann_china": {
+      "mittel": 147.5,
+      "sd": 4.7
+     },
+     "frau_china": {
+      "mittel": 139.9,
+      "sd": 6.3
+     }
+    }
+   },
+   "kieferbreite": {
+    "bezeichnung": "Kieferbreite (Kieferwinkel zu Kieferwinkel)",
+    "niosh_feld": "BIGONLBR",
+    "mittel_sd": {
+     "mann_alle": {
+      "mittel": 120.7,
+      "sd": 10.7
+     },
+     "mann_weiss": {
+      "mittel": 119.9,
+      "sd": 10.0
+     },
+     "mann_schwarz": {
+      "mittel": 120.8,
+      "sd": 11.4
+     },
+     "mann_hispanisch": {
+      "mittel": 123.5,
+      "sd": 11.7
+     },
+     "mann_andere": {
+      "mittel": 120.0,
+      "sd": 9.8
+     },
+     "mann_alter_18_29": {
+      "mittel": 118.9,
+      "sd": 10.5
+     },
+     "mann_alter_30_44": {
+      "mittel": 120.4,
+      "sd": 10.7
+     },
+     "mann_alter_45_66": {
+      "mittel": 122.2,
+      "sd": 10.7
+     },
+     "frau_alle": {
+      "mittel": 111.6,
+      "sd": 9.3
+     },
+     "frau_weiss": {
+      "mittel": 108.5,
+      "sd": 8.2
+     },
+     "frau_schwarz": {
+      "mittel": 113.8,
+      "sd": 9.3
+     },
+     "frau_hispanisch": {
+      "mittel": 113.6,
+      "sd": 10.7
+     },
+     "frau_andere": {
+      "mittel": 112.4,
+      "sd": 8.5
+     },
+     "frau_alter_18_29": {
+      "mittel": 108.7,
+      "sd": 7.9
+     },
+     "frau_alter_30_44": {
+      "mittel": 111.6,
+      "sd": 9.8
+     },
+     "frau_alter_45_66": {
+      "mittel": 113.1,
+      "sd": 9.1
+     },
+     "mann_china": {
+      "mittel": 119.0,
+      "sd": 8.5
+     },
+     "frau_china": {
+      "mittel": 114.2,
+      "sd": 10.6
+     }
+    }
+   },
+   "nasenwurzelbreite": {
+    "bezeichnung": "Breite der Nasenwurzel",
+    "niosh_feld": "NROOTBR",
+    "mittel_sd": {
+     "mann_alle": {
+      "mittel": 16.7,
+      "sd": 2.3
+     },
+     "mann_weiss": {
+      "mittel": 16.5,
+      "sd": 2.2
+     },
+     "mann_schwarz": {
+      "mittel": 17.3,
+      "sd": 2.4
+     },
+     "mann_hispanisch": {
+      "mittel": 16.5,
+      "sd": 2.3
+     },
+     "mann_andere": {
+      "mittel": 16.1,
+      "sd": 2.2
+     },
+     "mann_alter_18_29": {
+      "mittel": 16.7,
+      "sd": 2.4
+     },
+     "mann_alter_30_44": {
+      "mittel": 16.6,
+      "sd": 2.2
+     },
+     "mann_alter_45_66": {
+      "mittel": 16.7,
+      "sd": 2.3
+     },
+     "frau_alle": {
+      "mittel": 16.6,
+      "sd": 2.0
+     },
+     "frau_weiss": {
+      "mittel": 16.1,
+      "sd": 2.0
+     },
+     "frau_schwarz": {
+      "mittel": 17.2,
+      "sd": 2.1
+     },
+     "frau_hispanisch": {
+      "mittel": 16.4,
+      "sd": 2.0
+     },
+     "frau_andere": {
+      "mittel": 16.5,
+      "sd": 1.7
+     },
+     "frau_alter_18_29": {
+      "mittel": 16.5,
+      "sd": 1.9
+     },
+     "frau_alter_30_44": {
+      "mittel": 16.6,
+      "sd": 2.1
+     },
+     "frau_alter_45_66": {
+      "mittel": 16.7,
+      "sd": 2.1
+     },
+     "mann_china": {
+      "mittel": 18.3,
+      "sd": 1.9
+     },
+     "frau_china": {
+      "mittel": 17.3,
+      "sd": 2.2
+     }
+    }
+   },
+   "nasenbreite": {
+    "bezeichnung": "Nasenbreite",
+    "niosh_feld": "NOSEBR",
+    "mittel_sd": {
+     "mann_alle": {
+      "mittel": 37.8,
+      "sd": 4.8
+     },
+     "mann_weiss": {
+      "mittel": 35.3,
+      "sd": 3.2
+     },
+     "mann_schwarz": {
+      "mittel": 43.4,
+      "sd": 3.9
+     },
+     "mann_hispanisch": {
+      "mittel": 37.4,
+      "sd": 3.3
+     },
+     "mann_andere": {
+      "mittel": 38.3,
+      "sd": 4.1
+     },
+     "mann_alter_18_29": {
+      "mittel": 36.4,
+      "sd": 4.1
+     },
+     "mann_alter_30_44": {
+      "mittel": 37.3,
+      "sd": 4.7
+     },
+     "mann_alter_45_66": {
+      "mittel": 39.4,
+      "sd": 5.0
+     },
+     "frau_alle": {
+      "mittel": 35.8,
+      "sd": 4.9
+     },
+     "frau_weiss": {
+      "mittel": 31.6,
+      "sd": 2.6
+     },
+     "frau_schwarz": {
+      "mittel": 40.1,
+      "sd": 3.5
+     },
+     "frau_hispanisch": {
+      "mittel": 34.8,
+      "sd": 3.3
+     },
+     "frau_andere": {
+      "mittel": 35.0,
+      "sd": 3.5
+     },
+     "frau_alter_18_29": {
+      "mittel": 33.1,
+      "sd": 3.9
+     },
+     "frau_alter_30_44": {
+      "mittel": 35.3,
+      "sd": 4.8
+     },
+     "frau_alter_45_66": {
+      "mittel": 37.6,
+      "sd": 4.8
+     },
+     "mann_china": {
+      "mittel": 39.2,
+      "sd": 2.4
+     },
+     "frau_china": {
+      "mittel": 36.1,
+      "sd": 3.1
+     }
+    }
+   },
+   "mundbreite": {
+    "bezeichnung": "Mundbreite",
+    "niosh_feld": "LIPLTH",
+    "mittel_sd": {
+     "mann_alle": {
+      "mittel": 51.7,
+      "sd": 4.3
+     },
+     "mann_weiss": {
+      "mittel": 50.7,
+      "sd": 4.0
+     },
+     "mann_schwarz": {
+      "mittel": 54.4,
+      "sd": 3.9
+     },
+     "mann_hispanisch": {
+      "mittel": 51.1,
+      "sd": 3.8
+     },
+     "mann_andere": {
+      "mittel": 50.6,
+      "sd": 4.5
+     },
+     "mann_alter_18_29": {
+      "mittel": 49.9,
+      "sd": 4.0
+     },
+     "mann_alter_30_44": {
+      "mittel": 51.5,
+      "sd": 4.1
+     },
+     "mann_alter_45_66": {
+      "mittel": 52.9,
+      "sd": 4.2
+     },
+     "frau_alle": {
+      "mittel": 49.2,
+      "sd": 4.5
+     },
+     "frau_weiss": {
+      "mittel": 47.1,
+      "sd": 3.5
+     },
+     "frau_schwarz": {
+      "mittel": 51.9,
+      "sd": 3.9
+     },
+     "frau_hispanisch": {
+      "mittel": 49.1,
+      "sd": 3.9
+     },
+     "frau_andere": {
+      "mittel": 46.8,
+      "sd": 4.2
+     },
+     "frau_alter_18_29": {
+      "mittel": 46.7,
+      "sd": 3.8
+     },
+     "frau_alter_30_44": {
+      "mittel": 49.2,
+      "sd": 4.3
+     },
+     "frau_alter_45_66": {
+      "mittel": 50.3,
+      "sd": 4.4
+     },
+     "mann_china": {
+      "mittel": 52.2,
+      "sd": 3.4
+     },
+     "frau_china": {
+      "mittel": 49.8,
+      "sd": 4.6
+     }
+    }
+   },
+   "nasenlaenge": {
+    "bezeichnung": "Nasenlänge (Sellion bis Subnasale)",
+    "niosh_feld": "SUBNASAL",
+    "mittel_sd": {
+     "mann_alle": {
+      "mittel": 51.9,
+      "sd": 4.1
+     },
+     "mann_weiss": {
+      "mittel": 52.3,
+      "sd": 4.0
+     },
+     "mann_schwarz": {
+      "mittel": 50.8,
+      "sd": 4.1
+     },
+     "mann_hispanisch": {
+      "mittel": 52.3,
+      "sd": 3.9
+     },
+     "mann_andere": {
+      "mittel": 51.3,
+      "sd": 4.4
+     },
+     "mann_alter_18_29": {
+      "mittel": 50.7,
+      "sd": 3.9
+     },
+     "mann_alter_30_44": {
+      "mittel": 51.8,
+      "sd": 4.1
+     },
+     "mann_alter_45_66": {
+      "mittel": 52.7,
+      "sd": 4.1
+     },
+     "frau_alle": {
+      "mittel": 47.7,
+      "sd": 3.8
+     },
+     "frau_weiss": {
+      "mittel": 48.6,
+      "sd": 3.7
+     },
+     "frau_schwarz": {
+      "mittel": 47.4,
+      "sd": 3.7
+     },
+     "frau_hispanisch": {
+      "mittel": 48.2,
+      "sd": 4.1
+     },
+     "frau_andere": {
+      "mittel": 46.2,
+      "sd": 3.7
+     },
+     "frau_alter_18_29": {
+      "mittel": 47.3,
+      "sd": 3.9
+     },
+     "frau_alter_30_44": {
+      "mittel": 47.4,
+      "sd": 3.8
+     },
+     "frau_alter_45_66": {
+      "mittel": 48.1,
+      "sd": 3.8
+     },
+     "mann_china": {
+      "mittel": 50.7,
+      "sd": 2.9
+     },
+     "frau_china": {
+      "mittel": 47.3,
+      "sd": 3.9
+     }
+    }
+   },
+   "gesichtslaenge": {
+    "bezeichnung": "Gesichtslänge (Sellion bis Kinn)",
+    "niosh_feld": "MENSELL",
+    "mittel_sd": {
+     "mann_alle": {
+      "mittel": 123.2,
+      "sd": 7.2
+     },
+     "mann_weiss": {
+      "mittel": 122.6,
+      "sd": 6.9
+     },
+     "mann_schwarz": {
+      "mittel": 125.4,
+      "sd": 7.3
+     },
+     "mann_hispanisch": {
+      "mittel": 122.6,
+      "sd": 6.9
+     },
+     "mann_andere": {
+      "mittel": 120.8,
+      "sd": 7.3
+     },
+     "mann_alter_18_29": {
+      "mittel": 120.9,
+      "sd": 6.7
+     },
+     "mann_alter_30_44": {
+      "mittel": 123.2,
+      "sd": 6.9
+     },
+     "mann_alter_45_66": {
+      "mittel": 124.6,
+      "sd": 7.4
+     },
+     "frau_alle": {
+      "mittel": 114.2,
+      "sd": 6.5
+     },
+     "frau_weiss": {
+      "mittel": 113.0,
+      "sd": 5.8
+     },
+     "frau_schwarz": {
+      "mittel": 116.5,
+      "sd": 6.4
+     },
+     "frau_hispanisch": {
+      "mittel": 114.5,
+      "sd": 6.3
+     },
+     "frau_andere": {
+      "mittel": 110.8,
+      "sd": 6.1
+     },
+     "frau_alter_18_29": {
+      "mittel": 112.9,
+      "sd": 6.2
+     },
+     "frau_alter_30_44": {
+      "mittel": 114.2,
+      "sd": 6.3
+     },
+     "frau_alter_45_66": {
+      "mittel": 114.9,
+      "sd": 6.6
+     },
+     "mann_china": {
+      "mittel": 117.3,
+      "sd": 5.6
+     },
+     "frau_china": {
+      "mittel": 110.3,
+      "sd": 7.2
+     }
+    }
+   },
+   "nasenvorsprung": {
+    "bezeichnung": "Nasenvorsprung",
+    "niosh_feld": "NOSEPRO",
+    "mittel_sd": {
+     "mann_alle": {
+      "mittel": 20.8,
+      "sd": 2.7
+     },
+     "mann_weiss": {
+      "mittel": 21.7,
+      "sd": 2.6
+     },
+     "mann_schwarz": {
+      "mittel": 19.3,
+      "sd": 2.4
+     },
+     "mann_hispanisch": {
+      "mittel": 20.3,
+      "sd": 2.5
+     },
+     "mann_andere": {
+      "mittel": 20.0,
+      "sd": 2.8
+     },
+     "mann_alter_18_29": {
+      "mittel": 20.4,
+      "sd": 2.5
+     },
+     "mann_alter_30_44": {
+      "mittel": 20.8,
+      "sd": 2.8
+     },
+     "mann_alter_45_66": {
+      "mittel": 21.0,
+      "sd": 2.8
+     },
+     "frau_alle": {
+      "mittel": 18.9,
+      "sd": 2.7
+     },
+     "frau_weiss": {
+      "mittel": 20.4,
+      "sd": 2.6
+     },
+     "frau_schwarz": {
+      "mittel": 18.2,
+      "sd": 2.3
+     },
+     "frau_hispanisch": {
+      "mittel": 19.6,
+      "sd": 2.5
+     },
+     "frau_andere": {
+      "mittel": 17.3,
+      "sd": 2.3
+     },
+     "frau_alter_18_29": {
+      "mittel": 19.2,
+      "sd": 2.8
+     },
+     "frau_alter_30_44": {
+      "mittel": 19.0,
+      "sd": 2.7
+     },
+     "frau_alter_45_66": {
+      "mittel": 18.7,
+      "sd": 2.6
+     },
+     "mann_china": {
+      "mittel": 18.9,
+      "sd": 1.9
+     },
+     "frau_china": {
+      "mittel": 17.7,
+      "sd": 2.4
+     }
+    }
+   },
+   "pupillenabstand": {
+    "bezeichnung": "Pupillenabstand",
+    "niosh_feld": "INTPUPBR",
+    "mittel_sd": {
+     "mann_alle": {
+      "mittel": 65.1,
+      "sd": 3.8
+     },
+     "mann_weiss": {
+      "mittel": 64.0,
+      "sd": 3.4
+     },
+     "mann_schwarz": {
+      "mittel": 67.7,
+      "sd": 3.6
+     },
+     "mann_hispanisch": {
+      "mittel": 64.7,
+      "sd": 3.3
+     },
+     "mann_andere": {
+      "mittel": 64.9,
+      "sd": 3.9
+     },
+     "mann_alter_18_29": {
+      "mittel": 63.8,
+      "sd": 3.6
+     },
+     "mann_alter_30_44": {
+      "mittel": 65.0,
+      "sd": 3.8
+     },
+     "mann_alter_45_66": {
+      "mittel": 66.0,
+      "sd": 3.7
+     },
+     "frau_alle": {
+      "mittel": 63.1,
+      "sd": 4.0
+     },
+     "frau_weiss": {
+      "mittel": 61.2,
+      "sd": 3.1
+     },
+     "frau_schwarz": {
+      "mittel": 65.5,
+      "sd": 3.8
+     },
+     "frau_hispanisch": {
+      "mittel": 62.2,
+      "sd": 3.1
+     },
+     "frau_andere": {
+      "mittel": 62.0,
+      "sd": 3.4
+     },
+     "frau_alter_18_29": {
+      "mittel": 61.6,
+      "sd": 3.7
+     },
+     "frau_alter_30_44": {
+      "mittel": 63.0,
+      "sd": 4.0
+     },
+     "frau_alter_45_66": {
+      "mittel": 64.0,
+      "sd": 3.8
+     },
+     "mann_china": {
+      "mittel": 64.2,
+      "sd": 2.7
+     },
+     "frau_china": {
+      "mittel": 61.0,
+      "sd": 3.5
+     }
+    }
+   }
+  }
+ },
+ "augenbereich_masse": {
+  "quelle": [
+   "periokular"
+  ],
+  "pruefung": "geprueft",
+  "lidspaltenhoehe": {
+   "alle": [8.7, 1.3],
+   "mann": [9.0, 1.2],
+   "frau": [8.5, 1.3]
+  },
+  "lidspaltenbreite": {
+   "alle": [25.6, 2.0],
+   "mann": [26.1, 2.0],
+   "frau": [25.1, 1.9]
+  },
+  "innerer_augenabstand": {
+   "alle": [33.2, 3.5],
+   "mann": [33.6, 3.6],
+   "frau": [32.9, 3.4]
+  },
+  "aeusserer_augenabstand": {
+   "alle": [84.1, 4.4],
+   "mann": [85.7, 4.5],
+   "frau": [82.9, 3.9]
+  },
+  "pupillenmitte_bis_oberlid": {
+   "alle": [3.5, 0.8]
+  },
+  "pupillenmitte_bis_unterlid": {
+   "alle": [5.2, 1.0],
+   "mann": [5.5, 0.9],
+   "frau": [5.0, 1.0]
+  },
+  "nach_alter": {
+   "20_39": {
+    "lidspaltenhoehe": 9.29,
+    "lidspaltenbreite": 26.5,
+    "innerer_augenabstand": 32.1
+   },
+   "40_59": {
+    "lidspaltenhoehe": 8.7,
+    "lidspaltenbreite": 26.1,
+    "innerer_augenabstand": 32.3
+   },
+   "60_79": {
+    "lidspaltenhoehe": 8.52,
+    "lidspaltenbreite": 25.2,
+    "innerer_augenabstand": 34.0
+   },
+   "80_99": {
+    "lidspaltenhoehe": 8.6,
+    "lidspaltenbreite": 23.4,
+    "innerer_augenabstand": 34.7
+   }
+  },
+  "innerer_augenabstand_nach_herkunft": {
+   "europaeisch": 32.9,
+   "ostasiatisch": 35.2,
+   "suedasiatisch": 33.0,
+   "afrikanisch": 35.9
+  },
+  "format": "[Mittel, SD]"
+ },
+ "streuung_variationskoeffizient": {
+  "quelle": [
+   "fang2011"
+  ],
+  "pruefung": "geprueft",
+  "hinweis": "SD geteilt durch Mittel, gemittelt über 26 Gruppen. Nützlich für Maße, die in NIOSH fehlen.",
+  "werte": {
+   "nasenbreite": {
+    "frau": 0.078,
+    "mann": 0.072
+   },
+   "mundbreite": {
+    "frau": 0.076,
+    "mann": 0.079
+   },
+   "innerer_augenabstand": {
+    "frau": 0.087,
+    "mann": 0.088
+   },
+   "lidspaltenbreite": {
+    "frau": 0.069,
+    "mann": 0.065
+   },
+   "aeusserer_augenabstand": {
+    "frau": 0.051,
+    "mann": 0.049
+   },
+   "kieferbreite": {
+    "frau": 0.051,
+    "mann": 0.056
+   },
+   "nasenhoehe": {
+    "frau": 0.076,
+    "mann": 0.07
+   },
+   "ohrhoehe": {
+    "frau": 0.062,
+    "mann": 0.062
+   },
+   "untergesichtshoehe": {
+    "frau": 0.078,
+    "mann": 0.08
+   },
+   "stirnhoehe": {
+    "frau": 0.098,
+    "mann": 0.11
+   },
+   "gesichtsbreite": {
+    "frau": 0.046,
+    "mann": 0.042
+   }
+  }
+ },
+ "korrelation": {
+  "quelle": [
+   "niosh"
+  ],
+  "pruefung": "berechnet",
+  "hinweis": "Innerhalb von Geschlecht x Gruppe (Mittelwerte vorher abgezogen), 3994 Personen. Positiv definit, direkt für eine Cholesky-Zerlegung nutzbar.",
+  "felder": [
+   "kopfumfang",
+   "kopfbreite",
+   "kopflaenge",
+   "stirnbreite_min",
+   "stirnbreite_max",
+   "gesichtsbreite",
+   "kieferbreite",
+   "nasenwurzelbreite",
+   "nasenbreite",
+   "mundbreite",
+   "nasenlaenge",
+   "gesichtslaenge",
+   "nasenvorsprung",
+   "pupillenabstand"
+  ],
+  "matrix": [
+   [1.0, 0.51, 0.72, 0.36, 0.38, 0.45, 0.34, 0.22, 0.23, 0.19, 0.09, 0.33, 0.17, 0.34],
+   [0.51, 1.0, 0.2, 0.44, 0.46, 0.64, 0.41, 0.21, 0.24, 0.15, 0.05, 0.22, 0.06, 0.34],
+   [0.72, 0.2, 1.0, 0.3, 0.29, 0.2, 0.2, 0.22, 0.17, 0.18, 0.12, 0.34, 0.15, 0.26],
+   [0.36, 0.44, 0.3, 1.0, 0.86, 0.52, 0.37, 0.34, 0.29, 0.24, 0.08, 0.27, 0.02, 0.53],
+   [0.38, 0.46, 0.29, 0.86, 1.0, 0.6, 0.42, 0.38, 0.33, 0.25, 0.05, 0.27, 0.01, 0.59],
+   [0.45, 0.64, 0.2, 0.52, 0.6, 1.0, 0.64, 0.29, 0.31, 0.25, 0.02, 0.24, 0.11, 0.48],
+   [0.34, 0.41, 0.2, 0.37, 0.42, 0.64, 1.0, 0.27, 0.28, 0.17, -0.07, 0.17, 0.05, 0.3],
+   [0.22, 0.21, 0.22, 0.34, 0.38, 0.29, 0.27, 1.0, 0.2, 0.13, -0.07, 0.18, -0.04, 0.31],
+   [0.23, 0.24, 0.17, 0.29, 0.33, 0.31, 0.28, 0.2, 1.0, 0.39, 0.05, 0.12, 0.02, 0.33],
+   [0.19, 0.15, 0.18, 0.24, 0.25, 0.25, 0.17, 0.13, 0.39, 1.0, 0.13, 0.13, 0.08, 0.28],
+   [0.09, 0.05, 0.12, 0.08, 0.05, 0.02, -0.07, -0.07, 0.05, 0.13, 1.0, 0.52, 0.29, 0.09],
+   [0.33, 0.22, 0.34, 0.27, 0.27, 0.24, 0.17, 0.18, 0.12, 0.13, 0.52, 1.0, 0.26, 0.23],
+   [0.17, 0.06, 0.15, 0.02, 0.01, 0.11, 0.05, -0.04, 0.02, 0.08, 0.29, 0.26, 1.0, 0.06],
+   [0.34, 0.34, 0.26, 0.53, 0.59, 0.48, 0.3, 0.31, 0.33, 0.28, 0.09, 0.23, 0.06, 1.0]
+  ],
+  "pca": {
+   "eigenwerte": [4.804, 1.738, 1.181, 1.076, 1.013, 0.788, 0.754, 0.592, 0.573, 0.518, 0.386, 0.255, 0.189, 0.132],
+   "erste_6_vektoren": [
+    [-0.311, -0.306, -0.242, -0.352, -0.37, -0.357, -0.283, -0.216, -0.222, -0.186, -0.074, -0.211, -0.073, -0.311],
+    [0.188, -0.077, 0.277, -0.126, -0.161, -0.149, -0.184, -0.153, -0.083, 0.041, 0.566, 0.476, 0.446, -0.077],
+    [0.458, 0.201, 0.404, -0.125, -0.121, 0.061, 0.139, 0.015, -0.398, -0.482, -0.314, -0.064, -0.004, -0.2],
+    [-0.287, 0.251, -0.491, 0.148, 0.154, 0.273, 0.175, -0.111, -0.374, -0.441, 0.238, 0.186, 0.16, -0.013],
+    [0.088, 0.275, -0.161, -0.308, -0.277, 0.289, 0.35, -0.424, 0.259, 0.279, -0.082, -0.2, 0.327, -0.186],
+    [0.158, 0.195, 0.087, 0.24, 0.175, -0.039, -0.307, -0.753, -0.064, 0.026, 0.118, -0.132, -0.355, 0.125]
+   ],
+   "anteil_kumuliert": [0.343, 0.467, 0.552, 0.629, 0.701, 0.757, 0.811, 0.853, 0.894, 0.931, 0.959, 0.977, 0.991, 1.0]
+  }
+ },
+ "anteil_gruppe_an_streuung": {
+  "quelle": [
+   "niosh"
+  ],
+  "pruefung": "berechnet",
+  "hinweis": "Anteil der Gesamtstreuung, den Geschlecht und Gruppe zusammen erklären. Der Rest ist persönliche Eigenart.",
+  "werte": {
+   "kopfumfang": 0.23,
+   "kopfbreite": 0.21,
+   "kopflaenge": 0.36,
+   "stirnbreite_min": 0.07,
+   "stirnbreite_max": 0.13,
+   "gesichtsbreite": 0.26,
+   "kieferbreite": 0.18,
+   "nasenwurzelbreite": 0.04,
+   "nasenbreite": 0.54,
+   "mundbreite": 0.25,
+   "nasenlaenge": 0.23,
+   "gesichtslaenge": 0.32,
+   "nasenvorsprung": 0.25,
+   "pupillenabstand": 0.24
+  }
+ },
+ "kopplung_an_koerper": {
+  "quelle": [
+   "niosh"
+  ],
+  "pruefung": "berechnet (lineare Regression, Rohdaten)",
+  "hinweis": "Maß = grundwert (Mann, 18 bis 29, Gruppe weiss, 80 kg, 1700 mm) + Summe der zutreffenden Zuschläge + Zufall mit rest_sd. Querschnittsdaten: Alterswerte sind Gruppenunterschiede, kein Wachstum am Einzelnen.",
+  "masse": {
+   "kopfumfang": {
+    "grundwert": 567.99,
+    "frau": -6.17,
+    "alter_30_44": -0.83,
+    "alter_45_66": -0.22,
+    "schwarz": 5.83,
+    "hispanisch": -1.25,
+    "andere": 2.59,
+    "je_10_kg": 3.84,
+    "je_100_mm_groesse": 5.48,
+    "rest_sd": 15.8
+   },
+   "kopfbreite": {
+    "grundwert": 151.14,
+    "frau": -4.36,
+    "alter_30_44": -0.16,
+    "alter_45_66": 0.85,
+    "schwarz": -0.34,
+    "hispanisch": 1.25,
+    "andere": 3.7,
+    "je_10_kg": 1.05,
+    "je_100_mm_groesse": 0.48,
+    "rest_sd": 5.47
+   },
+   "kopflaenge": {
+    "grundwert": 195.64,
+    "frau": -4.84,
+    "alter_30_44": -0.38,
+    "alter_45_66": -0.5,
+    "schwarz": 0.93,
+    "hispanisch": -2.89,
+    "andere": -3.41,
+    "je_10_kg": 0.88,
+    "je_100_mm_groesse": 2.83,
+    "rest_sd": 6.55
+   },
+   "stirnbreite_min": {
+    "grundwert": 103.84,
+    "frau": -0.59,
+    "alter_30_44": -0.04,
+    "alter_45_66": 0.87,
+    "schwarz": 0.71,
+    "hispanisch": 0.14,
+    "andere": -0.18,
+    "je_10_kg": 0.96,
+    "je_100_mm_groesse": 0.52,
+    "rest_sd": 5.27
+   },
+   "stirnbreite_max": {
+    "grundwert": 110.18,
+    "frau": -1.35,
+    "alter_30_44": -0.1,
+    "alter_45_66": 0.45,
+    "schwarz": 2.38,
+    "hispanisch": 1.71,
+    "andere": 1.69,
+    "je_10_kg": 0.96,
+    "je_100_mm_groesse": 0.76,
+    "rest_sd": 5.0
+   },
+   "gesichtsbreite": {
+    "grundwert": 140.2,
+    "frau": -5.52,
+    "alter_30_44": -0.06,
+    "alter_45_66": 1.1,
+    "schwarz": 1.11,
+    "hispanisch": 3.63,
+    "andere": 5.34,
+    "je_10_kg": 1.96,
+    "je_100_mm_groesse": 0.03,
+    "rest_sd": 5.49
+   },
+   "kieferbreite": {
+    "grundwert": 116.59,
+    "frau": -7.51,
+    "alter_30_44": 0.06,
+    "alter_45_66": 1.13,
+    "schwarz": 0.08,
+    "hispanisch": 3.64,
+    "andere": 5.15,
+    "je_10_kg": 3.56,
+    "je_100_mm_groesse": -2.16,
+    "rest_sd": 7.99
+   },
+   "nasenwurzelbreite": {
+    "grundwert": 16.46,
+    "frau": 0.01,
+    "alter_30_44": -0.26,
+    "alter_45_66": -0.27,
+    "schwarz": 0.82,
+    "hispanisch": 0.07,
+    "andere": 0.32,
+    "je_10_kg": 0.21,
+    "je_100_mm_groesse": -0.05,
+    "rest_sd": 2.13
+   },
+   "nasenbreite": {
+    "grundwert": 33.89,
+    "frau": -2.88,
+    "alter_30_44": 0.44,
+    "alter_45_66": 1.98,
+    "schwarz": 7.73,
+    "hispanisch": 2.74,
+    "andere": 3.56,
+    "je_10_kg": 0.42,
+    "je_100_mm_groesse": 0.03,
+    "rest_sd": 3.14
+   },
+   "mundbreite": {
+    "grundwert": 48.47,
+    "frau": -2.08,
+    "alter_30_44": 1.36,
+    "alter_45_66": 2.39,
+    "schwarz": 3.65,
+    "hispanisch": 1.5,
+    "andere": 0.15,
+    "je_10_kg": 0.34,
+    "je_100_mm_groesse": 0.41,
+    "rest_sd": 3.74
+   },
+   "nasenlaenge": {
+    "grundwert": 50.45,
+    "frau": -2.31,
+    "alter_30_44": 1.0,
+    "alter_45_66": 2.14,
+    "schwarz": -1.47,
+    "hispanisch": 0.94,
+    "andere": -1.44,
+    "je_10_kg": -0.13,
+    "je_100_mm_groesse": 1.3,
+    "rest_sd": 3.81
+   },
+   "gesichtslaenge": {
+    "grundwert": 118.69,
+    "frau": -4.97,
+    "alter_30_44": 1.27,
+    "alter_45_66": 2.5,
+    "schwarz": 2.6,
+    "hispanisch": 2.41,
+    "andere": -0.06,
+    "je_10_kg": 0.55,
+    "je_100_mm_groesse": 2.69,
+    "rest_sd": 6.24
+   },
+   "nasenvorsprung": {
+    "grundwert": 20.85,
+    "frau": -0.31,
+    "alter_30_44": 0.29,
+    "alter_45_66": 0.55,
+    "schwarz": -2.4,
+    "hispanisch": -0.77,
+    "andere": -2.13,
+    "je_10_kg": 0.08,
+    "je_100_mm_groesse": 0.7,
+    "rest_sd": 2.44
+   },
+   "pupillenabstand": {
+    "grundwert": 62.33,
+    "frau": -1.23,
+    "alter_30_44": 0.64,
+    "alter_45_66": 1.38,
+    "schwarz": 3.55,
+    "hispanisch": 1.38,
+    "andere": 1.59,
+    "je_10_kg": 0.44,
+    "je_100_mm_groesse": 0.6,
+    "rest_sd": 3.26
+   },
+   "halsumfang": {
+    "grundwert": 387.41,
+    "frau": -51.06,
+    "alter_30_44": 5.56,
+    "alter_45_66": 8.89,
+    "schwarz": -0.34,
+    "hispanisch": 2.38,
+    "andere": 1.62,
+    "je_10_kg": 14.02,
+    "je_100_mm_groesse": -5.63,
+    "rest_sd": 18.84
+   }
+  }
+ },
+ "verhaeltnisse": {
+  "quelle": [
+   "niosh"
+  ],
+  "pruefung": "berechnet",
+  "format": "[Mittel, SD] oder [5. Perzentil, 95. Perzentil]",
+  "werte": {
+   "Gesichtslaenge/Breite": {
+    "mann_alle": [0.857, 0.057],
+    "mann_weiss": [0.859, 0.056],
+    "mann_schwarz": [0.868, 0.057],
+    "mann_hispanisch": [0.843, 0.052],
+    "mann_andere": [0.836, 0.058],
+    "mann_bereich_5_95": [0.769, 0.952],
+    "frau_alle": [0.84, 0.053],
+    "frau_weiss": [0.846, 0.051],
+    "frau_schwarz": [0.849, 0.051],
+    "frau_hispanisch": [0.833, 0.049],
+    "frau_andere": [0.805, 0.051],
+    "frau_bereich_5_95": [0.757, 0.927]
+   },
+   "Nasenbreite/Gesichtsbreite": {
+    "mann_alle": [0.263, 0.032],
+    "mann_weiss": [0.247, 0.021],
+    "mann_schwarz": [0.3, 0.026],
+    "mann_hispanisch": [0.257, 0.023],
+    "mann_andere": [0.265, 0.027],
+    "mann_bereich_5_95": [0.219, 0.324],
+    "frau_alle": [0.263, 0.034],
+    "frau_weiss": [0.236, 0.019],
+    "frau_schwarz": [0.292, 0.025],
+    "frau_hispanisch": [0.253, 0.022],
+    "frau_andere": [0.254, 0.024],
+    "frau_bereich_5_95": [0.214, 0.321]
+   },
+   "Nasenbreite/Nasenlaenge": {
+    "mann_alle": [0.734, 0.115],
+    "mann_weiss": [0.679, 0.081],
+    "mann_schwarz": [0.86, 0.098],
+    "mann_hispanisch": [0.719, 0.083],
+    "mann_andere": [0.752, 0.107],
+    "mann_bereich_5_95": [0.574, 0.941],
+    "frau_alle": [0.756, 0.123],
+    "frau_weiss": [0.654, 0.075],
+    "frau_schwarz": [0.851, 0.097],
+    "frau_hispanisch": [0.726, 0.084],
+    "frau_andere": [0.762, 0.091],
+    "frau_bereich_5_95": [0.57, 0.957]
+   },
+   "Mund/Nasenbreite": {
+    "mann_alle": [1.38, 0.149],
+    "mann_weiss": [1.442, 0.132],
+    "mann_schwarz": [1.259, 0.115],
+    "mann_hispanisch": [1.375, 0.127],
+    "mann_andere": [1.331, 0.141],
+    "mann_bereich_5_95": [1.14, 1.629],
+    "frau_alle": [1.388, 0.157],
+    "frau_weiss": [1.498, 0.139],
+    "frau_schwarz": [1.301, 0.119],
+    "frau_hispanisch": [1.42, 0.134],
+    "frau_andere": [1.345, 0.131],
+    "frau_bereich_5_95": [1.15, 1.656]
+   },
+   "Mund/Pupillenabstand": {
+    "mann_alle": [0.795, 0.065],
+    "mann_weiss": [0.793, 0.064],
+    "mann_schwarz": [0.804, 0.064],
+    "mann_hispanisch": [0.792, 0.063],
+    "mann_andere": [0.781, 0.073],
+    "mann_bereich_5_95": [0.694, 0.905],
+    "frau_alle": [0.78, 0.066],
+    "frau_weiss": [0.77, 0.061],
+    "frau_schwarz": [0.794, 0.065],
+    "frau_hispanisch": [0.791, 0.069],
+    "frau_andere": [0.756, 0.064],
+    "frau_bereich_5_95": [0.677, 0.893]
+   },
+   "Nasenlaenge/Gesichtslaenge": {
+    "mann_alle": [0.422, 0.031],
+    "mann_weiss": [0.427, 0.03],
+    "mann_schwarz": [0.405, 0.029],
+    "mann_hispanisch": [0.427, 0.03],
+    "mann_andere": [0.425, 0.03],
+    "mann_bereich_5_95": [0.371, 0.472],
+    "frau_alle": [0.418, 0.03],
+    "frau_weiss": [0.43, 0.028],
+    "frau_schwarz": [0.407, 0.028],
+    "frau_hispanisch": [0.421, 0.03],
+    "frau_andere": [0.417, 0.024],
+    "frau_bereich_5_95": [0.372, 0.468]
+   },
+   "Kiefer/Jochbein": {
+    "mann_alle": [0.838, 0.057],
+    "mann_weiss": [0.839, 0.054],
+    "mann_schwarz": [0.835, 0.063],
+    "mann_hispanisch": [0.847, 0.058],
+    "mann_andere": [0.829, 0.049],
+    "mann_bereich_5_95": [0.747, 0.936],
+    "frau_alle": [0.819, 0.051],
+    "frau_weiss": [0.811, 0.046],
+    "frau_schwarz": [0.827, 0.055],
+    "frau_hispanisch": [0.825, 0.057],
+    "frau_andere": [0.815, 0.045],
+    "frau_bereich_5_95": [0.739, 0.907]
+   },
+   "Pupillenabstand/Gesichtsbreite": {
+    "mann_alle": [0.453, 0.025],
+    "mann_weiss": [0.448, 0.023],
+    "mann_schwarz": [0.469, 0.024],
+    "mann_hispanisch": [0.444, 0.023],
+    "mann_andere": [0.449, 0.025],
+    "mann_bereich_5_95": [0.413, 0.496],
+    "frau_alle": [0.464, 0.026],
+    "frau_weiss": [0.458, 0.022],
+    "frau_schwarz": [0.477, 0.026],
+    "frau_hispanisch": [0.452, 0.023],
+    "frau_andere": [0.45, 0.023],
+    "frau_bereich_5_95": [0.422, 0.508]
+   },
+   "MinStirn/Jochbein": {
+    "mann_alle": [0.735, 0.037],
+    "mann_weiss": [0.739, 0.036],
+    "mann_schwarz": [0.738, 0.038],
+    "mann_hispanisch": [0.721, 0.036],
+    "mann_andere": [0.725, 0.039],
+    "mann_bereich_5_95": [0.673, 0.794],
+    "frau_alle": [0.759, 0.039],
+    "frau_weiss": [0.77, 0.036],
+    "frau_schwarz": [0.762, 0.037],
+    "frau_hispanisch": [0.744, 0.037],
+    "frau_andere": [0.732, 0.039],
+    "frau_bereich_5_95": [0.692, 0.819]
+   },
+   "Kopfbreite/Kopflaenge": {
+    "mann_alle": [0.777, 0.038],
+    "mann_weiss": [0.772, 0.036],
+    "mann_schwarz": [0.771, 0.035],
+    "mann_hispanisch": [0.796, 0.04],
+    "mann_andere": [0.796, 0.046],
+    "mann_bereich_5_95": [0.719, 0.847],
+    "frau_alle": [0.785, 0.043],
+    "frau_weiss": [0.779, 0.038],
+    "frau_schwarz": [0.773, 0.035],
+    "frau_hispanisch": [0.795, 0.038],
+    "frau_andere": [0.825, 0.049],
+    "frau_bereich_5_95": [0.721, 0.863]
+   }
+  }
+ },
+ "asymmetrie": {
+  "quelle": [
+   "hwang2012",
+   "asym_ct"
+  ],
+  "pruefung": "geprueft",
+  "weichteil_links_rechts_mm": {
+   "glabella_nasion_nasenspitze_subnasale": [0.6, 0.7],
+   "mittellinie_gesamt": [0.6, 1.5],
+   "innerer_augenwinkel": 1.5,
+   "oberlippenpunkt": 1.5,
+   "nasenfluegel": 1.9,
+   "mundwinkel": 2.2,
+   "ohransatz_unten": 3.1,
+   "jochbein": 3.3,
+   "kieferwinkel": 4.6
+  },
+  "knochen_mittel_mm": [1.0, 2.8],
+  "knochen_obergrenze95_mm": [2.2, 5.7],
+  "regel": "Abweichung wächst von oben nach unten und von innen nach außen. Werte sind Mittel des Rechts-links-Unterschieds im 3D-Raum, je Seite also etwa die Hälfte verschieben.",
+  "startwert_programm": {
+   "pruefung": "eigener_startwert",
+   "staerke_normal": [0.5, 1.5],
+   "staerke_nie": 0
+  }
+ },
+ "action_units": {
+  "quelle": [
+   "facs_wiki"
+  ],
+  "pruefung": "geprueft",
+  "staerkestufen": {
+   "A": "Spur",
+   "B": "leicht",
+   "C": "deutlich",
+   "D": "stark",
+   "E": "Maximum"
+  },
+  "stufe_zu_gewicht": {
+   "pruefung": "eigener_startwert",
+   "A": 0.1,
+   "B": 0.25,
+   "C": 0.5,
+   "D": 0.8,
+   "E": 1.0
+  },
+  "liste": [
+   {
+    "au": 0,
+    "name": "Neutral",
+    "englisch": "",
+    "muskeln": null
+   },
+   {
+    "au": 1,
+    "name": "Innere Braue hoch",
+    "englisch": "Inner brow raiser",
+    "muskeln": "Frontalis, innerer Teil"
+   },
+   {
+    "au": 2,
+    "name": "Äußere Braue hoch",
+    "englisch": "Outer brow raiser",
+    "muskeln": "Frontalis, äußerer Teil"
+   },
+   {
+    "au": 4,
+    "name": "Braue senken",
+    "englisch": "Brow lowerer",
+    "muskeln": "Depressor glabellae, Depressor supercilii, Corrugator supercilii"
+   },
+   {
+    "au": 5,
+    "name": "Oberlid hoch",
+    "englisch": "Upper lid raiser",
+    "muskeln": "Levator palpebrae superioris, Tarsalis superior"
+   },
+   {
+    "au": 6,
+    "name": "Wange hoch",
+    "englisch": "Cheek raiser",
+    "muskeln": "Orbicularis oculi, äußerer Ring"
+   },
+   {
+    "au": 7,
+    "name": "Lider spannen",
+    "englisch": "Lid tightener",
+    "muskeln": "Orbicularis oculi, Lidteil"
+   },
+   {
+    "au": 8,
+    "name": "Lippen zueinander",
+    "englisch": "Lips toward each other",
+    "muskeln": "Orbicularis oris"
+   },
+   {
+    "au": 9,
+    "name": "Nase rümpfen",
+    "englisch": "Nose wrinkler",
+    "muskeln": "Levator labii superioris alaeque nasi"
+   },
+   {
+    "au": 10,
+    "name": "Oberlippe hoch",
+    "englisch": "Upper lip raiser",
+    "muskeln": "Levator labii superioris"
+   },
+   {
+    "au": 11,
+    "name": "Nasolabialfalte vertiefen",
+    "englisch": "Nasolabial deepener",
+    "muskeln": "Zygomaticus minor"
+   },
+   {
+    "au": 12,
+    "name": "Mundwinkel ziehen",
+    "englisch": "Lip corner puller",
+    "muskeln": "Zygomaticus major"
+   },
+   {
+    "au": 13,
+    "name": "Mundwinkel scharf hoch",
+    "englisch": "Sharp lip puller",
+    "muskeln": "Levator anguli oris"
+   },
+   {
+    "au": 14,
+    "name": "Grübchen",
+    "englisch": "Dimpler",
+    "muskeln": "Buccinator"
+   },
+   {
+    "au": 15,
+    "name": "Mundwinkel senken",
+    "englisch": "Lip corner depressor",
+    "muskeln": "Depressor anguli oris"
+   },
+   {
+    "au": 16,
+    "name": "Unterlippe senken",
+    "englisch": "Lower lip depressor",
+    "muskeln": "Depressor labii inferioris"
+   },
+   {
+    "au": 17,
+    "name": "Kinn heben",
+    "englisch": "Chin raiser",
+    "muskeln": "Mentalis"
+   },
+   {
+    "au": 18,
+    "name": "Lippen spitzen",
+    "englisch": "Lip pucker",
+    "muskeln": "Incisivii labii superioris und inferioris"
+   },
+   {
+    "au": 19,
+    "name": "Zunge zeigen",
+    "englisch": "Tongue show",
+    "muskeln": null
+   },
+   {
+    "au": 20,
+    "name": "Lippen breit ziehen",
+    "englisch": "Lip stretcher",
+    "muskeln": "Risorius mit Platysma"
+   },
+   {
+    "au": 21,
+    "name": "Hals spannen",
+    "englisch": "Neck tightener",
+    "muskeln": "Platysma"
+   },
+   {
+    "au": 22,
+    "name": "Lippen trichtern",
+    "englisch": "Lip funneler",
+    "muskeln": "Orbicularis oris"
+   },
+   {
+    "au": 23,
+    "name": "Lippen straffen",
+    "englisch": "Lip tightener",
+    "muskeln": "Orbicularis oris"
+   },
+   {
+    "au": 24,
+    "name": "Lippen pressen",
+    "englisch": "Lip pressor",
+    "muskeln": "Orbicularis oris"
+   },
+   {
+    "au": 25,
+    "name": "Lippen öffnen",
+    "englisch": "Lips part",
+    "muskeln": "Depressor labii inferioris oder Entspannung von Mentalis/Orbicularis oris"
+   },
+   {
+    "au": 26,
+    "name": "Kiefer fallen lassen",
+    "englisch": "Jaw drop",
+    "muskeln": "Masseter, Temporalis und innerer Pterygoideus entspannt"
+   },
+   {
+    "au": 27,
+    "name": "Mund aufreißen",
+    "englisch": "Mouth stretch",
+    "muskeln": "Pterygoidei, Digastricus"
+   },
+   {
+    "au": 28,
+    "name": "Lippen einsaugen",
+    "englisch": "Lip suck",
+    "muskeln": "Orbicularis oris"
+   },
+   {
+    "au": 29,
+    "name": "Kiefer vor",
+    "englisch": "Jaw thrust",
+    "muskeln": null
+   },
+   {
+    "au": 30,
+    "name": "Kiefer seitlich",
+    "englisch": "Jaw sideways",
+    "muskeln": null
+   },
+   {
+    "au": 31,
+    "name": "Kiefer pressen",
+    "englisch": "Jaw clencher",
+    "muskeln": "Masseter"
+   },
+   {
+    "au": 32,
+    "name": "Lippe beißen",
+    "englisch": "Lip bite",
+    "muskeln": null
+   },
+   {
+    "au": 33,
+    "name": "Backe blasen",
+    "englisch": "Cheek blow",
+    "muskeln": null
+   },
+   {
+    "au": 34,
+    "name": "Backen aufblasen",
+    "englisch": "Cheek puff",
+    "muskeln": null
+   },
+   {
+    "au": 35,
+    "name": "Backen einsaugen",
+    "englisch": "Cheek suck",
+    "muskeln": null
+   },
+   {
+    "au": 38,
+    "name": "Nasenflügel weiten",
+    "englisch": "Nostril dilator",
+    "muskeln": "Nasalis, Pars alaris"
+   },
+   {
+    "au": 39,
+    "name": "Nasenflügel verengen",
+    "englisch": "Nostril compressor",
+    "muskeln": "Nasalis, Pars transversa, Depressor septi nasi"
+   },
+   {
+    "au": 41,
+    "name": "Lid hängt",
+    "englisch": "Lid droop",
+    "muskeln": "Levator palpebrae superioris entspannt"
+   },
+   {
+    "au": 42,
+    "name": "Lidschlitz",
+    "englisch": "Slit",
+    "muskeln": "Orbicularis oculi"
+   },
+   {
+    "au": 43,
+    "name": "Augen zu",
+    "englisch": "Eyes closed",
+    "muskeln": "Levator palpebrae superioris entspannt"
+   },
+   {
+    "au": 44,
+    "name": "Blinzeln (zusammenkneifen)",
+    "englisch": "Squint",
+    "muskeln": "Corrugator supercilii und Orbicularis oculi"
+   },
+   {
+    "au": 45,
+    "name": "Lidschlag",
+    "englisch": "Blink",
+    "muskeln": "Levator entspannt, Orbicularis oculi (Lidteil) zieht"
+   },
+   {
+    "au": 46,
+    "name": "Zwinkern",
+    "englisch": "Wink",
+    "muskeln": "Orbicularis oculi"
+   },
+   {
+    "au": 51,
+    "name": "Kopf links drehen",
+    "englisch": "Head turn left",
+    "muskeln": null
+   },
+   {
+    "au": 52,
+    "name": "Kopf rechts drehen",
+    "englisch": "Head turn right",
+    "muskeln": null
+   },
+   {
+    "au": 53,
+    "name": "Kopf hoch",
+    "englisch": "Head up",
+    "muskeln": null
+   },
+   {
+    "au": 54,
+    "name": "Kopf runter",
+    "englisch": "Head down",
+    "muskeln": null
+   },
+   {
+    "au": 55,
+    "name": "Kopf links neigen",
+    "englisch": "Head tilt left",
+    "muskeln": null
+   },
+   {
+    "au": 56,
+    "name": "Kopf rechts neigen",
+    "englisch": "Head tilt right",
+    "muskeln": null
+   },
+   {
+    "au": 57,
+    "name": "Kopf vor",
+    "englisch": "Head forward",
+    "muskeln": null
+   },
+   {
+    "au": 58,
+    "name": "Kopf zurück",
+    "englisch": "Head back",
+    "muskeln": null
+   },
+   {
+    "au": 61,
+    "name": "Augen links",
+    "englisch": "Eyes turn left",
+    "muskeln": null
+   },
+   {
+    "au": 62,
+    "name": "Augen rechts",
+    "englisch": "Eyes turn right",
+    "muskeln": null
+   },
+   {
+    "au": 63,
+    "name": "Augen hoch",
+    "englisch": "Eyes up",
+    "muskeln": null
+   },
+   {
+    "au": 64,
+    "name": "Augen runter",
+    "englisch": "Eyes down",
+    "muskeln": null
+   }
+  ]
+ },
+ "emotionen": {
+  "quelle": [
+   "facs_wiki",
+   "srinivasan2018"
+  ],
+  "pruefung": "AU-Zusammensetzung geprueft; Gewichte eigener_startwert",
+  "basis": {
+   "freude": {
+    "emfacs": "6+12",
+    "gewichte": {
+     "6": 0.6,
+     "12": 0.7,
+     "25": 0.35
+    }
+   },
+   "trauer": {
+    "emfacs": "1+4+15",
+    "gewichte": {
+     "1": 0.7,
+     "4": 0.4,
+     "15": 0.5,
+     "17": 0.2
+    }
+   },
+   "ueberraschung": {
+    "emfacs": "1+2+5B+26",
+    "gewichte": {
+     "1": 0.7,
+     "2": 0.7,
+     "5": 0.25,
+     "25": 0.4,
+     "26": 0.45
+    }
+   },
+   "angst": {
+    "emfacs": "1+2+4+5+7+20+26",
+    "gewichte": {
+     "1": 0.7,
+     "2": 0.45,
+     "4": 0.5,
+     "5": 0.7,
+     "7": 0.3,
+     "20": 0.5,
+     "25": 0.4,
+     "26": 0.35
+    }
+   },
+   "wut": {
+    "emfacs": "4+5+7+23",
+    "gewichte": {
+     "4": 0.8,
+     "5": 0.4,
+     "7": 0.6,
+     "23": 0.6
+    }
+   },
+   "ekel": {
+    "emfacs": "9+15+17",
+    "gewichte": {
+     "9": 0.7,
+     "10": 0.35,
+     "15": 0.4,
+     "17": 0.4
+    }
+   },
+   "verachtung": {
+    "emfacs": "R12A+R14A",
+    "gewichte": {
+     "12": 0.12,
+     "14": 0.3
+    },
+    "nur_seite": "eine Seite, zufällig je Figur"
+   }
+  },
+  "hinweis_zusatz": "AU 25 bei Freude, Überraschung und Angst, AU 17 bei Trauer und AU 10 bei Ekel sind von uns ergänzt, damit die Form nicht maskenhaft wirkt.",
+  "echte_kombinationen_fuenf_sprachraeume": {
+   "quelle": "srinivasan2018",
+   "pruefung": "geprueft",
+   "hinweis": "35 AU-Kombinationen, die in fünf Sprachräumen häufig vorkommen. Gut als Zufallsvorrat. Nr. 16 ist in der Vorlage gleich wie Nr. 19 abgedruckt.",
+   "liste": {
+    "1": [4],
+    "2": [5],
+    "3": [2, 4],
+    "4": [4, 7],
+    "5": [12],
+    "6": [2, 12],
+    "7": [5, 12],
+    "8": [1, 2, 5, 12],
+    "9": [6, 12],
+    "10": [4, 15],
+    "11": [1, 4, 15],
+    "12": [4, 7, 17],
+    "13": [4, 7, 9, 10, 17],
+    "14": [9, 10, 15],
+    "15": [12, 15],
+    "16": [6, 12, 25],
+    "17": [2, 5, 12, 25],
+    "18": [1, 2, 5, 12, 25],
+    "19": [6, 12, 25],
+    "20": [10, 12, 25, 26],
+    "21": [1, 2, 25, 26],
+    "22": [1, 4, 25, 26],
+    "23": [5, 25, 26],
+    "24": [2, 5, 25, 26],
+    "25": [1, 2, 5, 25, 26],
+    "26": [4, 7, 9, 25, 26],
+    "27": [12, 25, 26],
+    "28": [2, 12, 25, 26],
+    "29": [5, 12, 25, 26],
+    "30": [2, 5, 12, 25, 26],
+    "31": [1, 2, 5, 12, 25, 26],
+    "32": [6, 12, 25, 26],
+    "33": [4, 7, 9, 20, 25, 26],
+    "34": [1, 2, 5, 20, 25, 26],
+    "35": [1, 4, 5, 20, 26]
+   }
+  }
+ },
+ "arkit_zu_au": {
+  "quelle": [
+   "arkit",
+   "ict"
+  ],
+  "pruefung": "Namen und au_ict geprueft; au_empfehlung eigener_startwert",
+  "anzahl": 52,
+  "formen": {
+   "browInnerUp": {
+    "au_ict": [1],
+    "au_empfehlung": [1],
+    "hinweis": "ICT teilt links und rechts"
+   },
+   "browOuterUpLeft": {
+    "au_ict": [2],
+    "au_empfehlung": [2]
+   },
+   "browOuterUpRight": {
+    "au_ict": [2],
+    "au_empfehlung": [2]
+   },
+   "browDownLeft": {
+    "au_ict": [4],
+    "au_empfehlung": [4]
+   },
+   "browDownRight": {
+    "au_ict": [4],
+    "au_empfehlung": [4]
+   },
+   "eyeWideLeft": {
+    "au_ict": [5],
+    "au_empfehlung": [5]
+   },
+   "eyeWideRight": {
+    "au_ict": [5],
+    "au_empfehlung": [5]
+   },
+   "cheekSquintLeft": {
+    "au_ict": [6],
+    "au_empfehlung": [6]
+   },
+   "cheekSquintRight": {
+    "au_ict": [6],
+    "au_empfehlung": [6]
+   },
+   "eyeSquintLeft": {
+    "au_ict": [7],
+    "au_empfehlung": [7]
+   },
+   "eyeSquintRight": {
+    "au_ict": [7],
+    "au_empfehlung": [7]
+   },
+   "noseSneerLeft": {
+    "au_ict": [9],
+    "au_empfehlung": [9]
+   },
+   "noseSneerRight": {
+    "au_ict": [9],
+    "au_empfehlung": [9]
+   },
+   "mouthUpperUpLeft": {
+    "au_ict": [11],
+    "au_empfehlung": [10],
+    "hinweis": "ICT nennt AU 11, wir behandeln die Form als Oberlippe hoch"
+   },
+   "mouthUpperUpRight": {
+    "au_ict": [11],
+    "au_empfehlung": [10],
+    "hinweis": "ICT nennt AU 11, wir behandeln die Form als Oberlippe hoch"
+   },
+   "mouthShrugUpper": {
+    "au_ict": [10],
+    "au_empfehlung": [17],
+    "hinweis": "ICT nennt AU 10; die Form schiebt die Oberlippe von unten hoch, daher bei uns Teil von AU 17"
+   },
+   "mouthSmileLeft": {
+    "au_ict": [12],
+    "au_empfehlung": [12]
+   },
+   "mouthSmileRight": {
+    "au_ict": [12],
+    "au_empfehlung": [12]
+   },
+   "mouthDimpleLeft": {
+    "au_ict": [14],
+    "au_empfehlung": [14]
+   },
+   "mouthDimpleRight": {
+    "au_ict": [14],
+    "au_empfehlung": [14]
+   },
+   "mouthFrownLeft": {
+    "au_ict": [15],
+    "au_empfehlung": [15]
+   },
+   "mouthFrownRight": {
+    "au_ict": [15],
+    "au_empfehlung": [15]
+   },
+   "mouthLowerDownLeft": {
+    "au_ict": [16],
+    "au_empfehlung": [16]
+   },
+   "mouthLowerDownRight": {
+    "au_ict": [16],
+    "au_empfehlung": [16]
+   },
+   "mouthShrugLower": {
+    "au_ict": [17],
+    "au_empfehlung": [17]
+   },
+   "mouthPucker": {
+    "au_ict": [18],
+    "au_empfehlung": [18]
+   },
+   "mouthStretchLeft": {
+    "au_ict": [20],
+    "au_empfehlung": [20]
+   },
+   "mouthStretchRight": {
+    "au_ict": [20],
+    "au_empfehlung": [20]
+   },
+   "mouthFunnel": {
+    "au_ict": [22],
+    "au_empfehlung": [22]
+   },
+   "mouthPressLeft": {
+    "au_ict": [24],
+    "au_empfehlung": [24, 23],
+    "hinweis": "AU 23 hat keine eigene ARKit-Form"
+   },
+   "mouthPressRight": {
+    "au_ict": [24],
+    "au_empfehlung": [24, 23],
+    "hinweis": "AU 23 hat keine eigene ARKit-Form"
+   },
+   "mouthRollLower": {
+    "au_ict": [28],
+    "au_empfehlung": [28]
+   },
+   "mouthRollUpper": {
+    "au_ict": [28],
+    "au_empfehlung": [28]
+   },
+   "jawOpen": {
+    "au_ict": [27],
+    "au_empfehlung": [26, 27],
+    "hinweis": "bis etwa 0.5 AU 26, darüber AU 27"
+   },
+   "jawForward": {
+    "au_ict": [29],
+    "au_empfehlung": [29]
+   },
+   "jawLeft": {
+    "au_ict": [30],
+    "au_empfehlung": [30]
+   },
+   "jawRight": {
+    "au_ict": [30],
+    "au_empfehlung": [30]
+   },
+   "cheekPuff": {
+    "au_ict": [33],
+    "au_empfehlung": [34, 33],
+    "hinweis": "ICT teilt links und rechts"
+   },
+   "eyeBlinkLeft": {
+    "au_ict": [45],
+    "au_empfehlung": [45, 43]
+   },
+   "eyeBlinkRight": {
+    "au_ict": [45],
+    "au_empfehlung": [45, 43]
+   },
+   "eyeLookOutLeft": {
+    "au_ict": [61],
+    "au_empfehlung": [61]
+   },
+   "eyeLookInRight": {
+    "au_ict": [61],
+    "au_empfehlung": [61]
+   },
+   "eyeLookOutRight": {
+    "au_ict": [62],
+    "au_empfehlung": [62]
+   },
+   "eyeLookInLeft": {
+    "au_ict": [62],
+    "au_empfehlung": [62]
+   },
+   "eyeLookUpLeft": {
+    "au_ict": [63],
+    "au_empfehlung": [63]
+   },
+   "eyeLookUpRight": {
+    "au_ict": [63],
+    "au_empfehlung": [63]
+   },
+   "eyeLookDownLeft": {
+    "au_ict": [64],
+    "au_empfehlung": [64]
+   },
+   "eyeLookDownRight": {
+    "au_ict": [64],
+    "au_empfehlung": [64]
+   },
+   "mouthClose": {
+    "au_ict": [],
+    "au_empfehlung": [8],
+    "hinweis": "schließt die Lippen bei offenem Kiefer, nie größer als jawOpen"
+   },
+   "mouthLeft": {
+    "au_ict": [],
+    "au_empfehlung": [],
+    "hinweis": "seitliches Verziehen, keine eigene AU"
+   },
+   "mouthRight": {
+    "au_ict": [],
+    "au_empfehlung": [],
+    "hinweis": "seitliches Verziehen, keine eigene AU"
+   },
+   "tongueOut": {
+    "au_ict": [],
+    "au_empfehlung": [19],
+    "hinweis": "fehlt in ICT-FaceKit"
+   }
+  }
+ },
+ "au_zu_arkit": {
+  "quelle": [
+   "ict"
+  ],
+  "pruefung": "eigener_startwert (umgekehrte Tabelle, ergänzt)",
+  "gewicht_bei_au_1": {
+   "1": {
+    "browInnerUp": 1.0
+   },
+   "2": {
+    "browOuterUpLeft": 1.0,
+    "browOuterUpRight": 1.0
+   },
+   "4": {
+    "browDownLeft": 1.0,
+    "browDownRight": 1.0
+   },
+   "5": {
+    "eyeWideLeft": 1.0,
+    "eyeWideRight": 1.0
+   },
+   "6": {
+    "cheekSquintLeft": 1.0,
+    "cheekSquintRight": 1.0
+   },
+   "7": {
+    "eyeSquintLeft": 1.0,
+    "eyeSquintRight": 1.0
+   },
+   "8": {
+    "mouthClose": 1.0
+   },
+   "9": {
+    "noseSneerLeft": 1.0,
+    "noseSneerRight": 1.0
+   },
+   "10": {
+    "mouthUpperUpLeft": 1.0,
+    "mouthUpperUpRight": 1.0
+   },
+   "12": {
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0
+   },
+   "14": {
+    "mouthDimpleLeft": 1.0,
+    "mouthDimpleRight": 1.0
+   },
+   "15": {
+    "mouthFrownLeft": 1.0,
+    "mouthFrownRight": 1.0
+   },
+   "16": {
+    "mouthLowerDownLeft": 1.0,
+    "mouthLowerDownRight": 1.0
+   },
+   "17": {
+    "mouthShrugLower": 1.0,
+    "mouthShrugUpper": 0.5
+   },
+   "18": {
+    "mouthPucker": 1.0
+   },
+   "19": {
+    "tongueOut": 1.0
+   },
+   "20": {
+    "mouthStretchLeft": 1.0,
+    "mouthStretchRight": 1.0
+   },
+   "22": {
+    "mouthFunnel": 1.0
+   },
+   "24": {
+    "mouthPressLeft": 1.0,
+    "mouthPressRight": 1.0
+   },
+   "26": {
+    "jawOpen": 0.5
+   },
+   "28": {
+    "mouthRollLower": 1.0,
+    "mouthRollUpper": 1.0
+   },
+   "29": {
+    "jawForward": 1.0
+   },
+   "34": {
+    "cheekPuff": 1.0
+   },
+   "45": {
+    "eyeBlinkLeft": 1.0,
+    "eyeBlinkRight": 1.0
+   },
+   "61": {
+    "eyeLookOutLeft": 1.0,
+    "eyeLookInRight": 1.0
+   },
+   "62": {
+    "eyeLookOutRight": 1.0,
+    "eyeLookInLeft": 1.0
+   },
+   "63": {
+    "eyeLookUpLeft": 1.0,
+    "eyeLookUpRight": 1.0
+   },
+   "64": {
+    "eyeLookDownLeft": 1.0,
+    "eyeLookDownRight": 1.0
+   },
+   "23": {
+    "mouthPressLeft": 0.6,
+    "mouthPressRight": 0.6,
+    "mouthRollLower": 0.25,
+    "mouthRollUpper": 0.2
+   },
+   "25": {
+    "mouthLowerDownLeft": 0.3,
+    "mouthLowerDownRight": 0.3,
+    "mouthUpperUpLeft": 0.15,
+    "mouthUpperUpRight": 0.15,
+    "jawOpen": 0.05
+   },
+   "27": {
+    "jawOpen": 1.0
+   },
+   "30_links": {
+    "jawLeft": 1.0
+   },
+   "30_rechts": {
+    "jawRight": 1.0
+   },
+   "43": {
+    "eyeBlinkLeft": 1.0,
+    "eyeBlinkRight": 1.0
+   }
+  }
+ },
+ "korrekturformen": {
+  "quelle": [],
+  "pruefung": "eigener_startwert (Fachwissen, keine Messung)",
+  "regel": "Gewicht der Korrektur = Produkt der Auslöser",
+  "liste": [
+   {
+    "ausloeser": [
+     "browInnerUp",
+     "browDown"
+    ],
+    "zweck": "Trauerbraue: Falten senkrecht und waagerecht zugleich"
+   },
+   {
+    "ausloeser": [
+     "mouthSmile",
+     "cheekSquint"
+    ],
+    "zweck": "Wange wölbt sich, Unterlid schiebt hoch, Krähenfüße"
+   },
+   {
+    "ausloeser": [
+     "mouthSmile",
+     "jawOpen"
+    ],
+    "zweck": "Mundwinkel nicht überdehnen"
+   },
+   {
+    "ausloeser": [
+     "mouthSmile",
+     "mouthPucker"
+    ],
+    "zweck": "gegensätzliche Formen begrenzen"
+   },
+   {
+    "ausloeser": [
+     "mouthFunnel",
+     "jawOpen"
+    ],
+    "zweck": "rundes O ohne Einfallen"
+   },
+   {
+    "ausloeser": [
+     "jawOpen",
+     "mouthClose"
+    ],
+    "zweck": "Lippen dicht bei offenem Kiefer"
+   },
+   {
+    "ausloeser": [
+     "eyeBlink",
+     "eyeLookDown"
+    ],
+    "zweck": "Lid nicht doppelt senken"
+   },
+   {
+    "ausloeser": [
+     "eyeBlink",
+     "eyeSquint"
+    ],
+    "zweck": "Lider kreuzen sich nicht"
+   },
+   {
+    "ausloeser": [
+     "noseSneer",
+     "mouthUpperUp"
+    ],
+    "zweck": "Nasolabialfalte nicht doppelt"
+   },
+   {
+    "ausloeser": [
+     "mouthFrown",
+     "mouthStretch"
+    ],
+    "zweck": "Mundwinkel nicht überdehnen"
+   }
+  ]
+ },
+ "mimik_zeiten": {
+  "quelle": [
+   "schmidt2006",
+   "schmidt2009"
+  ],
+  "pruefung": "geprueft",
+  "laecheln_anstieg_s": {
+   "gestellt_2006": [0.555, 0.169],
+   "spontan_2006": [0.591, 0.259],
+   "gestellt_2009": [0.544, 0.174],
+   "spontan_2009": [0.6, 0.245]
+  },
+  "laecheln_abfall_s": {
+   "gestellt": [0.643, 0.173],
+   "spontan": [0.555, 0.251]
+  },
+  "laecheln_anstieg_groesse_relativ_zur_mundbreite": {
+   "gestellt": [0.187, 0.05],
+   "spontan": [0.094, 0.054]
+  },
+  "laecheln_hoechsttempo_relativ": {
+   "gestellt": [0.03, 0.011],
+   "spontan": [0.012, 0.007]
+  },
+  "brauenheben_anstieg_s": {
+   "gestellt": [0.489, 0.178],
+   "spontan": [0.738, 0.543]
+  },
+  "unterschied_dauer_links_rechts_s": {
+   "gestellt": [0.121, 0.132],
+   "spontan": [0.169, 0.163]
+  },
+  "anteil_mit_AU6": {
+   "spontan": 0.97,
+   "gestellt": 0.56
+  },
+  "format": "[Mittel, SD]",
+  "startwerte_programm": {
+   "pruefung": "eigener_startwert",
+   "halten_s": [0.5, 4.0],
+   "versatz_zwischen_aus_s": [0.03, 0.12],
+   "versatz_links_rechts_s": [0, 0.08],
+   "kurve": "weich beschleunigt, Abfall langsamer als Anstieg"
+  }
+ },
+ "viseme": {
+  "quelle": [
+   "oculus",
+   "talkinghead"
+  ],
+  "pruefung": "arkit_startwert: eigener_startwert; arkit_talkinghead: geprueft (MIT-Quelltext)",
+  "hinweis": "Die 15 Namen folgen Oculus. TalkingHead nennt ih, oh, ou dort I, O, U.",
+  "liste": {
+   "sil": {
+    "laute": "Stille",
+    "hinweis": "",
+    "arkit_startwert": {},
+    "arkit_talkinghead": {}
+   },
+   "PP": {
+    "laute": "p b m",
+    "hinweis": "Lippen müssen ganz schließen",
+    "arkit_startwert": {
+     "jawOpen": 0.06,
+     "mouthClose": 0.06,
+     "mouthPressLeft": 0.4,
+     "mouthPressRight": 0.4,
+     "mouthRollLower": 0.25,
+     "mouthRollUpper": 0.15
+    },
+    "arkit_talkinghead": {
+     "mouthRollLower": 0.8,
+     "mouthRollUpper": 0.8,
+     "mouthUpperUpLeft": 0.3,
+     "mouthUpperUpRight": 0.3
+    }
+   },
+   "FF": {
+    "laute": "f v w",
+    "hinweis": "Unterlippe an obere Schneidezähne",
+    "arkit_startwert": {
+     "jawOpen": 0.08,
+     "mouthRollLower": 0.45,
+     "mouthUpperUpLeft": 0.2,
+     "mouthUpperUpRight": 0.2,
+     "mouthShrugLower": 0.15
+    },
+    "arkit_talkinghead": {
+     "mouthPucker": 1.0,
+     "mouthShrugUpper": 1.0,
+     "mouthLowerDownLeft": 0.2,
+     "mouthLowerDownRight": 0.2,
+     "mouthDimpleLeft": 1.0,
+     "mouthDimpleRight": 1.0,
+     "mouthRollLower": 1.0
+    }
+   },
+   "TH": {
+    "laute": "engl. th",
+    "hinweis": "nur Englisch",
+    "arkit_startwert": {
+     "jawOpen": 0.16,
+     "tongueOut": 0.35,
+     "mouthLowerDownLeft": 0.2,
+     "mouthLowerDownRight": 0.2,
+     "mouthUpperUpLeft": 0.1,
+     "mouthUpperUpRight": 0.1
+    },
+    "arkit_talkinghead": {
+     "mouthRollUpper": 0.6,
+     "jawOpen": 0.2,
+     "tongueOut": 0.4
+    }
+   },
+   "DD": {
+    "laute": "t d",
+    "hinweis": "Zunge am Zahndamm",
+    "arkit_startwert": {
+     "jawOpen": 0.14,
+     "mouthLowerDownLeft": 0.25,
+     "mouthLowerDownRight": 0.25,
+     "mouthUpperUpLeft": 0.1,
+     "mouthUpperUpRight": 0.1,
+     "mouthStretchLeft": 0.08,
+     "mouthStretchRight": 0.08
+    },
+    "arkit_talkinghead": {
+     "mouthPressLeft": 0.8,
+     "mouthPressRight": 0.8,
+     "mouthFunnel": 0.5,
+     "jawOpen": 0.2
+    }
+   },
+   "kk": {
+    "laute": "k g ch ng h",
+    "hinweis": "Lippen folgen dem Nachbarvokal",
+    "arkit_startwert": {
+     "jawOpen": 0.2,
+     "mouthLowerDownLeft": 0.18,
+     "mouthLowerDownRight": 0.18,
+     "mouthUpperUpLeft": 0.08,
+     "mouthUpperUpRight": 0.08,
+     "mouthStretchLeft": 0.05,
+     "mouthStretchRight": 0.05
+    },
+    "arkit_talkinghead": {
+     "mouthLowerDownLeft": 0.4,
+     "mouthLowerDownRight": 0.4,
+     "mouthDimpleLeft": 0.3,
+     "mouthDimpleRight": 0.3,
+     "mouthFunnel": 0.3,
+     "mouthPucker": 0.3,
+     "jawOpen": 0.15
+    }
+   },
+   "CH": {
+    "laute": "sch tsch dsch",
+    "hinweis": "Lippen vor und rund",
+    "arkit_startwert": {
+     "jawOpen": 0.1,
+     "mouthFunnel": 0.55,
+     "mouthPucker": 0.2,
+     "mouthLowerDownLeft": 0.15,
+     "mouthLowerDownRight": 0.15
+    },
+    "arkit_talkinghead": {
+     "mouthPucker": 0.5,
+     "jawOpen": 0.2
+    }
+   },
+   "SS": {
+    "laute": "s ß z",
+    "hinweis": "Zähne fast geschlossen sichtbar",
+    "arkit_startwert": {
+     "jawOpen": 0.05,
+     "mouthStretchLeft": 0.2,
+     "mouthStretchRight": 0.2,
+     "mouthSmileLeft": 0.1,
+     "mouthSmileRight": 0.1,
+     "mouthLowerDownLeft": 0.3,
+     "mouthLowerDownRight": 0.3,
+     "mouthUpperUpLeft": 0.12,
+     "mouthUpperUpRight": 0.12
+    },
+    "arkit_talkinghead": {
+     "mouthPressLeft": 0.8,
+     "mouthPressRight": 0.8,
+     "mouthLowerDownLeft": 0.5,
+     "mouthLowerDownRight": 0.5,
+     "jawOpen": 0.1
+    }
+   },
+   "nn": {
+    "laute": "n l",
+    "hinweis": "",
+    "arkit_startwert": {
+     "jawOpen": 0.13,
+     "mouthLowerDownLeft": 0.18,
+     "mouthLowerDownRight": 0.18,
+     "mouthUpperUpLeft": 0.06,
+     "mouthUpperUpRight": 0.06
+    },
+    "arkit_talkinghead": {
+     "mouthLowerDownLeft": 0.4,
+     "mouthLowerDownRight": 0.4,
+     "mouthDimpleLeft": 0.3,
+     "mouthDimpleRight": 0.3,
+     "mouthFunnel": 0.3,
+     "mouthPucker": 0.3,
+     "jawOpen": 0.15,
+     "tongueOut": 0.2
+    }
+   },
+   "RR": {
+    "laute": "engl. r",
+    "hinweis": "im Deutschen lieber kk verwenden (hinten gebildet)",
+    "arkit_startwert": {
+     "jawOpen": 0.14,
+     "mouthFunnel": 0.3,
+     "mouthPucker": 0.2
+    },
+    "arkit_talkinghead": {
+     "mouthPucker": 0.5,
+     "jawOpen": 0.2
+    }
+   },
+   "aa": {
+    "laute": "a",
+    "hinweis": "",
+    "arkit_startwert": {
+     "jawOpen": 0.6,
+     "mouthLowerDownLeft": 0.2,
+     "mouthLowerDownRight": 0.2,
+     "mouthUpperUpLeft": 0.12,
+     "mouthUpperUpRight": 0.12
+    },
+    "arkit_talkinghead": {
+     "jawOpen": 0.6
+    }
+   },
+   "E": {
+    "laute": "e ä",
+    "hinweis": "",
+    "arkit_startwert": {
+     "jawOpen": 0.32,
+     "mouthStretchLeft": 0.15,
+     "mouthStretchRight": 0.15,
+     "mouthSmileLeft": 0.12,
+     "mouthSmileRight": 0.12,
+     "mouthLowerDownLeft": 0.2,
+     "mouthLowerDownRight": 0.2,
+     "mouthUpperUpLeft": 0.1,
+     "mouthUpperUpRight": 0.1
+    },
+    "arkit_talkinghead": {
+     "mouthPressLeft": 0.8,
+     "mouthPressRight": 0.8,
+     "mouthDimpleLeft": 1.0,
+     "mouthDimpleRight": 1.0,
+     "jawOpen": 0.3
+    }
+   },
+   "ih": {
+    "laute": "i",
+    "hinweis": "breit",
+    "arkit_startwert": {
+     "jawOpen": 0.18,
+     "mouthSmileLeft": 0.2,
+     "mouthSmileRight": 0.2,
+     "mouthStretchLeft": 0.2,
+     "mouthStretchRight": 0.2,
+     "mouthLowerDownLeft": 0.15,
+     "mouthLowerDownRight": 0.15,
+     "mouthUpperUpLeft": 0.08,
+     "mouthUpperUpRight": 0.08
+    },
+    "arkit_talkinghead": {
+     "mouthPressLeft": 0.6,
+     "mouthPressRight": 0.6,
+     "mouthDimpleLeft": 0.6,
+     "mouthDimpleRight": 0.6,
+     "jawOpen": 0.2
+    }
+   },
+   "oh": {
+    "laute": "o ö",
+    "hinweis": "rund, mittel offen",
+    "arkit_startwert": {
+     "jawOpen": 0.38,
+     "mouthFunnel": 0.45,
+     "mouthPucker": 0.25
+    },
+    "arkit_talkinghead": {
+     "mouthPucker": 1.0,
+     "jawForward": 0.6,
+     "jawOpen": 0.2
+    }
+   },
+   "ou": {
+    "laute": "u ü",
+    "hinweis": "rund, eng",
+    "arkit_startwert": {
+     "jawOpen": 0.16,
+     "mouthPucker": 0.7,
+     "mouthFunnel": 0.3
+    },
+    "arkit_talkinghead": {
+     "mouthFunnel": 1.0
+    }
+   }
+  }
+ },
+ "laute_zu_visemen": {
+  "quelle": [
+   "oculus",
+   "talkinghead"
+  ],
+  "pruefung": "eigener_startwert (Lautlehre; Oculus-Grundzuordnung nur aus Suchauszug)",
+  "abweichung_talkinghead": "Dort wird ö zu E, ü zu I+U und sch zu SS. Wir nehmen runde Lippen, weil diese Laute im Deutschen gerundet sind.",
+  "leseregel": "Muster von oben nach unten prüfen (längste zuerst), ^ = Wortanfang, $ = Wortende",
+  "deutsch_ipa": {
+   "p": "PP",
+   "b": "PP",
+   "m": "PP",
+   "pf": [
+    "PP",
+    "FF"
+   ],
+   "f": "FF",
+   "v": "FF",
+   "t": "DD",
+   "d": "DD",
+   "n": "nn",
+   "l": "nn",
+   "k": "kk",
+   "g": "kk",
+   "ŋ": "kk",
+   "x": "kk",
+   "ç": "ih",
+   "j": "ih",
+   "ʁ": "kk",
+   "ɐ": "aa",
+   "h": null,
+   "ʔ": null,
+   "s": "SS",
+   "z": "SS",
+   "ts": [
+    "DD",
+    "SS"
+   ],
+   "ʃ": "CH",
+   "ʒ": "CH",
+   "tʃ": [
+    "DD",
+    "CH"
+   ],
+   "dʒ": [
+    "DD",
+    "CH"
+   ],
+   "a": "aa",
+   "aː": "aa",
+   "ɛ": "E",
+   "ɛː": "E",
+   "eː": "ih",
+   "ə": "E",
+   "ɪ": "ih",
+   "iː": "ih",
+   "ɔ": "oh",
+   "oː": "oh",
+   "ʊ": "ou",
+   "uː": "ou",
+   "œ": "oh",
+   "øː": "oh",
+   "ʏ": "ou",
+   "yː": "ou",
+   "aɪ": [
+    "aa",
+    "ih"
+   ],
+   "aʊ": [
+    "aa",
+    "ou"
+   ],
+   "ɔʏ": [
+    "oh",
+    "ih"
+   ]
+  },
+  "deutsch_buchstaben": [
+   {
+    "muster": "tsch",
+    "viseme": [
+     "DD",
+     "CH"
+    ]
+   },
+   {
+    "muster": "dsch",
+    "viseme": [
+     "DD",
+     "CH"
+    ]
+   },
+   {
+    "muster": "sch",
+    "viseme": [
+     "CH"
+    ]
+   },
+   {
+    "muster": "chs",
+    "viseme": [
+     "kk",
+     "SS"
+    ]
+   },
+   {
+    "muster": "ch",
+    "viseme": [
+     "kk"
+    ],
+    "hinweis": "nach e i ä ö ü und Mitlauten: ih"
+   },
+   {
+    "muster": "ck",
+    "viseme": [
+     "kk"
+    ]
+   },
+   {
+    "muster": "ng",
+    "viseme": [
+     "kk"
+    ]
+   },
+   {
+    "muster": "nk",
+    "viseme": [
+     "kk"
+    ]
+   },
+   {
+    "muster": "pf",
+    "viseme": [
+     "PP",
+     "FF"
+    ]
+   },
+   {
+    "muster": "ph",
+    "viseme": [
+     "FF"
+    ]
+   },
+   {
+    "muster": "qu",
+    "viseme": [
+     "kk",
+     "FF"
+    ]
+   },
+   {
+    "muster": "tz",
+    "viseme": [
+     "DD",
+     "SS"
+    ]
+   },
+   {
+    "muster": "ts",
+    "viseme": [
+     "DD",
+     "SS"
+    ]
+   },
+   {
+    "muster": "th",
+    "viseme": [
+     "DD"
+    ]
+   },
+   {
+    "muster": "dt",
+    "viseme": [
+     "DD"
+    ]
+   },
+   {
+    "muster": "^sp",
+    "viseme": [
+     "CH",
+     "PP"
+    ],
+    "hinweis": "nur am Wort- oder Silbenanfang"
+   },
+   {
+    "muster": "^st",
+    "viseme": [
+     "CH",
+     "DD"
+    ],
+    "hinweis": "nur am Wort- oder Silbenanfang"
+   },
+   {
+    "muster": "ss",
+    "viseme": [
+     "SS"
+    ]
+   },
+   {
+    "muster": "ß",
+    "viseme": [
+     "SS"
+    ]
+   },
+   {
+    "muster": "äu",
+    "viseme": [
+     "oh",
+     "ih"
+    ]
+   },
+   {
+    "muster": "eu",
+    "viseme": [
+     "oh",
+     "ih"
+    ]
+   },
+   {
+    "muster": "ei",
+    "viseme": [
+     "aa",
+     "ih"
+    ]
+   },
+   {
+    "muster": "ai",
+    "viseme": [
+     "aa",
+     "ih"
+    ]
+   },
+   {
+    "muster": "ey",
+    "viseme": [
+     "aa",
+     "ih"
+    ]
+   },
+   {
+    "muster": "ay",
+    "viseme": [
+     "aa",
+     "ih"
+    ]
+   },
+   {
+    "muster": "au",
+    "viseme": [
+     "aa",
+     "ou"
+    ]
+   },
+   {
+    "muster": "ie",
+    "viseme": [
+     "ih"
+    ]
+   },
+   {
+    "muster": "ih",
+    "viseme": [
+     "ih"
+    ]
+   },
+   {
+    "muster": "eh",
+    "viseme": [
+     "ih"
+    ]
+   },
+   {
+    "muster": "ee",
+    "viseme": [
+     "ih"
+    ]
+   },
+   {
+    "muster": "ah",
+    "viseme": [
+     "aa"
+    ]
+   },
+   {
+    "muster": "aa",
+    "viseme": [
+     "aa"
+    ]
+   },
+   {
+    "muster": "oh",
+    "viseme": [
+     "oh"
+    ]
+   },
+   {
+    "muster": "oo",
+    "viseme": [
+     "oh"
+    ]
+   },
+   {
+    "muster": "uh",
+    "viseme": [
+     "ou"
+    ]
+   },
+   {
+    "muster": "äh",
+    "viseme": [
+     "E"
+    ]
+   },
+   {
+    "muster": "öh",
+    "viseme": [
+     "oh"
+    ]
+   },
+   {
+    "muster": "üh",
+    "viseme": [
+     "ou"
+    ]
+   },
+   {
+    "muster": "er$",
+    "viseme": [
+     "aa"
+    ],
+    "hinweis": "am Wortende, schwach (Gewicht 0.4)"
+   },
+   {
+    "muster": "en$",
+    "viseme": [
+     "nn"
+    ],
+    "hinweis": "am Wortende, schwach (Gewicht 0.6)"
+   },
+   {
+    "muster": "a",
+    "viseme": [
+     "aa"
+    ]
+   },
+   {
+    "muster": "ä",
+    "viseme": [
+     "E"
+    ]
+   },
+   {
+    "muster": "b",
+    "viseme": [
+     "PP"
+    ]
+   },
+   {
+    "muster": "c",
+    "viseme": [
+     "kk"
+    ]
+   },
+   {
+    "muster": "d",
+    "viseme": [
+     "DD"
+    ]
+   },
+   {
+    "muster": "e",
+    "viseme": [
+     "E"
+    ]
+   },
+   {
+    "muster": "f",
+    "viseme": [
+     "FF"
+    ]
+   },
+   {
+    "muster": "g",
+    "viseme": [
+     "kk"
+    ]
+   },
+   {
+    "muster": "h",
+    "viseme": [],
+    "hinweis": "stumm für die Lippen, nimmt den nächsten Vokal vorweg"
+   },
+   {
+    "muster": "i",
+    "viseme": [
+     "ih"
+    ]
+   },
+   {
+    "muster": "j",
+    "viseme": [
+     "ih"
+    ]
+   },
+   {
+    "muster": "k",
+    "viseme": [
+     "kk"
+    ]
+   },
+   {
+    "muster": "l",
+    "viseme": [
+     "nn"
+    ]
+   },
+   {
+    "muster": "m",
+    "viseme": [
+     "PP"
+    ]
+   },
+   {
+    "muster": "n",
+    "viseme": [
+     "nn"
+    ]
+   },
+   {
+    "muster": "o",
+    "viseme": [
+     "oh"
+    ]
+   },
+   {
+    "muster": "ö",
+    "viseme": [
+     "oh"
+    ]
+   },
+   {
+    "muster": "p",
+    "viseme": [
+     "PP"
+    ]
+   },
+   {
+    "muster": "q",
+    "viseme": [
+     "kk"
+    ]
+   },
+   {
+    "muster": "r",
+    "viseme": [
+     "kk"
+    ],
+    "hinweis": "schwach (0.5); nach Vokal oft nur aa"
+   },
+   {
+    "muster": "s",
+    "viseme": [
+     "SS"
+    ]
+   },
+   {
+    "muster": "t",
+    "viseme": [
+     "DD"
+    ]
+   },
+   {
+    "muster": "u",
+    "viseme": [
+     "ou"
+    ]
+   },
+   {
+    "muster": "ü",
+    "viseme": [
+     "ou"
+    ]
+   },
+   {
+    "muster": "v",
+    "viseme": [
+     "FF"
+    ]
+   },
+   {
+    "muster": "w",
+    "viseme": [
+     "FF"
+    ]
+   },
+   {
+    "muster": "x",
+    "viseme": [
+     "kk",
+     "SS"
+    ]
+   },
+   {
+    "muster": "y",
+    "viseme": [
+     "ou"
+    ],
+    "hinweis": "in Fremdwörtern am Ende ih"
+   },
+   {
+    "muster": "z",
+    "viseme": [
+     "DD",
+     "SS"
+    ]
+   }
+  ],
+  "englisch_arpabet": {
+   "AA": "aa",
+   "AE": "aa",
+   "AH": "aa",
+   "AO": "oh",
+   "AW": [
+    "aa",
+    "ou"
+   ],
+   "AY": [
+    "aa",
+    "ih"
+   ],
+   "EH": "E",
+   "ER": "RR",
+   "EY": [
+    "E",
+    "ih"
+   ],
+   "IH": "ih",
+   "IY": "ih",
+   "OW": [
+    "oh",
+    "ou"
+   ],
+   "OY": [
+    "oh",
+    "ih"
+   ],
+   "UH": "ou",
+   "UW": "ou",
+   "B": "PP",
+   "P": "PP",
+   "M": "PP",
+   "F": "FF",
+   "V": "FF",
+   "TH": "TH",
+   "DH": "TH",
+   "T": "DD",
+   "D": "DD",
+   "N": "nn",
+   "L": "nn",
+   "K": "kk",
+   "G": "kk",
+   "NG": "kk",
+   "HH": null,
+   "S": "SS",
+   "Z": "SS",
+   "SH": "CH",
+   "ZH": "CH",
+   "CH": [
+    "DD",
+    "CH"
+   ],
+   "JH": [
+    "DD",
+    "CH"
+   ],
+   "R": "RR",
+   "W": "ou",
+   "Y": "ih"
+  },
+  "englisch_buchstaben": [
+   {
+    "muster": "tch",
+    "viseme": [
+     "DD",
+     "CH"
+    ]
+   },
+   {
+    "muster": "igh",
+    "viseme": [
+     "aa",
+     "ih"
+    ]
+   },
+   {
+    "muster": "sh",
+    "viseme": [
+     "CH"
+    ]
+   },
+   {
+    "muster": "ch",
+    "viseme": [
+     "DD",
+     "CH"
+    ]
+   },
+   {
+    "muster": "th",
+    "viseme": [
+     "TH"
+    ]
+   },
+   {
+    "muster": "ph",
+    "viseme": [
+     "FF"
+    ]
+   },
+   {
+    "muster": "wh",
+    "viseme": [
+     "ou"
+    ]
+   },
+   {
+    "muster": "ck",
+    "viseme": [
+     "kk"
+    ]
+   },
+   {
+    "muster": "ng",
+    "viseme": [
+     "kk"
+    ]
+   },
+   {
+    "muster": "qu",
+    "viseme": [
+     "kk",
+     "ou"
+    ]
+   },
+   {
+    "muster": "^kn",
+    "viseme": [
+     "nn"
+    ]
+   },
+   {
+    "muster": "^wr",
+    "viseme": [
+     "RR"
+    ]
+   },
+   {
+    "muster": "ee",
+    "viseme": [
+     "ih"
+    ]
+   },
+   {
+    "muster": "ea",
+    "viseme": [
+     "ih"
+    ]
+   },
+   {
+    "muster": "oo",
+    "viseme": [
+     "ou"
+    ]
+   },
+   {
+    "muster": "ou",
+    "viseme": [
+     "aa",
+     "ou"
+    ]
+   },
+   {
+    "muster": "ow",
+    "viseme": [
+     "oh",
+     "ou"
+    ]
+   },
+   {
+    "muster": "oa",
+    "viseme": [
+     "oh",
+     "ou"
+    ]
+   },
+   {
+    "muster": "ai",
+    "viseme": [
+     "E",
+     "ih"
+    ]
+   },
+   {
+    "muster": "ay",
+    "viseme": [
+     "E",
+     "ih"
+    ]
+   },
+   {
+    "muster": "oy",
+    "viseme": [
+     "oh",
+     "ih"
+    ]
+   },
+   {
+    "muster": "oi",
+    "viseme": [
+     "oh",
+     "ih"
+    ]
+   },
+   {
+    "muster": "au",
+    "viseme": [
+     "oh"
+    ]
+   },
+   {
+    "muster": "aw",
+    "viseme": [
+     "oh"
+    ]
+   },
+   {
+    "muster": "er",
+    "viseme": [
+     "RR"
+    ]
+   },
+   {
+    "muster": "ir",
+    "viseme": [
+     "RR"
+    ]
+   },
+   {
+    "muster": "ur",
+    "viseme": [
+     "RR"
+    ]
+   },
+   {
+    "muster": "e$",
+    "viseme": [],
+    "hinweis": "am Wortende stumm"
+   },
+   {
+    "muster": "a",
+    "viseme": [
+     "aa"
+    ]
+   },
+   {
+    "muster": "b",
+    "viseme": [
+     "PP"
+    ]
+   },
+   {
+    "muster": "c",
+    "viseme": [
+     "kk"
+    ],
+    "hinweis": "vor e i y: SS"
+   },
+   {
+    "muster": "d",
+    "viseme": [
+     "DD"
+    ]
+   },
+   {
+    "muster": "e",
+    "viseme": [
+     "E"
+    ]
+   },
+   {
+    "muster": "f",
+    "viseme": [
+     "FF"
+    ]
+   },
+   {
+    "muster": "g",
+    "viseme": [
+     "kk"
+    ],
+    "hinweis": "vor e i y oft DD CH"
+   },
+   {
+    "muster": "h",
+    "viseme": []
+   },
+   {
+    "muster": "i",
+    "viseme": [
+     "ih"
+    ]
+   },
+   {
+    "muster": "j",
+    "viseme": [
+     "DD",
+     "CH"
+    ]
+   },
+   {
+    "muster": "k",
+    "viseme": [
+     "kk"
+    ]
+   },
+   {
+    "muster": "l",
+    "viseme": [
+     "nn"
+    ]
+   },
+   {
+    "muster": "m",
+    "viseme": [
+     "PP"
+    ]
+   },
+   {
+    "muster": "n",
+    "viseme": [
+     "nn"
+    ]
+   },
+   {
+    "muster": "o",
+    "viseme": [
+     "oh"
+    ]
+   },
+   {
+    "muster": "p",
+    "viseme": [
+     "PP"
+    ]
+   },
+   {
+    "muster": "q",
+    "viseme": [
+     "kk"
+    ]
+   },
+   {
+    "muster": "r",
+    "viseme": [
+     "RR"
+    ]
+   },
+   {
+    "muster": "s",
+    "viseme": [
+     "SS"
+    ]
+   },
+   {
+    "muster": "t",
+    "viseme": [
+     "DD"
+    ]
+   },
+   {
+    "muster": "u",
+    "viseme": [
+     "aa"
+    ]
+   },
+   {
+    "muster": "v",
+    "viseme": [
+     "FF"
+    ]
+   },
+   {
+    "muster": "w",
+    "viseme": [
+     "ou"
+    ]
+   },
+   {
+    "muster": "x",
+    "viseme": [
+     "kk",
+     "SS"
+    ]
+   },
+   {
+    "muster": "y",
+    "viseme": [
+     "ih"
+    ]
+   },
+   {
+    "muster": "z",
+    "viseme": [
+     "SS"
+    ]
+   }
+  ]
+ },
+ "sprachsteuerung": {
+  "quelle": [
+   "elevenlabs",
+   "chandra2009"
+  ],
+  "elevenlabs": {
+   "pruefung": "geprueft",
+   "endpunkt": "POST /v1/text-to-speech/{voice_id}/with-timestamps",
+   "felder": [
+    "audio_base64",
+    "alignment",
+    "normalized_alignment"
+   ],
+   "unterfelder": [
+    "characters",
+    "character_start_times_seconds",
+    "character_end_times_seconds"
+   ],
+   "rat": "normalized_alignment bevorzugen, weil dort Zahlen ausgeschrieben sind"
+  },
+  "mund_vor_ton_s": {
+   "pruefung": "geprueft",
+   "bereich": [0.1, 0.3],
+   "zwischen_vokalen": [0.127, 0.188]
+  },
+  "silbentakt_hz": {
+   "pruefung": "geprueft",
+   "bereich": [2, 7]
+  },
+  "startwerte_programm": {
+   "pruefung": "eigener_startwert",
+   "vorlauf_lippenschluss_s": 0.12,
+   "vorlauf_andere_s": 0.07,
+   "ueberblendung_s": [0.06, 0.12],
+   "mindestdauer_lippenschluss_s": 0.05,
+   "max_wechsel_pro_s": 12,
+   "jawOpen_obergrenze": 0.6
+  }
+ },
+ "augenverhalten": {
+  "quelle": [
+   "bekerman2014",
+   "ruefer2005",
+   "periokular",
+   "pupille",
+   "bentivoglio1997",
+   "kwon2013",
+   "wouters2001",
+   "collewijn1988",
+   "duchowski2017",
+   "mikrosakkaden",
+   "stahl1999",
+   "erkelens1989",
+   "rogers2018",
+   "ho2015"
+  ],
+  "augapfel_mm": {
+   "quer": 24.2,
+   "hoch": 23.7,
+   "tief": [22.0, 24.8],
+   "streubereich_quer": [21, 27],
+   "pruefung": "geprueft",
+   "quelle": "bekerman2014"
+  },
+  "iris_durchmesser_mm": {
+   "alle": [11.71, 0.42],
+   "mann": [11.77, 0.37],
+   "frau": [11.64, 0.47],
+   "pruefung": "geprueft",
+   "quelle": "ruefer2005"
+  },
+  "hornhaut": {
+   "kruemmungsradius_mm": 7.8,
+   "brechzahl": 1.376,
+   "pruefung": "nicht_geprueft",
+   "quelle": null
+  },
+  "form_abgeleitet": {
+   "pruefung": "berechnet aus Augapfelradius 12.0, Irisradius 5.85, Hornhautradius 7.8",
+   "ebene_des_irisrands_vor_augenmitte_mm": 10.48,
+   "mitte_der_hornhautkugel_vor_augenmitte_mm": 5.32,
+   "hornhautscheitel_vor_augenmitte_mm": 13.12,
+   "hornhaut_ragt_ueber_augapfelkugel_mm": 1.12,
+   "hornhautscheitel_ueber_irisrand_mm": 2.64
+  },
+  "lid_ruhelage": {
+   "oberlid_ueber_irisrand_mm": 2.35,
+   "unterlid_ueber_irisrand_mm": 0.65,
+   "pruefung": "berechnet aus Lidabstand 3.5/5.2 und Irisradius 5.85; die Quelle nennt selbst 1 bis 2 mm für das Oberlid",
+   "quelle": "periokular"
+  },
+  "pupille": {
+   "pruefung": "geprueft",
+   "quelle": "pupille",
+   "formel": "D_sd = 7.75 - 5.75 * (x^0.41 / (x^0.41 + 2)), x = L*a*e/846; D = D_sd + (alter - 28.58) * (0.02132 - 0.009562 * D_sd)",
+   "groessen": "L in cd/m2, a Feldfläche in Grad^2, e = 1 für beide Augen, 0.1 für ein Auge, D in mm",
+   "beispiele_30_jahre_feld_60_grad_durchmesser": {
+    "0.01 cd/m2": 7.05,
+    "0.1 cd/m2": 6.3,
+    "1 cd/m2": 5.12,
+    "10 cd/m2": 3.83,
+    "100 cd/m2": 2.89,
+    "1000 cd/m2": 2.38,
+    "5000 cd/m2": 2.21
+   },
+   "beispiele_70_jahre_feld_60_grad_durchmesser": {
+    "0.01 cd/m2": 5.18,
+    "0.1 cd/m2": 4.72,
+    "1 cd/m2": 4.0,
+    "10 cd/m2": 3.21,
+    "100 cd/m2": 2.63,
+    "1000 cd/m2": 2.32,
+    "5000 cd/m2": 2.22
+   }
+  },
+  "lidschlag": {
+   "pruefung": "geprueft",
+   "quelle": [
+    "bentivoglio1997",
+    "kwon2013",
+    "sforza2008"
+   ],
+   "rate_pro_min": {
+    "ruhe": 17,
+    "gespraech": 26,
+    "lesen": 4.5
+   },
+   "rate_verteilung": "log-normal",
+   "willentlich": {
+    "gesamt_s": 0.572,
+    "schliessen_s": 0.11,
+    "geschlossen_s": 0.058,
+    "fruehes_oeffnen_s": 0.131,
+    "hinweis_zeiten": "schliessen_s aus der Mittelkurve abgelesen (etwa 110 ms), fruehes_oeffnen_s berechnet aus 299 - 110 - 58 ms; andere Messungen fürs Schließen 71 bis 214 ms",
+    "spaetes_oeffnen_s": 0.273,
+    "hoechsttempo_schliessen_mm_s": 243,
+    "hoechsttempo_oeffnen_mm_s": 157
+   },
+   "spontan_unvollstaendig": "oft nur 51 bis 75 Prozent des Weges; junge Männer schlossen in 44 Prozent der Fälle ganz",
+   "schliessen_schneller_als_oeffnen_prozent": [40, 47],
+   "startwerte_programm": {
+    "pruefung": "eigener_startwert",
+    "spontan_schliessen_s": 0.09,
+    "spontan_geschlossen_s": 0.03,
+    "spontan_oeffnen_s": 0.22,
+    "tiefe": [0.6, 1.0],
+    "doppelblinzeln_anteil": 0.1
+   }
+  },
+  "lid_folgt_blick": {
+   "pruefung": "geprueft und berechnet",
+   "quelle": "wouters2001",
+   "verhaeltnis_lid_zu_auge": {
+    "jung_runter": 0.88,
+    "jung_hoch": 0.85,
+    "aelter_runter": 0.94,
+    "aelter_hoch": 0.91
+   },
+   "hoechsttempo_lid_40_grad_sakkade": {
+    "jung": 410.0,
+    "aelter": 352.2
+   },
+   "lidkante_mm_pro_grad": {
+    "wert": 0.18,
+    "pruefung": "berechnet, Radius 12 mm mal Verhältnis 0.87"
+   }
+  },
+  "sakkade": {
+   "pruefung": "geprueft",
+   "quelle": [
+    "collewijn1988",
+    "duchowski2017"
+   ],
+   "dauer_ms": "23 + 2.7 * A",
+   "dauer_ms_andere_messung": "37 + 2.7 * A",
+   "hoechsttempo_grad_s": "551 * (1 - exp(-A / 14))",
+   "saettigung_grad_s": [502, 32],
+   "dauer_linear_bis_grad": 50,
+   "schiefe_anstieg_zu_gesamt": {
+    "bis_10_grad": 0.45,
+    "ab_50_grad": 0.2
+   },
+   "zielt_zu_kurz_grad": 0.5
+  },
+  "mikrosakkaden": {
+   "pruefung": "geprueft",
+   "quelle": "mikrosakkaden",
+   "groesse_bogenminuten": [3, 20],
+   "selten_ueber_grad": 1.0,
+   "rate_pro_s": [1, 3]
+  },
+  "vergenz": {
+   "pruefung": "geprueft, Winkelformel berechnet",
+   "quelle": "erkelens1989",
+   "winkel": "2 * atan(PD / (2 * Abstand))",
+   "hoechsttempo_grad_s": {
+    "bei_5_grad": 50,
+    "bei_34_grad": [150, 200]
+   }
+  },
+  "kopf_auge": {
+   "pruefung": "geprueft",
+   "quelle": "stahl1999",
+   "bereich_nur_auge_grad_gesamtbreite": [35.8, 31.9],
+   "steigung_kopf_ausserhalb": [0.77, 0.16],
+   "ueblicher_augenbereich_grad_gesamtbreite": [44.0, 23.8],
+   "format": "[Mittel, SD]",
+   "regel": "E = Zielwinkel relativ zum Kopf; H = 0 wenn |E| <= B/2, sonst Vorzeichen(E) * S * (|E| - B/2). B und S je Figur ziehen (B auf 5 bis 90 begrenzen).",
+   "kopf_beginnt_nach_auge_s": {
+    "wert": [0.02, 0.04],
+    "pruefung": "nicht_geprueft"
+   }
+  },
+  "gespraech": {
+   "pruefung": "geprueft",
+   "quelle": [
+    "rogers2018",
+    "ho2015"
+   ],
+   "blick_weg_anteil": {
+    "sprechen": 0.29,
+    "zuhoeren": 0.1
+   },
+   "anteil_augen_im_gesicht": {
+    "sprechen": 0.48,
+    "zuhoeren": 0.43
+   },
+   "anteil_mund_im_gesicht": {
+    "sprechen": 0.29,
+    "zuhoeren": 0.34
+   },
+   "verweildauer_s": {
+    "augen_mund_weg": "knapp unter 1",
+    "nase_stirn": "0.5 oder weniger"
+   },
+   "gegenseitiger_gesichtsblick": {
+    "anteil": 0.63,
+    "sd": 0.16,
+    "dauer_s": [2.2, 1.0]
+   },
+   "echter_augenkontakt": {
+    "anteil": 0.12,
+    "sd": 0.12,
+    "dauer_s": [0.36, 0.2]
+   },
+   "wechsel": "Sprechen beginnt mit abgewandtem Blick und endet mit Blick zum Partner"
+  }
+ },
+ "haar_farbe": {
+  "quelle": [
+   "pbrt"
+  ],
+  "pruefung": "geprueft",
+  "formel": "sigma_a = c_eu * [0.419, 0.697, 1.37] + c_ph * [0.187, 0.4, 1.05]",
+  "c_eu_beispiele": {
+   "schwarz": 8.0,
+   "braun": 1.3,
+   "blond": 0.3,
+   "weiss": 0
+  },
+  "brechzahl": 1.55,
+  "schuppenwinkel_grad": 2,
+  "rauheit_laengs_beispiel": 0.25,
+  "rauheit_rundum_beispiel": 0.3
+ },
+ "durchblutung": {
+  "quelle": [
+   "jimenez2010"
+  ],
+  "pruefung": "geprueft",
+  "haemoglobin_gesamtfaktor": {
+   "wut": 1.27,
+   "angst": 0.81
+  },
+  "uebergang": "in Messungen mit 0.25 s Abstand war kein Zwischenzustand zu sehen, also schnell"
+ }
+}

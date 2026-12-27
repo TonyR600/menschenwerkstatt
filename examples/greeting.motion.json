@@ -1,0 +1,13 @@
+{
+  "format": "menschenwerkstatt-motion",
+  "version": 1,
+  "name": "greeting",
+  "clips": [
+    {"clip": "@walk", "set": "female", "speed": 1.35, "speed_to": 0.9, "start": 0.0, "length": 2.6, "blend": 0.3},
+    {"clip": "stand_w", "start": 2.6, "length": 5.0, "blend": 0.6},
+    {"clip": "gestures_w", "start": 3.2, "length": 3.6, "blend": 0.5, "part": "upper", "weight": 1.0}
+  ],
+  "moods": [{"mood": "smile", "start": 2.2, "length": 5.0, "strength": 0.8, "fade": 0.5}],
+  "speech": [{"text": "Hello, good to see you!", "start": 3.4, "lang": "en", "rate": 1.0}],
+  "life": {"blink": true, "glance": 0.4, "breath": 0.5}
+}

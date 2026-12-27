@@ -1,0 +1,6 @@
+[
+  {"command": "export", "in": ["survivor.json"], "out": "out/survivor.glb", "levels": 3, "texture": 1024, "motions": "walk_w,run_w,greeting.motion.json"},
+  {"command": "export", "in": ["worker.json"], "out": "out/worker.res", "format": "res", "texture": 512, "head_texture": 1024},
+  {"command": "motion", "in": ["greeting.motion.json"], "out": "out/greeting.bvh", "person": "survivor.json", "format": "bvh"},
+  {"command": "picture", "in": ["worker.json"], "out": "out/worker.png", "view": "half"}
+]

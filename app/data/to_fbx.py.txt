@@ -1,0 +1,57 @@
+# Turns a GLB of this program into FBX. Runs inside Blender: blender --background --python to_fbx.py -- in.glb out.fbx
+import json
+import struct
+import sys
+
+import bpy
+
+src, dst = sys.argv[sys.argv.index("--") + 1:][:2]
+for o in list(bpy.data.objects):
+    bpy.data.objects.remove(o, do_unlink=True)
+bpy.ops.import_scene.gltf(filepath=src, bone_heuristic="TEMPERANCE")
+for o in list(bpy.data.objects):        # shape that Blender adds to show bones
+    if o.name.startswith("Icosphere"):
+        bpy.data.objects.remove(o, do_unlink=True)
+# names of the parts as they are in the file; Blender loses them where a part has shape keys
+with open(src, "rb") as f:
+    f.seek(12)
+    head = json.loads(f.read(struct.unpack("<II", f.read(8))[0]))
+names = {(head["meshes"][n["mesh"]].get("name") or "Mesh_%d" % n["mesh"]): n["name"] for n in head["nodes"] if "mesh" in n}
+for o in list(bpy.data.objects):        # empty helper of a part whose expressions move
+    if o.type == "EMPTY" and "_LOD" in o.name and not o.children:
+        bpy.data.objects.remove(o, do_unlink=True)
+real = {o: names.get(o.data.name, o.name) for o in bpy.data.objects if o.type == "MESH"}
+for o in real:
+    o.name = o.data.name = "part"
+for o, n in real.items():
+    o.name = o.data.name = n
+# FBX has no two-sided surfaces: hair gets a second side
+import bmesh
+for o in bpy.data.objects:
+    if o.type == "MESH" and o.name.startswith("Hair"):
+        b = bmesh.new()
+        b.from_mesh(o.data)
+        r = bmesh.ops.duplicate(b, geom=b.verts[:] + b.edges[:] + b.faces[:])
+        bmesh.ops.reverse_faces(b, faces=[f for f in r["geom"] if isinstance(f, bmesh.types.BMFace)])
+        b.to_mesh(o.data)
+        b.free()
+# the pose at rest is what the skin is bound to
+for o in bpy.data.objects:
+    if o.type == "ARMATURE":
+        if o.animation_data:
+            o.animation_data.action = None
+            for t in list(o.animation_data.nla_tracks):
+                o.animation_data.nla_tracks.remove(t)
+        for b in o.pose.bones:
+            b.matrix_basis.identity()
+    elif o.type == "MESH" and o.data.shape_keys and o.data.shape_keys.animation_data:
+        o.data.shape_keys.animation_data.action = None
+        for k in o.data.shape_keys.key_blocks:
+            k.value = 0.0
+bpy.context.view_layer.update()
+bpy.context.scene.render.fps = 30
+bpy.ops.export_scene.fbx(
+    filepath=dst, use_selection=False, object_types={"ARMATURE", "MESH", "EMPTY"}, add_leaf_bones=False, apply_scale_options="FBX_SCALE_UNITS",
+    bake_anim=True, bake_anim_use_all_actions=True, bake_anim_use_nla_strips=False, bake_anim_simplify_factor=0.0,
+    mesh_smooth_type="OFF", use_mesh_modifiers=False, path_mode="COPY", embed_textures=True)
+print("FBX", dst)

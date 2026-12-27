@@ -1,0 +1,1654 @@
+{
+ "format": "menschenwerkstatt-gang",
+ "version": 1,
+ "beschreibung": "Gelenkwinkel ueber den Gangzyklus eines Beins. 20 Stuetzstellen bei 0,5,...,95 Prozent. 0 Prozent = Aufsetzen desselben Fusses. Kurven sind periodisch (Wert bei 100 = Wert bei 0). Gegenseite: um 50 Prozent verschieben.",
+ "phase_prozent": [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95],
+ "einheit": "Grad, ausser wo anders angegeben",
+ "vorzeichen": {
+  "huefte_beugung": "+ Oberschenkel nach vorn, gegen das Becken gemessen",
+  "huefte_adduktion": "+ Oberschenkel zur Koerpermitte",
+  "huefte_innendrehung": "+ nach innen; zwischen Studien unzuverlaessig, sparsam verwenden",
+  "knie_beugung": "+ gebeugt, 0 = gestreckt",
+  "sprunggelenk_beugung": "+ Fussruecken zum Schienbein, 0 = rechter Winkel im Stand",
+  "becken_neigung": "+ nach vorn gekippt (Verbindung vorderer/hinterer Darmbeinstachel); etwa 10 Grad sind schon im Stand vorhanden",
+  "becken_kippung": "+ Seite des betrachteten Beins hoeher",
+  "becken_drehung": "+ Seite des betrachteten Beins weiter vorn",
+  "brustkorb_neigung": "+ nach vorn geneigt gegen die Senkrechte",
+  "brustkorb_kippung": "+ Neigung zur Seite des betrachteten Beins",
+  "brustkorb_drehung": "+ Schulter derselben Seite weiter vorn (gegen den Raum)",
+  "schulter_beugung_welt": "+ Oberarm nach vorn, gegen die Senkrechte, Arm derselben Seite wie das Bein",
+  "schulter_abduktion": "+ Oberarm seitlich weg, gegen die Senkrechte",
+  "ellbogen_beugung": "+ gebeugt, 0 = gestreckt",
+  "fuss_neigung": "+ Fussspitze hoeher als Ferse, 0 = flach aufgesetzt"
+ },
+ "quellen": {
+  "fukuchi_gehen": "Fukuchi, Fukuchi, Duarte 2018, Datensatz WBDS, CC BY 4.0, https://doi.org/10.6084/m9.figshare.5722711",
+  "fukuchi_laufen": "Fukuchi, Fukuchi, Duarte 2017, Datensatz RBDS, CC BY 4.0, https://doi.org/10.6084/m9.figshare.4543435",
+  "schreiber": "Schreiber und Moissenet 2019, Ganzkoerper-Marker, CC BY 4.0, https://doi.org/10.6084/m9.figshare.7734767 (Winkel hier selbst aus Markern berechnet)",
+  "lencioni": "Lencioni u. a. 2019, CC BY 4.0 laut Fachartikel, https://doi.org/10.1038/s41597-019-0323-z",
+  "cmu": "CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu, BVH-Fassung B. Hahne (Winkel hier selbst berechnet, Phase an Fukuchi-Kniekurve ausgerichtet)",
+  "miyashiro": "Miyashiro u. a. 2019, 79 Sprinter bei 9,9 m/s, https://doi.org/10.3389/fspor.2019.00037",
+  "eigen": "eigene Schaetzung, keine Messquelle"
+ },
+ "gangarten": {
+  "gehen_langsam": {
+   "titel": "Langsames Gehen",
+   "geschaetzt": false,
+   "tempo_m_s": 0.88,
+   "raum_zeit": {
+    "quelle": "schreiber",
+    "geschaetzt": false,
+    "tempo_m_s": 0.97,
+    "beinlaenge_m": 0.87,
+    "froude": 0.11,
+    "zyklusdauer_s": 1.21,
+    "kadenz_schritte_min": 100.0,
+    "doppelschrittlaenge_m": 1.18,
+    "schrittlaenge_m": 0.59,
+    "spurbreite_m": 0.09,
+    "standphase_prozent": 65.0,
+    "schwungphase_prozent": 35.0,
+    "doppelstand_prozent": 29.6,
+    "flugphase_prozent_je_schritt": 0,
+    "becken_hub_senkrecht_cm": 3.3,
+    "becken_hub_seitlich_cm": 4.9,
+    "fusswinkel_beim_aufsetzen_grad": 17.0,
+    "groesste_fersenhebung_grad": 59.0,
+    "fussaussenstellung_grad": 8.0,
+    "zehenfreiheit_mitte_schwung_cm": 1.4,
+    "schritte_von": 200
+   },
+   "kurven": {
+    "huefte_beugung": {
+     "werte": [27.6, 25.9, 23.5, 18.8, 14.4, 10.1, 6.5, 3.5, 0.7, -2.0, -4.3, -5.7, -3.8, 3.4, 12.5, 20.1, 25.6, 28.7, 29.4, 28.4],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 6.7,
+     "tempo_der_messung_m_s": 0.88,
+     "anzahl": 24
+    },
+    "huefte_adduktion": {
+     "werte": [0.0, 1.6, 4.4, 5.7, 6.0, 5.6, 4.6, 3.8, 3.4, 3.2, 2.4, 0.4, -2.7, -5.0, -5.3, -3.8, -1.9, -0.6, -0.1, -0.1],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 2.7,
+     "tempo_der_messung_m_s": 0.88,
+     "anzahl": 24
+    },
+    "huefte_innendrehung": {
+     "werte": [-3.3, -2.5, -2.2, -2.4, -3.4, -4.0, -4.7, -5.2, -5.3, -5.5, -5.9, -6.5, -6.7, -6.2, -5.4, -4.4, -3.1, -2.2, -2.7, -3.5],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 5.2,
+     "tempo_der_messung_m_s": 0.88,
+     "anzahl": 24
+    },
+    "knie_beugung": {
+     "werte": [-0.6, 2.5, 6.4, 6.0, 5.0, 4.0, 3.5, 3.2, 3.1, 3.8, 6.3, 11.3, 22.4, 39.7, 53.8, 57.3, 50.5, 36.2, 17.9, 2.3],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 5.7,
+     "tempo_der_messung_m_s": 0.88,
+     "anzahl": 24
+    },
+    "sprunggelenk_beugung": {
+     "werte": [0.0, -5.5, -3.5, 0.0, 2.9, 5.3, 7.5, 9.6, 11.5, 12.9, 13.1, 10.1, 1.2, -9.3, -7.2, 0.8, 5.9, 6.7, 3.8, 0.5],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 3.6,
+     "tempo_der_messung_m_s": 0.88,
+     "anzahl": 24
+    },
+    "becken_neigung": {
+     "werte": [10.8, 10.8, 10.5, 10.2, 9.9, 9.5, 9.4, 9.7, 10.2, 10.7, 11.0, 11.1, 10.7, 10.4, 10.0, 9.6, 9.5, 9.8, 10.3, 10.8],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 4.7,
+     "tempo_der_messung_m_s": 0.88,
+     "anzahl": 24
+    },
+    "becken_kippung": {
+     "werte": [0.9, 2.1, 4.1, 4.4, 4.2, 2.9, 1.2, 0.0, -0.6, -0.7, -0.9, -2.1, -3.9, -4.4, -4.2, -2.9, -1.2, 0.0, 0.5, 0.6],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 1.8,
+     "tempo_der_messung_m_s": 0.88,
+     "anzahl": 24
+    },
+    "becken_drehung": {
+     "werte": [3.8, 4.5, 3.5, 3.5, 3.9, 3.2, 1.8, 0.3, -1.0, -2.5, -4.1, -4.6, -3.8, -3.8, -4.1, -3.3, -1.8, -0.3, 1.1, 2.6],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 2.6,
+     "tempo_der_messung_m_s": 0.88,
+     "anzahl": 24
+    },
+    "fuss_neigung": {
+     "werte": [19.6, 7.6, 2.1, 1.0, 0.6, 0.2, -0.2, -0.9, -1.9, -3.8, -7.6, -15.4, -32.1, -53.8, -57.7, -45.8, -28.0, -9.9, 5.9, 17.4],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 3.7,
+     "tempo_der_messung_m_s": 0.88,
+     "anzahl": 24
+    },
+    "brustkorb_neigung": {
+     "werte": [4.5, 3.7, 2.8, 2.7, 3.3, 3.9, 4.2, 4.6, 4.8, 4.7, 4.4, 3.3, 2.6, 2.6, 2.9, 3.4, 3.7, 4.1, 4.5, 4.7],
+     "quelle": "schreiber",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 3.9,
+     "tempo_der_messung_m_s": 0.97,
+     "anzahl": 50,
+     "hinweis": "Median ueber Personen"
+    },
+    "brustkorb_kippung": {
+     "werte": [0.7, 1.2, 1.7, 1.7, 1.5, 1.1, 0.6, 0.3, 0.1, -0.2, -0.6, -1.2, -1.6, -1.7, -1.5, -1.1, -0.7, -0.3, -0.1, 0.1],
+     "quelle": "schreiber",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 0.9,
+     "tempo_der_messung_m_s": 0.97,
+     "anzahl": 50
+    },
+    "brustkorb_drehung": {
+     "werte": [-3.9, -3.5, -2.9, -1.5, 0.5, 2.2, 3.3, 4.1, 4.5, 4.4, 4.0, 3.6, 2.9, 1.5, -0.5, -2.2, -3.4, -4.1, -4.5, -4.5],
+     "quelle": "schreiber",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 1.5,
+     "tempo_der_messung_m_s": 0.97,
+     "anzahl": 50
+    },
+    "schulter_beugung_welt": {
+     "werte": [-16.2, -15.2, -13.4, -11.4, -9.0, -5.8, -2.5, 0.2, 2.1, 3.0, 2.8, 1.2, -1.4, -4.0, -6.4, -9.0, -11.6, -13.9, -15.4, -16.3],
+     "quelle": "schreiber",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 4.7,
+     "tempo_der_messung_m_s": 0.97,
+     "anzahl": 50
+    },
+    "schulter_abduktion": {
+     "werte": [2.7, 2.3, 2.2, 2.9, 4.3, 5.6, 6.6, 7.3, 7.8, 8.0, 8.1, 7.8, 7.3, 6.8, 6.3, 5.7, 5.2, 4.6, 3.9, 3.3],
+     "quelle": "schreiber",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 3.1,
+     "tempo_der_messung_m_s": 0.97,
+     "anzahl": 50
+    },
+    "ellbogen_beugung": {
+     "werte": [29.2, 28.4, 28.2, 29.4, 31.5, 33.6, 36.0, 38.8, 41.4, 43.1, 43.6, 42.5, 39.6, 36.2, 33.5, 32.0, 31.4, 30.9, 30.4, 29.8],
+     "quelle": "schreiber",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 4.6,
+     "tempo_der_messung_m_s": 0.97,
+     "anzahl": 50
+    },
+    "becken_hoehe_cm": {
+     "werte": [-1.5, -1.4, -0.6, 0.1, 0.7, 1.2, 1.3, 1.0, 0.2, -0.7, -1.4, -1.4, -0.7, 0.0, 0.6, 1.1, 1.2, 0.9, 0.2, -0.7],
+     "quelle": "schreiber",
+     "geschaetzt": false,
+     "tempo_der_messung_m_s": 0.97,
+     "hinweis": "Zentimeter um den Mittelwert, Beckenmitte (vier Marker), nicht echter Schwerpunkt",
+     "streuung_cm": 0.3
+    }
+   },
+   "hinweis": "Beine und Becken: 24 junge Erwachsene, barfuss, Boden. Oberkoerper und Raum-Zeit: 50 Erwachsene aus anderer Studie mit leicht anderem Tempo (siehe tempo_der_messung_m_s)."
+  },
+  "gehen_normal": {
+   "titel": "Gehen im eigenen Wohlfuehltempo",
+   "geschaetzt": false,
+   "tempo_m_s": 1.24,
+   "raum_zeit": {
+    "quelle": "schreiber",
+    "geschaetzt": false,
+    "tempo_m_s": 1.14,
+    "beinlaenge_m": 0.87,
+    "froude": 0.15,
+    "zyklusdauer_s": 1.13,
+    "kadenz_schritte_min": 107.0,
+    "doppelschrittlaenge_m": 1.28,
+    "schrittlaenge_m": 0.64,
+    "spurbreite_m": 0.088,
+    "standphase_prozent": 64.1,
+    "schwungphase_prozent": 35.9,
+    "doppelstand_prozent": 27.5,
+    "flugphase_prozent_je_schritt": 0,
+    "becken_hub_senkrecht_cm": 3.7,
+    "becken_hub_seitlich_cm": 4.3,
+    "fusswinkel_beim_aufsetzen_grad": 19.0,
+    "groesste_fersenhebung_grad": 63.0,
+    "fussaussenstellung_grad": 8.0,
+    "zehenfreiheit_mitte_schwung_cm": 1.4,
+    "schritte_von": 198
+   },
+   "kurven": {
+    "huefte_beugung": {
+     "werte": [30.1, 29.3, 28.1, 23.5, 18.1, 12.7, 7.3, 2.8, -1.0, -4.3, -6.7, -7.6, -4.2, 3.9, 13.7, 22.1, 27.6, 30.8, 31.5, 30.3],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 6.7,
+     "tempo_der_messung_m_s": 1.24,
+     "anzahl": 24
+    },
+    "huefte_adduktion": {
+     "werte": [-1.0, 0.9, 4.1, 6.4, 6.3, 5.4, 4.4, 3.4, 3.0, 2.6, 1.4, -1.0, -4.1, -6.3, -5.4, -3.0, -1.3, -0.4, -0.3, -0.6],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 2.8,
+     "tempo_der_messung_m_s": 1.24,
+     "anzahl": 24
+    },
+    "huefte_innendrehung": {
+     "werte": [-2.8, -1.7, -1.0, -1.3, -2.4, -3.5, -4.0, -4.6, -4.9, -5.4, -6.1, -6.9, -6.8, -5.9, -5.0, -4.0, -2.6, -1.6, -2.0, -3.0],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 5.1,
+     "tempo_der_messung_m_s": 1.24,
+     "anzahl": 24
+    },
+    "knie_beugung": {
+     "werte": [-0.4, 5.7, 12.8, 13.7, 11.4, 8.4, 5.6, 3.8, 3.1, 4.0, 7.8, 15.0, 29.0, 46.8, 59.1, 61.1, 53.6, 38.7, 19.2, 2.0],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 5.0,
+     "tempo_der_messung_m_s": 1.24,
+     "anzahl": 24
+    },
+    "sprunggelenk_beugung": {
+     "werte": [1.1, -4.1, -2.0, 2.4, 5.2, 7.0, 8.5, 10.2, 12.0, 13.0, 12.0, 6.5, -6.3, -13.3, -7.1, 0.4, 5.0, 6.5, 4.4, 1.4],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 3.5,
+     "tempo_der_messung_m_s": 1.24,
+     "anzahl": 24
+    },
+    "becken_neigung": {
+     "werte": [11.0, 10.8, 10.2, 9.8, 9.8, 10.0, 9.9, 10.2, 10.7, 11.0, 11.1, 10.9, 10.4, 9.9, 9.8, 10.0, 9.9, 10.2, 10.7, 11.1],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 4.9,
+     "tempo_der_messung_m_s": 1.24,
+     "anzahl": 24
+    },
+    "becken_kippung": {
+     "werte": [1.3, 2.6, 4.6, 5.5, 4.8, 2.9, 1.1, -0.2, -0.7, -0.8, -1.2, -2.5, -4.5, -5.5, -4.8, -3.0, -1.1, 0.2, 0.8, 0.9],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 1.9,
+     "tempo_der_messung_m_s": 1.24,
+     "anzahl": 24
+    },
+    "becken_drehung": {
+     "werte": [6.4, 6.5, 4.9, 4.1, 4.2, 3.4, 1.5, -0.5, -2.4, -4.4, -6.0, -6.2, -4.8, -4.0, -4.2, -3.4, -1.5, 0.6, 2.6, 4.6],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 2.4,
+     "tempo_der_messung_m_s": 1.24,
+     "anzahl": 24
+    },
+    "fuss_neigung": {
+     "werte": [22.5, 9.4, 1.9, 0.7, 0.3, -0.1, -0.7, -1.6, -3.0, -5.9, -11.8, -23.8, -46.5, -65.2, -62.3, -48.8, -30.7, -11.4, 6.6, 20.0],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 3.7,
+     "tempo_der_messung_m_s": 1.24,
+     "anzahl": 24
+    },
+    "brustkorb_neigung": {
+     "werte": [4.7, 3.8, 3.2, 3.1, 3.4, 3.8, 4.3, 4.8, 5.0, 5.1, 4.9, 3.8, 3.0, 3.0, 3.4, 3.8, 4.2, 4.7, 4.8, 4.9],
+     "quelle": "schreiber",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 10.1,
+     "tempo_der_messung_m_s": 1.14,
+     "anzahl": 50,
+     "hinweis": "Median ueber Personen"
+    },
+    "brustkorb_kippung": {
+     "werte": [0.8, 1.4, 1.9, 1.9, 1.5, 1.0, 0.4, 0.0, -0.2, -0.4, -0.8, -1.4, -1.9, -2.0, -1.6, -1.0, -0.4, 0.0, 0.3, 0.4],
+     "quelle": "schreiber",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 1.2,
+     "tempo_der_messung_m_s": 1.14,
+     "anzahl": 50
+    },
+    "brustkorb_drehung": {
+     "werte": [-4.0, -3.6, -3.1, -1.7, 0.2, 1.8, 3.0, 3.8, 4.3, 4.3, 4.0, 3.7, 3.1, 1.8, -0.2, -1.9, -3.0, -3.9, -4.3, -4.4],
+     "quelle": "schreiber",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 1.5,
+     "tempo_der_messung_m_s": 1.14,
+     "anzahl": 50
+    },
+    "schulter_beugung_welt": {
+     "werte": [-18.0, -17.2, -15.6, -13.4, -10.7, -7.2, -3.7, -0.5, 2.0, 3.6, 3.8, 2.2, -0.4, -3.1, -5.4, -8.1, -11.0, -13.8, -16.1, -17.7],
+     "quelle": "schreiber",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 4.7,
+     "tempo_der_messung_m_s": 1.14,
+     "anzahl": 50
+    },
+    "schulter_abduktion": {
+     "werte": [2.3, 1.8, 1.8, 2.6, 4.0, 5.4, 6.6, 7.6, 8.3, 8.7, 8.8, 8.6, 8.0, 7.3, 6.5, 5.6, 4.8, 4.2, 3.5, 2.9],
+     "quelle": "schreiber",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 3.0,
+     "tempo_der_messung_m_s": 1.14,
+     "anzahl": 50
+    },
+    "ellbogen_beugung": {
+     "werte": [27.9, 26.9, 26.8, 28.1, 30.2, 32.6, 35.7, 39.3, 42.6, 45.1, 46.4, 46.2, 44.1, 40.5, 36.7, 33.6, 31.6, 30.4, 29.4, 28.5],
+     "quelle": "schreiber",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 4.9,
+     "tempo_der_messung_m_s": 1.14,
+     "anzahl": 50
+    },
+    "becken_hoehe_cm": {
+     "werte": [-1.6, -1.5, -0.8, 0.0, 0.8, 1.4, 1.6, 1.2, 0.3, -0.8, -1.5, -1.6, -0.9, -0.2, 0.6, 1.3, 1.5, 1.1, 0.2, -0.8],
+     "quelle": "schreiber",
+     "geschaetzt": false,
+     "tempo_der_messung_m_s": 1.14,
+     "hinweis": "Zentimeter um den Mittelwert, Beckenmitte (vier Marker), nicht echter Schwerpunkt",
+     "streuung_cm": 0.3
+    }
+   },
+   "hinweis": "Beine und Becken: 24 junge Erwachsene, barfuss, Boden. Oberkoerper und Raum-Zeit: 50 Erwachsene aus anderer Studie mit leicht anderem Tempo (siehe tempo_der_messung_m_s)."
+  },
+  "gehen_schnell": {
+   "titel": "Zuegiges Gehen",
+   "geschaetzt": false,
+   "tempo_m_s": 1.58,
+   "raum_zeit": {
+    "quelle": "schreiber",
+    "geschaetzt": false,
+    "tempo_m_s": 1.61,
+    "beinlaenge_m": 0.86,
+    "froude": 0.31,
+    "zyklusdauer_s": 0.95,
+    "kadenz_schritte_min": 128.0,
+    "doppelschrittlaenge_m": 1.51,
+    "schrittlaenge_m": 0.76,
+    "spurbreite_m": 0.088,
+    "standphase_prozent": 61.5,
+    "schwungphase_prozent": 38.5,
+    "doppelstand_prozent": 22.2,
+    "flugphase_prozent_je_schritt": 0,
+    "becken_hub_senkrecht_cm": 5.2,
+    "becken_hub_seitlich_cm": 3.3,
+    "fusswinkel_beim_aufsetzen_grad": 21.0,
+    "groesste_fersenhebung_grad": 67.0,
+    "fussaussenstellung_grad": 8.0,
+    "zehenfreiheit_mitte_schwung_cm": 1.5,
+    "schritte_von": 198
+   },
+   "kurven": {
+    "huefte_beugung": {
+     "werte": [33.0, 32.2, 31.7, 26.9, 20.8, 14.4, 7.7, 2.0, -2.7, -6.5, -9.1, -9.7, -5.3, 3.2, 13.5, 22.5, 28.6, 32.3, 33.3, 32.7],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 6.7,
+     "tempo_der_messung_m_s": 1.58,
+     "anzahl": 24
+    },
+    "huefte_adduktion": {
+     "werte": [-2.1, 0.0, 3.6, 6.6, 6.7, 5.6, 4.5, 3.3, 2.6, 1.9, 0.2, -2.6, -5.7, -7.5, -6.1, -3.2, -1.2, -0.4, -0.6, -1.5],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 3.0,
+     "tempo_der_messung_m_s": 1.58,
+     "anzahl": 24
+    },
+    "huefte_innendrehung": {
+     "werte": [-3.3, -1.7, -0.5, -1.1, -2.2, -3.6, -4.2, -4.7, -5.5, -6.2, -7.1, -8.3, -7.9, -6.8, -5.7, -4.9, -3.7, -2.5, -2.5, -3.6],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 5.2,
+     "tempo_der_messung_m_s": 1.58,
+     "anzahl": 24
+    },
+    "knie_beugung": {
+     "werte": [0.6, 7.5, 16.5, 18.4, 15.4, 11.0, 6.5, 3.3, 2.2, 3.4, 7.9, 16.6, 32.1, 50.1, 60.8, 61.4, 53.2, 38.3, 19.0, 2.7],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 4.8,
+     "tempo_der_messung_m_s": 1.58,
+     "anzahl": 24
+    },
+    "sprunggelenk_beugung": {
+     "werte": [2.0, -3.2, -1.3, 3.9, 6.8, 8.3, 9.3, 10.4, 11.7, 12.0, 9.6, 1.8, -11.0, -14.0, -5.5, 1.9, 6.2, 7.3, 5.0, 2.2],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 3.8,
+     "tempo_der_messung_m_s": 1.58,
+     "anzahl": 24
+    },
+    "becken_neigung": {
+     "werte": [11.5, 11.2, 10.7, 10.0, 10.3, 10.8, 10.9, 11.2, 11.5, 11.7, 11.7, 11.2, 10.8, 10.2, 10.4, 10.9, 11.0, 11.2, 11.6, 11.8],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 4.9,
+     "tempo_der_messung_m_s": 1.58,
+     "anzahl": 24
+    },
+    "becken_kippung": {
+     "werte": [1.6, 3.2, 5.5, 6.7, 5.8, 3.6, 1.5, 0.0, -0.7, -0.9, -1.5, -3.2, -5.4, -6.7, -5.8, -3.7, -1.6, -0.1, 0.6, 0.9],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 2.0,
+     "tempo_der_messung_m_s": 1.58,
+     "anzahl": 24
+    },
+    "becken_drehung": {
+     "werte": [8.1, 8.1, 6.0, 4.6, 4.4, 3.8, 1.9, -0.4, -2.9, -5.7, -7.8, -7.8, -5.9, -4.6, -4.4, -3.6, -1.7, 0.6, 3.2, 5.9],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 2.7,
+     "tempo_der_messung_m_s": 1.58,
+     "anzahl": 24
+    },
+    "fuss_neigung": {
+     "werte": [24.8, 11.2, 2.0, 0.5, 0.1, -0.4, -1.2, -2.5, -4.7, -8.7, -16.8, -32.4, -57.2, -70.8, -63.7, -48.3, -29.4, -9.8, 8.4, 21.8],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 3.6,
+     "tempo_der_messung_m_s": 1.58,
+     "anzahl": 24
+    },
+    "brustkorb_neigung": {
+     "werte": [4.3, 3.6, 3.1, 3.3, 3.7, 3.9, 3.9, 4.4, 4.8, 4.5, 4.0, 3.3, 2.8, 2.9, 3.3, 3.4, 3.4, 3.9, 4.3, 4.4],
+     "quelle": "schreiber",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 4.3,
+     "tempo_der_messung_m_s": 1.61,
+     "anzahl": 50,
+     "hinweis": "Median ueber Personen"
+    },
+    "brustkorb_kippung": {
+     "werte": [0.8, 1.5, 2.0, 2.1, 1.8, 1.3, 0.7, 0.3, 0.0, -0.3, -0.8, -1.4, -2.0, -2.1, -1.8, -1.3, -0.7, -0.2, 0.0, 0.3],
+     "quelle": "schreiber",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 0.9,
+     "tempo_der_messung_m_s": 1.61,
+     "anzahl": 50
+    },
+    "brustkorb_drehung": {
+     "werte": [-4.0, -3.4, -2.5, -1.1, 0.5, 1.8, 2.7, 3.3, 3.8, 4.1, 3.9, 3.4, 2.5, 1.2, -0.5, -1.8, -2.7, -3.3, -3.8, -4.0],
+     "quelle": "schreiber",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 1.5,
+     "tempo_der_messung_m_s": 1.61,
+     "anzahl": 50
+    },
+    "schulter_beugung_welt": {
+     "werte": [-24.7, -24.3, -22.3, -19.1, -14.8, -10.1, -5.5, -1.2, 2.6, 5.2, 6.1, 4.9, 1.9, -1.5, -4.8, -8.3, -12.2, -16.3, -20.1, -23.0],
+     "quelle": "schreiber",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 6.2,
+     "tempo_der_messung_m_s": 1.61,
+     "anzahl": 50
+    },
+    "schulter_abduktion": {
+     "werte": [3.2, 2.6, 2.7, 3.6, 4.8, 6.1, 7.3, 8.7, 9.8, 10.8, 11.4, 11.5, 11.1, 10.1, 8.8, 7.5, 6.4, 5.6, 4.8, 3.9],
+     "quelle": "schreiber",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 3.9,
+     "tempo_der_messung_m_s": 1.61,
+     "anzahl": 50
+    },
+    "ellbogen_beugung": {
+     "werte": [25.6, 25.0, 25.2, 26.5, 29.1, 33.0, 38.2, 44.1, 49.7, 54.4, 57.4, 58.3, 56.6, 52.3, 46.1, 39.6, 34.3, 30.6, 28.2, 26.7],
+     "quelle": "schreiber",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 7.6,
+     "tempo_der_messung_m_s": 1.61,
+     "anzahl": 50
+    },
+    "becken_hoehe_cm": {
+     "werte": [-2.0, -2.1, -1.5, -0.5, 0.9, 2.1, 2.4, 1.8, 0.4, -1.0, -1.9, -2.0, -1.6, -0.7, 0.7, 1.9, 2.3, 1.7, 0.4, -1.0],
+     "quelle": "schreiber",
+     "geschaetzt": false,
+     "tempo_der_messung_m_s": 1.61,
+     "hinweis": "Zentimeter um den Mittelwert, Beckenmitte (vier Marker), nicht echter Schwerpunkt",
+     "streuung_cm": 0.5
+    }
+   },
+   "hinweis": "Beine und Becken: 24 junge Erwachsene, barfuss, Boden. Oberkoerper und Raum-Zeit: 50 Erwachsene aus anderer Studie mit leicht anderem Tempo (siehe tempo_der_messung_m_s)."
+  },
+  "gehen_normal_aeltere": {
+   "titel": "Gehen, 50 bis 84 Jahre",
+   "geschaetzt": false,
+   "tempo_m_s": 1.26,
+   "kurven": {
+    "huefte_beugung": {
+     "werte": [31.6, 30.6, 29.4, 24.7, 19.6, 14.3, 8.6, 3.5, -1.0, -5.3, -8.6, -10.0, -7.2, 1.0, 11.6, 20.8, 27.4, 31.4, 32.5, 31.4],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 7.9,
+     "tempo_der_messung_m_s": 1.26,
+     "anzahl": 18
+    },
+    "huefte_adduktion": {
+     "werte": [0.4, 1.9, 4.7, 7.4, 8.0, 7.4, 6.9, 6.2, 5.9, 5.8, 5.0, 2.6, -0.9, -3.9, -4.1, -2.3, -0.7, 0.2, 0.5, 0.3],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 3.1,
+     "tempo_der_messung_m_s": 1.26,
+     "anzahl": 18
+    },
+    "huefte_innendrehung": {
+     "werte": [-3.1, -1.4, 0.3, -0.5, -2.5, -4.7, -6.3, -6.8, -7.3, -8.1, -9.1, -9.9, -9.8, -8.2, -6.4, -4.2, -2.1, -0.2, -0.3, -2.4],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 5.3,
+     "tempo_der_messung_m_s": 1.26,
+     "anzahl": 18
+    },
+    "knie_beugung": {
+     "werte": [2.6, 8.4, 16.5, 17.4, 15.2, 12.2, 8.6, 5.8, 4.2, 4.1, 7.0, 13.8, 27.5, 46.4, 60.2, 62.9, 56.2, 42.0, 22.5, 5.0],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 6.3,
+     "tempo_der_messung_m_s": 1.26,
+     "anzahl": 18
+    },
+    "sprunggelenk_beugung": {
+     "werte": [2.6, -3.5, -1.0, 3.6, 6.5, 8.3, 9.8, 11.3, 13.0, 14.0, 13.4, 9.1, -2.6, -9.8, -4.7, 1.7, 6.2, 7.6, 5.6, 2.6],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 3.2,
+     "tempo_der_messung_m_s": 1.26,
+     "anzahl": 18
+    },
+    "becken_neigung": {
+     "werte": [9.6, 9.3, 8.4, 8.0, 8.3, 8.7, 8.9, 9.2, 9.6, 9.8, 9.6, 9.3, 8.5, 8.0, 8.2, 8.5, 8.7, 9.0, 9.5, 9.7],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 6.2,
+     "tempo_der_messung_m_s": 1.26,
+     "anzahl": 18
+    },
+    "becken_kippung": {
+     "werte": [-0.4, 0.7, 3.0, 4.6, 4.4, 2.9, 1.6, 0.6, 0.2, 0.4, 0.4, -0.7, -2.8, -4.6, -4.5, -3.0, -1.6, -0.6, -0.3, -0.4],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 2.1,
+     "tempo_der_messung_m_s": 1.26,
+     "anzahl": 18
+    },
+    "becken_drehung": {
+     "werte": [5.1, 5.4, 3.9, 3.1, 3.1, 2.2, 0.6, -0.9, -2.3, -3.8, -5.1, -5.4, -4.2, -3.3, -3.1, -2.2, -0.5, 1.0, 2.4, 3.8],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 2.8,
+     "tempo_der_messung_m_s": 1.26,
+     "anzahl": 18
+    },
+    "fuss_neigung": {
+     "werte": [23.4, 9.8, 2.1, 0.9, 0.5, 0.2, -0.2, -1.0, -2.3, -5.1, -10.6, -21.7, -43.2, -62.2, -61.2, -48.7, -30.8, -11.4, 6.8, 20.6],
+     "quelle": "fukuchi_gehen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 3.2,
+     "tempo_der_messung_m_s": 1.26,
+     "anzahl": 18
+    }
+   },
+   "hinweis": "18 aeltere Erwachsene, sonst wie gehen_normal. Oberkoerper von gehen_normal uebernehmen."
+  },
+  "gehen_kinder": {
+   "titel": "Gehen, Kinder 6 bis 11 Jahre",
+   "geschaetzt": false,
+   "tempo_m_s": 1.27,
+   "raum_zeit": {
+    "quelle": "lencioni",
+    "geschaetzt": false,
+    "tempo_m_s": 1.27,
+    "kadenz_schritte_min": 133,
+    "doppelschrittlaenge_m": 1.14,
+    "spurbreite_m": 0.087,
+    "koerpergroesse_cm": 130,
+    "personen": 12,
+    "durchgaenge": 136
+   },
+   "kurven": {
+    "becken_neigung": {
+     "werte": [3.5, 3.2, 2.6, 2.4, 2.9, 3.2, 3.3, 3.5, 3.7, 3.7, 3.6, 3.2, 2.5, 2.2, 2.6, 2.9, 3.0, 3.1, 3.3, 3.4],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 4.6,
+     "tempo_der_messung_m_s": 1.27,
+     "anzahl": 12
+    },
+    "becken_kippung": {
+     "werte": [1.2, 2.2, 3.7, 4.1, 3.3, 1.8, 0.6, 0.2, 0.4, 0.7, 0.7, -0.4, -2.0, -2.6, -1.8, -0.3, 0.8, 1.3, 1.1, 0.8],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 2.4,
+     "tempo_der_messung_m_s": 1.27,
+     "anzahl": 12
+    },
+    "becken_drehung": {
+     "werte": [5.9, 5.6, 5.2, 5.3, 4.9, 3.6, 1.9, 0.4, -1.2, -2.8, -3.6, -3.5, -3.2, -3.3, -2.8, -1.3, 0.5, 2.1, 3.8, 5.7],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 2.3,
+     "tempo_der_messung_m_s": 1.27,
+     "anzahl": 12
+    },
+    "huefte_beugung": {
+     "werte": [29.7, 29.4, 27.1, 22.2, 16.2, 10.0, 3.9, -1.5, -6.1, -10.0, -12.2, -11.0, -5.2, 4.4, 14.6, 22.8, 28.4, 31.3, 31.2, 29.8],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 4.5,
+     "tempo_der_messung_m_s": 1.27,
+     "anzahl": 12
+    },
+    "huefte_adduktion": {
+     "werte": [1.1, 3.5, 6.7, 8.0, 7.9, 7.2, 6.5, 6.2, 6.1, 5.7, 4.2, 1.1, -2.7, -4.4, -3.4, -1.6, -0.4, 0.3, 0.3, -0.1],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 3.8,
+     "tempo_der_messung_m_s": 1.27,
+     "anzahl": 12
+    },
+    "huefte_innendrehung": {
+     "werte": [-1.9, -1.2, -0.9, -2.2, -3.5, -4.2, -4.2, -4.2, -5.1, -6.9, -8.8, -9.9, -9.8, -8.5, -6.8, -5.4, -4.0, -3.1, -3.1, -2.5],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 6.9,
+     "tempo_der_messung_m_s": 1.27,
+     "anzahl": 12
+    },
+    "knie_beugung": {
+     "werte": [10.1, 17.9, 24.3, 24.3, 21.1, 17.3, 14.2, 12.1, 11.6, 13.5, 18.9, 29.2, 44.2, 59.1, 66.7, 64.8, 55.6, 40.5, 22.3, 9.0],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 3.2,
+     "tempo_der_messung_m_s": 1.27,
+     "anzahl": 12
+    },
+    "sprunggelenk_beugung": {
+     "werte": [-4.6, -6.8, -4.3, 0.0, 3.1, 4.9, 6.4, 8.2, 9.4, 8.4, 3.0, -7.4, -17.3, -17.5, -10.6, -4.5, -1.6, -0.1, -0.7, -2.9],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 3.9,
+     "tempo_der_messung_m_s": 1.27,
+     "anzahl": 12,
+     "hinweis": "Nullpunkt auf ruhiges Stehen gesetzt"
+    }
+   },
+   "hinweis": "gemischte Tempi, eigenes Mittel je Kind"
+  },
+  "stufe_auf": {
+   "titel": "Stufe hinaufsteigen",
+   "geschaetzt": false,
+   "tempo_m_s": 0.47,
+   "raum_zeit": {
+    "quelle": "lencioni",
+    "geschaetzt": false,
+    "tempo_m_s": 0.47,
+    "kadenz_schritte_min": 71,
+    "doppelschrittlaenge_m": 0.46,
+    "spurbreite_m": 0.138,
+    "koerpergroesse_cm": 171,
+    "personen": 22,
+    "durchgaenge": 92
+   },
+   "kurven": {
+    "becken_neigung": {
+     "werte": [9.8, 11.6, 13.3, 14.7, 15.0, 14.4, 13.4, 12.5, 11.6, 11.0, 11.1, 12.0, 13.3, 14.4, 14.8, 14.4, 13.6, 13.0, 12.5, 11.6],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 5.8,
+     "tempo_der_messung_m_s": 0.47,
+     "anzahl": 22
+    },
+    "becken_kippung": {
+     "werte": [7.4, 7.5, 7.6, 6.9, 5.3, 3.2, 0.7, -1.8, -3.8, -4.8, -5.2, -5.5, -5.9, -5.5, -4.2, -2.8, -1.2, 0.4, 1.8, 2.5],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 3.7,
+     "tempo_der_messung_m_s": 0.47,
+     "anzahl": 22
+    },
+    "becken_drehung": {
+     "werte": [-0.4, -0.3, -0.4, 0.1, 1.4, 2.8, 3.9, 4.4, 4.1, 3.6, 3.2, 2.8, 2.4, 1.5, 0.2, -1.1, -2.2, -3.0, -3.3, -2.5],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 4.9,
+     "tempo_der_messung_m_s": 0.47,
+     "anzahl": 22
+    },
+    "huefte_beugung": {
+     "werte": [63.9, 63.3, 60.9, 54.6, 46.1, 36.9, 27.8, 20.1, 14.3, 10.3, 7.6, 6.1, 5.3, 5.7, 9.2, 15.6, 22.4, 27.0, 27.4, 23.0],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 7.1,
+     "tempo_der_messung_m_s": 0.47,
+     "anzahl": 22
+    },
+    "huefte_adduktion": {
+     "werte": [3.7, 5.2, 7.3, 8.4, 7.7, 5.9, 3.7, 1.5, -0.3, -1.2, -1.9, -2.7, -3.8, -4.6, -4.7, -4.4, -3.6, -1.9, 0.2, 1.8],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 4.8,
+     "tempo_der_messung_m_s": 0.47,
+     "anzahl": 22
+    },
+    "huefte_innendrehung": {
+     "werte": [-1.0, -0.7, -3.6, -3.4, -2.3, -3.4, -4.5, -5.1, -6.0, -6.2, -7.3, -7.5, -7.5, -6.5, -5.1, -3.3, -2.2, -2.9, -2.3, 0.3],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 9.7,
+     "tempo_der_messung_m_s": 0.47,
+     "anzahl": 22
+    },
+    "knie_beugung": {
+     "werte": [63.4, 65.3, 65.1, 59.3, 49.8, 39.5, 29.1, 21.0, 16.5, 14.5, 14.2, 14.6, 14.5, 15.7, 23.7, 40.2, 56.0, 59.0, 46.8, 28.6],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 6.7,
+     "tempo_der_messung_m_s": 0.47,
+     "anzahl": 22
+    },
+    "sprunggelenk_beugung": {
+     "werte": [1.1, 7.6, 12.5, 14.8, 14.2, 12.2, 9.9, 8.1, 7.6, 8.2, 8.6, 7.0, -0.2, -12.4, -20.1, -16.0, -6.1, 2.2, 5.6, 4.3],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 5.8,
+     "tempo_der_messung_m_s": 0.47,
+     "anzahl": 22,
+     "hinweis": "Nullpunkt auf ruhiges Stehen gesetzt"
+    }
+   },
+   "periodisch": false,
+   "hinweis": "Kurze Stufenfolge im Labor (Stufe 18 cm laut Artikel), kein eingeschwungenes Treppensteigen; Anfang und Ende passen deshalb nicht genau aneinander."
+  },
+  "stufe_ab": {
+   "titel": "Stufe hinabsteigen",
+   "geschaetzt": false,
+   "tempo_m_s": 0.46,
+   "raum_zeit": {
+    "quelle": "lencioni",
+    "geschaetzt": false,
+    "tempo_m_s": 0.46,
+    "kadenz_schritte_min": 88,
+    "doppelschrittlaenge_m": 0.5,
+    "spurbreite_m": 0.154,
+    "koerpergroesse_cm": 169,
+    "personen": 22,
+    "durchgaenge": 79
+   },
+   "kurven": {
+    "becken_neigung": {
+     "werte": [7.2, 7.6, 7.5, 7.2, 6.9, 6.6, 6.2, 5.6, 5.1, 5.0, 4.9, 4.8, 5.0, 5.2, 5.5, 6.2, 6.8, 7.5, 7.9, 8.1],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 5.5,
+     "tempo_der_messung_m_s": 0.46,
+     "anzahl": 22
+    },
+    "becken_kippung": {
+     "werte": [-2.4, -2.7, -1.6, -0.6, -0.7, -1.3, -1.7, -1.5, -0.3, 1.2, 2.4, 3.3, 3.4, 2.3, 1.7, 2.0, 2.7, 3.5, 3.8, 3.5],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 2.4,
+     "tempo_der_messung_m_s": 0.46,
+     "anzahl": 22
+    },
+    "becken_drehung": {
+     "werte": [4.8, 4.4, 2.7, 1.6, 1.7, 1.6, 0.9, -0.1, -1.6, -3.5, -5.2, -6.3, -6.4, -5.3, -4.9, -5.0, -4.9, -4.2, -3.1, -1.9],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 5.1,
+     "tempo_der_messung_m_s": 0.46,
+     "anzahl": 22
+    },
+    "huefte_beugung": {
+     "werte": [19.9, 18.6, 19.1, 18.9, 16.3, 13.1, 10.6, 9.4, 9.7, 10.9, 12.0, 12.6, 14.7, 18.4, 23.3, 28.5, 32.0, 32.7, 29.4, 23.3],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 7.4,
+     "tempo_der_messung_m_s": 0.46,
+     "anzahl": 22
+    },
+    "huefte_adduktion": {
+     "werte": [-4.0, -2.8, 0.2, 2.3, 2.8, 2.8, 2.9, 3.2, 4.0, 4.9, 5.4, 4.6, 2.2, -1.1, -2.4, -1.9, -0.9, 0.3, 1.2, 1.8],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 4.2,
+     "tempo_der_messung_m_s": 0.46,
+     "anzahl": 22
+    },
+    "huefte_innendrehung": {
+     "werte": [-10.7, -12.8, -10.8, -11.1, -11.4, -9.0, -7.0, -6.4, -6.8, -7.3, -7.5, -7.4, -6.7, -3.7, -0.9, 0.8, 0.3, -1.8, -1.8, -0.7],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 11.4,
+     "tempo_der_messung_m_s": 0.46,
+     "anzahl": 22
+    },
+    "knie_beugung": {
+     "werte": [10.8, 15.5, 22.3, 26.8, 26.4, 24.8, 24.9, 28.2, 34.8, 43.4, 52.3, 61.6, 72.3, 82.3, 89.7, 91.7, 85.2, 71.0, 52.7, 34.5],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 7.6,
+     "tempo_der_messung_m_s": 0.46,
+     "anzahl": 22
+    },
+    "sprunggelenk_beugung": {
+     "werte": [-28.6, -10.4, 3.4, 9.6, 12.6, 13.7, 14.7, 16.2, 17.7, 19.0, 19.1, 17.5, 12.1, 4.4, 0.1, 0.7, 2.1, 2.1, 1.6, 0.5],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 6.0,
+     "tempo_der_messung_m_s": 0.46,
+     "anzahl": 22,
+     "hinweis": "Nullpunkt auf ruhiges Stehen gesetzt"
+    }
+   },
+   "periodisch": false,
+   "hinweis": "Kurze Stufenfolge im Labor (Stufe 18 cm laut Artikel), kein eingeschwungenes Treppensteigen; Anfang und Ende passen deshalb nicht genau aneinander."
+  },
+  "zehengang": {
+   "titel": "Gehen auf Zehenspitzen",
+   "geschaetzt": false,
+   "tempo_m_s": 1.06,
+   "raum_zeit": {
+    "quelle": "lencioni",
+    "geschaetzt": false,
+    "tempo_m_s": 1.06,
+    "kadenz_schritte_min": 107,
+    "doppelschrittlaenge_m": 1.18,
+    "spurbreite_m": 0.107,
+    "koerpergroesse_cm": 172,
+    "personen": 27,
+    "durchgaenge": 190
+   },
+   "kurven": {
+    "becken_neigung": {
+     "werte": [11.0, 11.0, 10.7, 10.4, 10.4, 10.4, 10.4, 10.5, 10.5, 10.7, 10.8, 10.7, 10.5, 10.2, 10.2, 10.1, 10.2, 10.2, 10.3, 10.4],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 5.9,
+     "tempo_der_messung_m_s": 1.06,
+     "anzahl": 27
+    },
+    "becken_kippung": {
+     "werte": [2.7, 3.7, 4.6, 4.5, 3.5, 2.2, 1.0, 0.2, -0.3, -0.7, -1.5, -2.7, -3.8, -3.7, -2.7, -1.2, 0.0, 0.8, 1.2, 1.5],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 2.3,
+     "tempo_der_messung_m_s": 1.06,
+     "anzahl": 27
+    },
+    "becken_drehung": {
+     "werte": [3.9, 5.0, 5.5, 5.9, 5.6, 5.0, 4.2, 3.1, 1.5, -0.3, -1.8, -2.9, -3.6, -4.0, -3.9, -3.3, -2.5, -1.2, 0.4, 2.1],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 3.4,
+     "tempo_der_messung_m_s": 1.06,
+     "anzahl": 27
+    },
+    "huefte_beugung": {
+     "werte": [30.0, 28.0, 23.9, 19.4, 15.0, 10.3, 5.9, 1.5, -2.5, -5.8, -8.5, -8.9, -4.5, 3.3, 11.4, 18.1, 23.2, 26.0, 27.2, 28.3],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 7.3,
+     "tempo_der_messung_m_s": 1.06,
+     "anzahl": 27
+    },
+    "huefte_adduktion": {
+     "werte": [1.6, 3.1, 4.5, 4.8, 4.4, 3.8, 3.1, 2.7, 2.3, 1.7, 0.4, -1.7, -4.1, -4.7, -3.7, -1.8, -0.1, 0.9, 1.1, 1.0],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 4.0,
+     "tempo_der_messung_m_s": 1.06,
+     "anzahl": 27
+    },
+    "huefte_innendrehung": {
+     "werte": [-6.9, -8.2, -6.4, -7.1, -8.2, -7.6, -6.9, -6.4, -6.1, -6.8, -8.1, -9.6, -9.0, -6.0, -2.6, -1.8, -2.3, -2.8, -2.6, -4.1],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 9.2,
+     "tempo_der_messung_m_s": 1.06,
+     "anzahl": 27
+    },
+    "knie_beugung": {
+     "werte": [9.8, 16.5, 18.3, 17.8, 15.9, 12.9, 10.1, 8.0, 7.0, 7.4, 9.3, 14.2, 26.2, 40.1, 47.1, 44.7, 35.1, 21.6, 8.5, 3.4],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 6.9,
+     "tempo_der_messung_m_s": 1.06,
+     "anzahl": 27
+    },
+    "sprunggelenk_beugung": {
+     "werte": [-32.9, -20.1, -14.6, -13.9, -15.6, -17.9, -19.3, -19.3, -18.4, -18.2, -20.7, -27.7, -35.1, -32.6, -21.7, -14.3, -12.5, -16.9, -26.4, -33.2],
+     "quelle": "lencioni",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 7.0,
+     "tempo_der_messung_m_s": 1.06,
+     "anzahl": 27,
+     "hinweis": "Nullpunkt auf ruhiges Stehen gesetzt"
+    }
+   }
+  },
+  "joggen": {
+   "titel": "Joggen",
+   "geschaetzt": false,
+   "tempo_m_s": 2.5,
+   "raum_zeit": {
+    "quelle": "fukuchi_laufen (Kraftmessung, selbst ausgewertet, Schwelle 50 N); Beckenhub: cmu",
+    "geschaetzt": false,
+    "tempo_m_s": 2.5,
+    "zyklusdauer_s": 0.747,
+    "kadenz_schritte_min": 161,
+    "doppelschrittlaenge_m": 1.87,
+    "schrittlaenge_m": 0.93,
+    "bodenkontakt_s": 0.27,
+    "flugzeit_s": 0.104,
+    "standphase_prozent": 36.1,
+    "schwungphase_prozent": 63.9,
+    "doppelstand_prozent": 0,
+    "flugphase_prozent_je_schritt": 27.8,
+    "becken_hub_senkrecht_cm": 11.1,
+    "personen": 31
+   },
+   "kurven": {
+    "huefte_beugung": {
+     "werte": [32.9, 31.7, 31.7, 29.4, 23.5, 15.5, 7.1, 0.4, -2.9, -2.8, 0.1, 4.1, 10.0, 19.5, 30.1, 38.4, 42.9, 43.1, 39.7, 35.6],
+     "quelle": "fukuchi_laufen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 5.0,
+     "tempo_der_messung_m_s": 2.5,
+     "anzahl": 31
+    },
+    "huefte_adduktion": {
+     "werte": [3.9, 5.1, 7.5, 8.7, 6.5, 4.3, 2.0, -0.2, -0.4, 0.9, 1.4, 0.5, -2.3, -4.9, -4.4, -2.4, 0.3, 2.6, 3.5, 3.6],
+     "quelle": "fukuchi_laufen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 2.6,
+     "tempo_der_messung_m_s": 2.5,
+     "anzahl": 31
+    },
+    "huefte_innendrehung": {
+     "werte": [0.1, 2.4, 1.9, 0.6, 1.9, 2.9, 1.3, -2.2, -4.6, -3.8, -3.3, -5.8, -7.5, -5.7, -1.8, 0.2, 0.9, 2.6, 3.4, 0.0],
+     "quelle": "fukuchi_laufen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 4.8,
+     "tempo_der_messung_m_s": 2.5,
+     "anzahl": 31
+    },
+    "knie_beugung": {
+     "werte": [10.7, 20.7, 35.5, 42.6, 41.3, 34.5, 25.2, 17.3, 15.8, 23.7, 39.9, 58.7, 76.0, 88.4, 92.6, 86.9, 72.9, 52.4, 29.7, 13.1],
+     "quelle": "fukuchi_laufen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 7.0,
+     "tempo_der_messung_m_s": 2.5,
+     "anzahl": 31
+    },
+    "sprunggelenk_beugung": {
+     "werte": [2.8, 2.1, 10.2, 18.2, 22.4, 20.6, 11.3, -2.6, -14.0, -18.6, -17.9, -15.5, -12.1, -6.9, -2.4, 0.6, 2.1, 2.8, 3.5, 3.7],
+     "quelle": "fukuchi_laufen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 4.9,
+     "tempo_der_messung_m_s": 2.5,
+     "anzahl": 31
+    },
+    "becken_neigung": {
+     "werte": [12.6, 12.6, 13.5, 15.0, 16.5, 17.4, 17.4, 16.5, 15.0, 13.5, 12.6, 12.6, 13.5, 15.0, 16.5, 17.4, 17.4, 16.5, 15.0, 13.5],
+     "quelle": "eigen",
+     "geschaetzt": true,
+     "hinweis": "Zwei Wellen je Zyklus; Mittelwert und Hub sind Annahmen"
+    },
+    "brustkorb_neigung": {
+     "werte": [10.5, 10.8, 11.9, 12.9, 13.2, 12.6, 11.2, 9.4, 7.9, 7.1, 7.1, 7.6, 8.6, 9.9, 10.7, 11.5, 12.6, 12.7, 11.8, 10.8],
+     "quelle": "cmu",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 2.2,
+     "tempo_der_messung_m_s": 2.89,
+     "anzahl": 7,
+     "hinweis": "7 Zyklen von 4 Aufnahme-Personen, leicht geglaettet; enthaelt Grundneigung des Skeletts, wahrscheinlich deutlich zu gross; als Startwert besser Mittel 6 bis 10 Grad (Schaetzung)"
+    },
+    "brustkorb_kippung": {
+     "werte": [-1.5, -0.5, 0.6, 1.4, 1.9, 2.5, 2.9, 3.3, 3.2, 2.6, 1.7, 0.5, -0.7, -1.6, -2.0, -2.6, -3.2, -3.2, -2.8, -2.2],
+     "quelle": "cmu",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 1.6,
+     "tempo_der_messung_m_s": 2.89,
+     "anzahl": 7,
+     "hinweis": "7 Zyklen von 4 Aufnahme-Personen, leicht geglaettet"
+    },
+    "brustkorb_drehung": {
+     "werte": [-8.5, -7.5, -6.1, -3.9, -0.9, 2.7, 5.8, 7.7, 8.6, 8.7, 8.2, 7.1, 5.5, 3.5, 0.8, -2.4, -5.2, -7.1, -8.3, -8.8],
+     "quelle": "cmu",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 4.0,
+     "tempo_der_messung_m_s": 2.89,
+     "anzahl": 7,
+     "hinweis": "7 Zyklen von 4 Aufnahme-Personen, leicht geglaettet"
+    },
+    "schulter_beugung_welt": {
+     "werte": [-47.6, -41.0, -32.1, -22.4, -14.3, -9.3, -6.9, -6.3, -7.0, -8.7, -11.7, -15.7, -20.7, -27.0, -33.9, -41.1, -48.0, -52.1, -52.9, -51.5],
+     "quelle": "cmu",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 8.5,
+     "tempo_der_messung_m_s": 2.89,
+     "anzahl": 7,
+     "hinweis": "7 Zyklen von 4 Aufnahme-Personen, leicht geglaettet"
+    },
+    "schulter_abduktion": {
+     "werte": [6.0, 5.5, 6.1, 6.8, 6.7, 6.4, 6.7, 7.8, 9.3, 10.7, 11.3, 11.2, 10.5, 9.8, 9.8, 11.2, 13.2, 13.2, 10.9, 8.0],
+     "quelle": "cmu",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 9.7,
+     "tempo_der_messung_m_s": 2.89,
+     "anzahl": 7,
+     "hinweis": "7 Zyklen von 4 Aufnahme-Personen, leicht geglaettet"
+    },
+    "ellbogen_beugung": {
+     "werte": [103.7, 103.5, 103.2, 103.8, 106.2, 109.6, 112.3, 114.0, 114.7, 114.2, 112.3, 108.7, 104.0, 100.1, 98.5, 98.6, 99.3, 100.6, 102.1, 103.2],
+     "quelle": "cmu",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 7.8,
+     "tempo_der_messung_m_s": 2.89,
+     "anzahl": 7,
+     "hinweis": "7 Zyklen von 4 Aufnahme-Personen, leicht geglaettet"
+    },
+    "becken_drehung": {
+     "werte": [1.6, 0.0, -1.7, -2.7, -2.8, -2.7, -2.4, -2.2, -2.1, -2.0, -1.4, -0.3, 1.3, 2.5, 2.9, 2.7, 2.5, 2.2, 2.3, 2.3],
+     "quelle": "cmu",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 4.2,
+     "tempo_der_messung_m_s": 2.89,
+     "anzahl": 7,
+     "hinweis": "7 Zyklen von 4 Aufnahme-Personen, leicht geglaettet"
+    },
+    "becken_kippung": {
+     "werte": [-5.1, -3.2, 0.4, 3.3, 4.2, 4.4, 4.4, 4.4, 4.4, 4.4, 4.3, 3.0, -0.2, -3.0, -4.0, -4.2, -4.2, -4.1, -4.4, -5.0],
+     "quelle": "cmu",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 2.5,
+     "tempo_der_messung_m_s": 2.89,
+     "anzahl": 7,
+     "hinweis": "7 Zyklen von 4 Aufnahme-Personen, leicht geglaettet"
+    },
+    "becken_hoehe_cm": {
+     "werte": [2.6, 0.1, -2.6, -4.2, -4.1, -2.4, 0.3, 2.9, 4.4, 4.4, 2.8, 0.2, -2.5, -4.1, -4.0, -2.7, -0.6, 1.8, 3.6, 3.9],
+     "quelle": "cmu",
+     "geschaetzt": false,
+     "tempo_der_messung_m_s": 2.89,
+     "anzahl": 7,
+     "hinweis": "7 Zyklen von 4 Aufnahme-Personen, leicht geglaettet",
+     "streuung_cm": 0.8
+    }
+   },
+   "hinweis": "Beine: Laufband, neutrale Laufschuhe, trainierte Laeufer. Oberkoerper: wenige CMU-Aufnahmen."
+  },
+  "laufen": {
+   "titel": "Laufen",
+   "geschaetzt": false,
+   "tempo_m_s": 3.5,
+   "raum_zeit": {
+    "quelle": "fukuchi_laufen (Kraftmessung, selbst ausgewertet, Schwelle 50 N); Beckenhub: cmu",
+    "geschaetzt": false,
+    "tempo_m_s": 3.5,
+    "zyklusdauer_s": 0.706,
+    "kadenz_schritte_min": 170,
+    "doppelschrittlaenge_m": 2.47,
+    "schrittlaenge_m": 1.23,
+    "bodenkontakt_s": 0.229,
+    "flugzeit_s": 0.123,
+    "standphase_prozent": 32.5,
+    "schwungphase_prozent": 67.5,
+    "doppelstand_prozent": 0,
+    "flugphase_prozent_je_schritt": 35.0,
+    "becken_hub_senkrecht_cm": 9.4,
+    "personen": 39
+   },
+   "kurven": {
+    "huefte_beugung": {
+     "werte": [38.0, 35.9, 36.0, 32.4, 23.7, 12.7, 1.9, -4.9, -6.5, -4.7, -1.5, 3.1, 11.6, 24.7, 38.0, 47.3, 51.8, 52.1, 48.4, 42.6],
+     "quelle": "fukuchi_laufen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 5.3,
+     "tempo_der_messung_m_s": 3.5,
+     "anzahl": 39
+    },
+    "huefte_adduktion": {
+     "werte": [5.2, 6.9, 9.5, 10.4, 7.0, 3.5, 0.3, -1.4, -0.5, 1.5, 2.0, 0.4, -3.1, -5.8, -4.3, -1.2, 2.5, 4.7, 4.9, 4.7],
+     "quelle": "fukuchi_laufen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 3.0,
+     "tempo_der_messung_m_s": 3.5,
+     "anzahl": 39
+    },
+    "huefte_innendrehung": {
+     "werte": [0.0, 2.0, 1.2, 0.4, 2.5, 2.7, -0.3, -5.1, -6.4, -4.0, -4.7, -8.9, -9.6, -5.8, -1.4, 0.3, 0.9, 3.5, 3.9, -0.2],
+     "quelle": "fukuchi_laufen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 5.0,
+     "tempo_der_messung_m_s": 3.5,
+     "anzahl": 39
+    },
+    "knie_beugung": {
+     "werte": [11.2, 21.6, 37.3, 43.8, 40.8, 32.1, 21.0, 13.9, 17.8, 32.6, 52.7, 73.4, 91.9, 104.0, 105.9, 97.1, 80.3, 57.9, 33.3, 14.7],
+     "quelle": "fukuchi_laufen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 7.8,
+     "tempo_der_messung_m_s": 3.5,
+     "anzahl": 39
+    },
+    "sprunggelenk_beugung": {
+     "werte": [4.0, 1.4, 9.2, 18.7, 23.4, 19.3, 4.8, -13.0, -21.4, -20.2, -18.6, -17.4, -13.1, -7.7, -3.6, -0.8, 0.7, 2.5, 4.5, 5.1],
+     "quelle": "fukuchi_laufen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 5.7,
+     "tempo_der_messung_m_s": 3.5,
+     "anzahl": 39
+    },
+    "becken_neigung": {
+     "werte": [13.6, 13.6, 14.5, 16.0, 17.5, 18.4, 18.4, 17.5, 16.0, 14.5, 13.6, 13.6, 14.5, 16.0, 17.5, 18.4, 18.4, 17.5, 16.0, 14.5],
+     "quelle": "eigen",
+     "geschaetzt": true,
+     "hinweis": "Zwei Wellen je Zyklus; Mittelwert und Hub sind Annahmen"
+    },
+    "brustkorb_neigung": {
+     "werte": [14.1, 14.2, 14.9, 15.6, 15.7, 15.1, 13.8, 12.3, 11.3, 10.7, 10.4, 10.7, 11.7, 13.0, 13.7, 14.3, 15.2, 15.6, 15.2, 14.5],
+     "quelle": "cmu",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 2.9,
+     "tempo_der_messung_m_s": 3.57,
+     "anzahl": 14,
+     "hinweis": "14 Zyklen von 4 Aufnahme-Personen, leicht geglaettet; enthaelt Grundneigung des Skeletts, wahrscheinlich deutlich zu gross; als Startwert besser Mittel 6 bis 10 Grad (Schaetzung)"
+    },
+    "brustkorb_kippung": {
+     "werte": [-1.1, 0.2, 1.6, 2.3, 2.5, 2.6, 2.7, 2.5, 2.1, 1.3, 0.4, -0.5, -1.3, -1.6, -1.5, -1.9, -2.6, -3.0, -2.8, -2.1],
+     "quelle": "cmu",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 1.5,
+     "tempo_der_messung_m_s": 3.57,
+     "anzahl": 14,
+     "hinweis": "14 Zyklen von 4 Aufnahme-Personen, leicht geglaettet"
+    },
+    "brustkorb_drehung": {
+     "werte": [-8.5, -7.4, -5.8, -3.5, -0.3, 3.4, 6.7, 8.8, 9.6, 9.4, 8.4, 6.9, 5.2, 2.9, -0.1, -3.5, -6.2, -8.0, -8.9, -9.0],
+     "quelle": "cmu",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 2.2,
+     "tempo_der_messung_m_s": 3.57,
+     "anzahl": 14,
+     "hinweis": "14 Zyklen von 4 Aufnahme-Personen, leicht geglaettet"
+    },
+    "schulter_beugung_welt": {
+     "werte": [-49.2, -41.8, -32.3, -22.2, -13.7, -8.1, -5.0, -3.8, -4.5, -7.2, -11.4, -16.3, -21.5, -26.9, -32.3, -38.7, -46.6, -53.2, -55.5, -53.9],
+     "quelle": "cmu",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 7.1,
+     "tempo_der_messung_m_s": 3.57,
+     "anzahl": 14,
+     "hinweis": "14 Zyklen von 4 Aufnahme-Personen, leicht geglaettet"
+    },
+    "schulter_abduktion": {
+     "werte": [5.2, 4.0, 4.7, 5.6, 6.0, 6.5, 8.0, 10.6, 13.2, 14.9, 15.5, 15.0, 13.4, 11.1, 8.9, 8.5, 11.0, 13.8, 13.1, 9.0],
+     "quelle": "cmu",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 8.4,
+     "tempo_der_messung_m_s": 3.57,
+     "anzahl": 14,
+     "hinweis": "14 Zyklen von 4 Aufnahme-Personen, leicht geglaettet"
+    },
+    "ellbogen_beugung": {
+     "werte": [95.3, 94.7, 94.7, 96.2, 100.3, 106.3, 112.5, 117.4, 119.9, 119.2, 115.3, 109.3, 102.3, 95.9, 92.0, 91.4, 92.7, 94.5, 95.8, 96.0],
+     "quelle": "cmu",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 11.7,
+     "tempo_der_messung_m_s": 3.57,
+     "anzahl": 14,
+     "hinweis": "14 Zyklen von 4 Aufnahme-Personen, leicht geglaettet"
+    },
+    "becken_drehung": {
+     "werte": [1.3, -0.2, -1.8, -2.7, -3.0, -2.8, -2.1, -1.6, -1.8, -1.9, -1.3, 0.4, 2.2, 2.8, 2.2, 1.8, 2.1, 2.3, 2.2, 2.0],
+     "quelle": "cmu",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 4.4,
+     "tempo_der_messung_m_s": 3.57,
+     "anzahl": 14,
+     "hinweis": "14 Zyklen von 4 Aufnahme-Personen, leicht geglaettet"
+    },
+    "becken_kippung": {
+     "werte": [-5.9, -3.6, 0.3, 3.6, 5.3, 6.0, 6.0, 5.8, 6.0, 6.1, 5.3, 3.2, -0.3, -3.4, -5.0, -5.7, -5.8, -5.7, -6.0, -6.4],
+     "quelle": "cmu",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 3.2,
+     "tempo_der_messung_m_s": 3.57,
+     "anzahl": 14,
+     "hinweis": "14 Zyklen von 4 Aufnahme-Personen, leicht geglaettet"
+    },
+    "becken_hoehe_cm": {
+     "werte": [1.6, -0.4, -2.4, -3.4, -2.9, -1.3, 0.8, 2.7, 3.8, 3.8, 2.4, 0.1, -2.3, -3.5, -3.3, -2.0, -0.2, 1.4, 2.5, 2.7],
+     "quelle": "cmu",
+     "geschaetzt": false,
+     "tempo_der_messung_m_s": 3.57,
+     "anzahl": 14,
+     "hinweis": "14 Zyklen von 4 Aufnahme-Personen, leicht geglaettet",
+     "streuung_cm": 0.7
+    }
+   },
+   "hinweis": "Beine: Laufband, neutrale Laufschuhe, trainierte Laeufer. Oberkoerper: wenige CMU-Aufnahmen."
+  },
+  "schnell_laufen": {
+   "titel": "Schnelles Laufen",
+   "geschaetzt": false,
+   "tempo_m_s": 4.5,
+   "raum_zeit": {
+    "quelle": "fukuchi_laufen (Kraftmessung, selbst ausgewertet, Schwelle 50 N); Beckenhub: cmu",
+    "geschaetzt": false,
+    "tempo_m_s": 4.5,
+    "zyklusdauer_s": 0.667,
+    "kadenz_schritte_min": 180,
+    "doppelschrittlaenge_m": 3.0,
+    "schrittlaenge_m": 1.5,
+    "bodenkontakt_s": 0.202,
+    "flugzeit_s": 0.132,
+    "standphase_prozent": 30.3,
+    "schwungphase_prozent": 69.7,
+    "doppelstand_prozent": 0,
+    "flugphase_prozent_je_schritt": 39.4,
+    "becken_hub_senkrecht_cm": 8.4,
+    "personen": 31
+   },
+   "kurven": {
+    "huefte_beugung": {
+     "werte": [42.2, 39.0, 38.5, 33.3, 22.4, 9.1, -3.2, -9.7, -9.7, -7.1, -3.7, 1.7, 12.5, 28.4, 43.7, 53.7, 58.7, 59.8, 55.8, 48.4],
+     "quelle": "fukuchi_laufen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 6.4,
+     "tempo_der_messung_m_s": 4.5,
+     "anzahl": 31
+    },
+    "huefte_adduktion": {
+     "werte": [6.1, 8.0, 10.5, 11.3, 6.9, 2.0, -1.3, -2.1, -0.4, 1.6, 1.8, -0.2, -3.9, -6.5, -4.7, -0.2, 4.1, 5.4, 5.2, 5.3],
+     "quelle": "fukuchi_laufen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 3.4,
+     "tempo_der_messung_m_s": 4.5,
+     "anzahl": 31
+    },
+    "huefte_innendrehung": {
+     "werte": [-0.6, 1.2, 0.0, -0.5, 2.1, 1.5, -3.1, -7.8, -7.5, -5.4, -7.9, -12.1, -11.8, -7.8, -3.2, -1.5, -0.6, 3.4, 3.8, -0.5],
+     "quelle": "fukuchi_laufen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 5.3,
+     "tempo_der_messung_m_s": 4.5,
+     "anzahl": 31
+    },
+    "knie_beugung": {
+     "werte": [13.0, 22.6, 38.2, 44.5, 40.4, 30.3, 17.7, 12.3, 22.0, 40.8, 62.4, 83.8, 102.7, 114.2, 114.4, 103.7, 85.9, 63.4, 38.0, 17.9],
+     "quelle": "fukuchi_laufen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 8.8,
+     "tempo_der_messung_m_s": 4.5,
+     "anzahl": 31
+    },
+    "sprunggelenk_beugung": {
+     "werte": [1.9, -1.0, 7.3, 18.0, 22.5, 15.1, -4.5, -21.8, -24.4, -22.5, -22.5, -20.4, -15.2, -10.0, -6.1, -3.3, -1.5, 1.0, 3.3, 3.6],
+     "quelle": "fukuchi_laufen",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 5.8,
+     "tempo_der_messung_m_s": 4.5,
+     "anzahl": 31
+    },
+    "becken_neigung": {
+     "werte": [14.6, 14.6, 15.5, 17.0, 18.5, 19.4, 19.4, 18.5, 17.0, 15.5, 14.6, 14.6, 15.5, 17.0, 18.5, 19.4, 19.4, 18.5, 17.0, 15.5],
+     "quelle": "eigen",
+     "geschaetzt": true,
+     "hinweis": "Zwei Wellen je Zyklus; Mittelwert und Hub sind Annahmen"
+    },
+    "brustkorb_neigung": {
+     "werte": [23.1, 23.0, 23.2, 23.3, 23.0, 21.8, 20.2, 18.6, 17.3, 16.4, 16.0, 16.2, 16.9, 17.7, 17.8, 18.4, 20.9, 23.7, 24.2, 23.5],
+     "quelle": "cmu",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 11.4,
+     "tempo_der_messung_m_s": 4.02,
+     "anzahl": 4,
+     "hinweis": "4 Zyklen von 3 Aufnahme-Personen, leicht geglaettet; enthaelt Grundneigung des Skeletts, wahrscheinlich deutlich zu gross; als Startwert besser Mittel 6 bis 10 Grad (Schaetzung)"
+    },
+    "brustkorb_kippung": {
+     "werte": [-0.7, 0.8, 2.0, 2.6, 2.5, 2.4, 2.3, 2.0, 1.5, 0.8, 0.1, -0.5, -1.0, -1.0, -1.0, -1.6, -2.7, -3.4, -3.0, -2.0],
+     "quelle": "cmu",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 2.2,
+     "tempo_der_messung_m_s": 4.02,
+     "anzahl": 4,
+     "hinweis": "4 Zyklen von 3 Aufnahme-Personen, leicht geglaettet"
+    },
+    "brustkorb_drehung": {
+     "werte": [-9.2, -8.0, -6.2, -3.7, -0.4, 3.5, 6.9, 9.0, 9.8, 9.5, 8.5, 7.0, 5.3, 3.3, 0.7, -2.7, -6.0, -8.1, -9.4, -9.7],
+     "quelle": "cmu",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 2.1,
+     "tempo_der_messung_m_s": 4.02,
+     "anzahl": 4,
+     "hinweis": "4 Zyklen von 3 Aufnahme-Personen, leicht geglaettet"
+    },
+    "schulter_beugung_welt": {
+     "werte": [-58.2, -49.1, -38.3, -27.4, -18.4, -12.3, -8.9, -7.8, -8.8, -11.7, -15.8, -20.4, -25.3, -31.1, -37.8, -46.1, -57.1, -66.3, -68.5, -64.9],
+     "quelle": "cmu",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 9.2,
+     "tempo_der_messung_m_s": 4.02,
+     "anzahl": 4,
+     "hinweis": "4 Zyklen von 3 Aufnahme-Personen, leicht geglaettet"
+    },
+    "schulter_abduktion": {
+     "werte": [8.3, 4.7, 3.7, 3.5, 3.6, 4.6, 7.0, 10.2, 13.2, 14.8, 15.0, 14.0, 12.2, 10.4, 9.4, 11.4, 18.2, 24.5, 22.7, 15.2],
+     "quelle": "cmu",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 8.7,
+     "tempo_der_messung_m_s": 4.02,
+     "anzahl": 4,
+     "hinweis": "4 Zyklen von 3 Aufnahme-Personen, leicht geglaettet"
+    },
+    "ellbogen_beugung": {
+     "werte": [97.0, 96.2, 96.8, 99.8, 105.6, 113.0, 119.7, 124.0, 125.1, 122.5, 116.4, 107.8, 98.6, 91.5, 88.7, 89.7, 92.8, 96.1, 97.9, 97.9],
+     "quelle": "cmu",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 14.5,
+     "tempo_der_messung_m_s": 4.02,
+     "anzahl": 4,
+     "hinweis": "4 Zyklen von 3 Aufnahme-Personen, leicht geglaettet"
+    },
+    "becken_drehung": {
+     "werte": [1.1, -0.1, -1.4, -2.2, -2.7, -2.6, -2.1, -1.6, -1.4, -1.3, -0.8, 0.2, 1.6, 2.2, 1.7, 1.2, 1.7, 2.4, 2.4, 1.8],
+     "quelle": "cmu",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 5.7,
+     "tempo_der_messung_m_s": 4.02,
+     "anzahl": 4,
+     "hinweis": "4 Zyklen von 3 Aufnahme-Personen, leicht geglaettet"
+    },
+    "becken_kippung": {
+     "werte": [-5.8, -2.9, 1.4, 4.9, 6.6, 7.0, 6.8, 6.4, 6.5, 6.4, 5.4, 2.7, -1.3, -4.5, -5.9, -6.5, -6.8, -6.8, -6.9, -6.8],
+     "quelle": "cmu",
+     "geschaetzt": false,
+     "streuung_zwischen_personen_grad": 3.4,
+     "tempo_der_messung_m_s": 4.02,
+     "anzahl": 4,
+     "hinweis": "4 Zyklen von 3 Aufnahme-Personen, leicht geglaettet"
+    },
+    "becken_hoehe_cm": {
+     "werte": [0.3, -1.1, -2.4, -3.0, -2.4, -0.9, 0.9, 2.5, 3.5, 3.3, 2.3, 0.5, -1.2, -2.0, -1.8, -0.8, -0.1, 0.4, 0.9, 1.1],
+     "quelle": "cmu",
+     "geschaetzt": false,
+     "tempo_der_messung_m_s": 4.02,
+     "anzahl": 4,
+     "hinweis": "4 Zyklen von 3 Aufnahme-Personen, leicht geglaettet",
+     "streuung_cm": 1.0
+    }
+   },
+   "hinweis": "Beine: Laufband, neutrale Laufschuhe, trainierte Laeufer. Oberkoerper: wenige CMU-Aufnahmen."
+  },
+  "sprint": {
+   "titel": "Sprint, Hoechsttempo",
+   "geschaetzt": true,
+   "tempo_m_s": 9.9,
+   "raum_zeit": {
+    "quelle": "miyashiro",
+    "geschaetzt": false,
+    "tempo_m_s": 9.9,
+    "schrittfrequenz_hz": 4.6,
+    "kadenz_schritte_min": 276,
+    "zyklusdauer_s": 0.435,
+    "schrittlaenge_m": 2.15,
+    "doppelschrittlaenge_m": 4.3,
+    "bodenkontakt_s": 0.104,
+    "flugzeit_s": 0.114,
+    "standphase_prozent": 24.0,
+    "schwungphase_prozent": 76.0,
+    "doppelstand_prozent": 0,
+    "flugphase_prozent_je_schritt": 52
+   },
+   "kurven": {
+    "huefte_beugung": {
+     "werte": [50.0, 43.0, 36.3, 21.7, 1.9, -13.7, -15.3, -11.8, -6.0, 0.5, 8.6, 20.9, 37.6, 55.2, 70.1, 80.6, 87.3, 82.0, 72.6, 60.8],
+     "quelle": "miyashiro + fukuchi_laufen",
+     "geschaetzt": true,
+     "hinweis": "Oberschenkelwinkel aus Miyashiro (Aufsetzen 33, Abheben -28,7, groesster Hub 70,3) plus angenommene Beckenneigung 17 Grad; Verlauf dazwischen geschaetzt"
+    },
+    "knie_beugung": {
+     "werte": [27.7, 34.6, 42.7, 41.6, 33.0, 22.6, 23.3, 36.3, 57.0, 80.3, 103.5, 124.8, 140.8, 148.4, 139.6, 123.2, 101.7, 76.6, 50.5, 31.4],
+     "quelle": "miyashiro + fukuchi_laufen",
+     "geschaetzt": true,
+     "hinweis": "Stuetzpunkte aus Miyashiro (Aufsetzen 27,7, Abheben 24,6, groesste Beugung 148,4); Verlauf dazwischen geschaetzt"
+    },
+    "sprunggelenk_beugung": {
+     "werte": [-6.0, 0.8, 20.0, 19.6, 3.5, -25.9, -36.2, -34.8, -29.6, -26.1, -20.9, -13.2, -5.0, -2.8, -1.6, -1.3, -1.2, -0.8, -0.9, -2.6],
+     "quelle": "eigen, Form aus fukuchi_laufen 4,5 m/s",
+     "geschaetzt": true,
+     "hinweis": "Form von 4,5 m/s, Endwerte angenommen"
+    },
+    "huefte_adduktion": {
+     "werte": [6.1, 8.6, 10.9, 7.9, 1.9, -1.5, -1.9, -0.3, 1.6, 1.8, 0.2, -2.9, -5.6, -5.5, -2.5, 1.6, 4.5, 5.4, 5.2, 5.4],
+     "quelle": "eigen, Form aus fukuchi_laufen 4,5 m/s",
+     "geschaetzt": true,
+     "hinweis": "Form von 4,5 m/s, Endwerte angenommen"
+    },
+    "huefte_innendrehung": {
+     "werte": [-0.6, 0.9, -0.3, 1.5, 1.3, -4.2, -7.8, -7.4, -5.4, -7.6, -11.3, -11.9, -9.2, -5.2, -2.4, -1.1, 0.7, 3.5, 3.1, -0.5],
+     "quelle": "eigen, Form aus fukuchi_laufen 4,5 m/s",
+     "geschaetzt": true,
+     "hinweis": "Form von 4,5 m/s, Endwerte angenommen"
+    },
+    "schulter_beugung_welt": {
+     "werte": [-61.2, -48.0, -32.4, -16.6, -3.5, 5.3, 10.3, 11.9, 10.4, 6.2, 0.3, -6.4, -13.5, -21.9, -31.6, -43.7, -59.6, -73.0, -76.2, -70.9],
+     "quelle": "eigen, Form aus cmu",
+     "geschaetzt": true,
+     "hinweis": "hochgerechnet aus schnellem Laufen, nicht gemessen"
+    },
+    "ellbogen_beugung": {
+     "werte": [87.0, 86.2, 86.8, 89.8, 95.6, 103.0, 109.7, 114.0, 115.1, 112.5, 106.4, 97.8, 88.6, 81.5, 78.7, 79.7, 82.8, 86.1, 87.9, 87.9],
+     "quelle": "eigen, Form aus cmu",
+     "geschaetzt": true,
+     "hinweis": "hochgerechnet aus schnellem Laufen, nicht gemessen"
+    },
+    "brustkorb_drehung": {
+     "werte": [-10.1, -8.8, -6.8, -4.1, -0.4, 3.8, 7.6, 9.9, 10.8, 10.4, 9.3, 7.7, 5.8, 3.6, 0.8, -3.0, -6.6, -8.9, -10.3, -10.7],
+     "quelle": "eigen, Form aus cmu",
+     "geschaetzt": true,
+     "hinweis": "hochgerechnet aus schnellem Laufen, nicht gemessen"
+    },
+    "brustkorb_kippung": {
+     "werte": [-0.7, 0.8, 2.0, 2.6, 2.5, 2.4, 2.3, 2.0, 1.5, 0.8, 0.1, -0.5, -1.0, -1.0, -1.0, -1.6, -2.7, -3.4, -3.0, -2.0],
+     "quelle": "eigen, Form aus cmu",
+     "geschaetzt": true,
+     "hinweis": "hochgerechnet aus schnellem Laufen, nicht gemessen"
+    },
+    "becken_drehung": {
+     "werte": [1.3, -0.1, -1.7, -2.6, -3.2, -3.1, -2.5, -1.9, -1.7, -1.6, -1.0, 0.2, 1.9, 2.6, 2.0, 1.4, 2.0, 2.9, 2.9, 2.2],
+     "quelle": "eigen, Form aus cmu",
+     "geschaetzt": true,
+     "hinweis": "hochgerechnet aus schnellem Laufen, nicht gemessen"
+    },
+    "becken_kippung": {
+     "werte": [-5.8, -2.9, 1.4, 4.9, 6.6, 7.0, 6.8, 6.4, 6.5, 6.4, 5.4, 2.7, -1.3, -4.5, -5.9, -6.5, -6.8, -6.8, -6.9, -6.8],
+     "quelle": "eigen, Form aus cmu",
+     "geschaetzt": true,
+     "hinweis": "hochgerechnet aus schnellem Laufen, nicht gemessen"
+    },
+    "schulter_abduktion": {
+     "werte": [8.3, 4.7, 3.7, 3.5, 3.6, 4.6, 7.0, 10.2, 13.2, 14.8, 15.0, 14.0, 12.2, 10.4, 9.4, 11.4, 18.2, 24.5, 22.7, 15.2],
+     "quelle": "eigen, Form aus cmu",
+     "geschaetzt": true,
+     "hinweis": "hochgerechnet aus schnellem Laufen, nicht gemessen"
+    },
+    "brustkorb_neigung": {
+     "werte": [9.7, 9.6, 9.8, 9.8, 9.6, 8.9, 8.0, 7.0, 6.2, 5.7, 5.4, 5.6, 6.0, 6.5, 6.5, 6.9, 8.4, 10.1, 10.4, 9.9],
+     "quelle": "eigen, Form aus cmu",
+     "geschaetzt": true,
+     "hinweis": "hochgerechnet aus schnellem Laufen, nicht gemessen"
+    },
+    "becken_hoehe_cm": {
+     "werte": [0.2, -0.8, -1.8, -2.2, -1.8, -0.7, 0.7, 1.9, 2.6, 2.5, 1.7, 0.4, -0.9, -1.5, -1.4, -0.6, -0.1, 0.3, 0.7, 0.8],
+     "quelle": "eigen, Form aus cmu",
+     "geschaetzt": true,
+     "hinweis": "hochgerechnet aus schnellem Laufen, nicht gemessen"
+    },
+    "becken_neigung": {
+     "werte": [14.1, 14.1, 15.2, 17.0, 18.8, 19.9, 19.9, 18.8, 17.0, 15.2, 14.1, 14.1, 15.2, 17.0, 18.8, 19.9, 19.9, 18.8, 17.0, 15.2],
+     "quelle": "eigen",
+     "geschaetzt": true,
+     "hinweis": "Zwei Wellen je Zyklus; Mittelwert und Hub sind Annahmen"
+    }
+   },
+   "hinweis": "Geuebte Sprinter. Fuer Soldaten mit Gepaeck (etwa 5 bis 7 m/s) zwischen schnell_laufen und sprint mischen: Anteil = (Tempo - 4,5) / 5,4."
+  }
+ },
+ "gehen_nach_tempo": {
+  "quelle": "fukuchi_gehen",
+  "geschaetzt": false,
+  "hinweis": "Laufband, junge Erwachsene, nach normiertem Tempo v/Wurzel(g*Beinlaenge) geordnet; zum stufenlosen Mischen",
+  "stufen": [
+   {
+    "tempo_m_s": 0.48,
+    "tempo_normiert": 0.164,
+    "durchgaenge": 20,
+    "kurven": {
+     "huefte_beugung": [26.9, 24.1, 21.4, 17.5, 14.0, 10.6, 8.0, 6.1, 4.2, 2.4, 0.4, -1.3, -1.0, 3.0, 10.4, 17.9, 23.9, 28.0, 29.4, 28.6],
+     "huefte_adduktion": [0.4, 1.4, 3.1, 3.6, 4.2, 4.0, 3.2, 2.6, 2.2, 2.0, 1.5, 0.0, -2.0, -3.7, -5.3, -4.5, -2.3, -0.6, 0.2, 0.4],
+     "huefte_innendrehung": [-3.4, -3.0, -3.1, -3.8, -4.2, -4.7, -5.4, -5.8, -6.0, -6.0, -6.1, -6.1, -6.5, -6.4, -5.7, -4.8, -3.6, -2.6, -2.7, -3.3],
+     "knie_beugung": [4.2, 4.4, 6.1, 5.4, 4.7, 4.1, 3.5, 3.0, 2.6, 2.9, 4.2, 6.8, 13.4, 26.1, 42.1, 51.2, 48.7, 37.6, 21.4, 6.6],
+     "sprunggelenk_beugung": [-0.7, -4.5, -1.6, 1.2, 3.7, 5.6, 7.2, 8.7, 10.1, 11.7, 13.0, 12.6, 8.9, 2.0, -3.1, -0.3, 4.8, 6.9, 3.7, -0.7],
+     "becken_neigung": [12.2, 12.2, 12.0, 11.6, 11.2, 10.6, 10.5, 10.9, 11.5, 12.0, 12.2, 12.2, 12.0, 11.7, 11.2, 10.6, 10.5, 10.9, 11.5, 12.0],
+     "becken_kippung": [1.0, 2.0, 3.0, 2.8, 3.0, 2.3, 1.0, 0.0, -0.6, -0.8, -1.0, -2.0, -2.9, -2.8, -2.9, -2.3, -1.0, 0.0, 0.6, 0.8],
+     "becken_drehung": [-1.4, 0.2, 0.9, 2.2, 3.4, 4.4, 4.8, 4.9, 4.4, 3.2, 1.4, -0.2, -1.0, -2.2, -3.4, -4.4, -4.8, -4.9, -4.5, -3.3],
+     "fuss_neigung": [12.3, 3.8, 1.4, 0.7, 0.4, 0.1, -0.2, -0.5, -0.9, -1.7, -3.2, -7.2, -15.7, -30.2, -44.1, -43.0, -29.2, -12.1, 2.1, 11.6]
+    }
+   },
+   {
+    "tempo_m_s": 0.68,
+    "tempo_normiert": 0.233,
+    "durchgaenge": 34,
+    "kurven": {
+     "huefte_beugung": [26.6, 23.9, 21.4, 16.8, 12.9, 9.2, 6.3, 3.9, 1.5, -1.0, -3.3, -4.9, -3.5, 3.1, 11.8, 19.2, 24.7, 28.2, 29.0, 28.0],
+     "huefte_adduktion": [0.0, 1.4, 3.7, 4.3, 4.7, 4.2, 3.3, 2.6, 2.2, 1.9, 1.2, -0.7, -3.4, -5.4, -6.3, -4.9, -2.6, -1.0, -0.2, -0.2],
+     "huefte_innendrehung": [-3.7, -3.0, -3.1, -3.7, -4.5, -4.9, -5.5, -6.0, -6.2, -6.4, -6.7, -7.0, -7.2, -6.7, -5.7, -4.9, -3.4, -2.5, -2.8, -3.7],
+     "knie_beugung": [1.8, 3.1, 6.0, 5.0, 4.2, 3.6, 3.3, 3.0, 2.6, 2.9, 4.8, 8.8, 18.5, 35.1, 50.4, 55.3, 49.3, 36.1, 18.8, 3.8],
+     "sprunggelenk_beugung": [-0.8, -6.0, -2.9, 0.2, 2.9, 5.2, 7.2, 9.1, 10.7, 12.2, 13.1, 11.6, 5.1, -4.1, -4.9, 1.7, 6.3, 6.9, 3.4, -0.8],
+     "becken_neigung": [10.8, 10.7, 10.5, 10.1, 9.8, 9.2, 9.2, 9.7, 10.3, 10.7, 10.8, 10.7, 10.5, 10.2, 9.8, 9.2, 9.2, 9.7, 10.3, 10.7],
+     "becken_kippung": [1.1, 2.2, 3.8, 3.7, 3.7, 2.6, 1.0, 0.0, -0.6, -0.8, -1.1, -2.2, -3.6, -3.7, -3.6, -2.6, -1.1, 0.0, 0.6, 0.8],
+     "becken_drehung": [0.2, 1.5, 1.2, 2.2, 3.4, 3.9, 3.8, 3.4, 2.7, 1.5, -0.2, -1.3, -1.3, -2.2, -3.4, -3.8, -3.8, -3.4, -2.8, -1.5],
+     "fuss_neigung": [15.6, 4.9, 1.6, 0.9, 0.5, 0.2, -0.2, -0.7, -1.4, -2.7, -5.3, -11.2, -24.2, -44.0, -52.1, -42.8, -26.4, -9.4, 4.9, 14.9]
+    }
+   },
+   {
+    "tempo_m_s": 0.98,
+    "tempo_normiert": 0.334,
+    "durchgaenge": 43,
+    "kurven": {
+     "huefte_beugung": [28.2, 26.8, 25.2, 20.6, 15.9, 11.4, 7.1, 3.4, 0.2, -2.9, -5.4, -6.6, -4.0, 3.6, 12.8, 20.6, 26.2, 29.8, 30.6, 29.2],
+     "huefte_adduktion": [-0.8, 0.8, 3.2, 4.8, 4.8, 4.0, 3.1, 2.3, 1.9, 1.6, 0.8, -1.2, -4.1, -6.4, -6.3, -4.5, -2.8, -1.6, -0.9, -0.9],
+     "huefte_innendrehung": [-3.5, -2.6, -2.4, -2.7, -3.8, -4.5, -5.0, -5.6, -5.9, -6.1, -6.5, -7.0, -7.1, -6.4, -5.6, -4.8, -3.5, -2.5, -2.5, -3.5],
+     "knie_beugung": [0.9, 5.4, 11.2, 11.3, 9.7, 7.9, 6.0, 4.5, 3.4, 3.5, 6.3, 12.4, 25.0, 42.7, 56.3, 60.2, 54.7, 41.4, 22.2, 4.2],
+     "sprunggelenk_beugung": [0.4, -4.4, -1.9, 1.9, 4.6, 6.7, 8.4, 9.8, 11.3, 12.4, 12.7, 9.9, 0.6, -9.4, -7.0, -0.4, 4.3, 6.0, 3.8, 0.5],
+     "becken_neigung": [10.6, 10.4, 9.9, 9.4, 9.3, 9.1, 9.1, 9.5, 10.2, 10.7, 10.7, 10.4, 9.9, 9.5, 9.3, 9.1, 9.1, 9.5, 10.2, 10.7],
+     "becken_kippung": [0.9, 2.1, 3.9, 4.6, 4.3, 2.8, 1.3, 0.1, -0.5, -0.7, -0.9, -2.1, -3.8, -4.6, -4.2, -2.8, -1.3, -0.1, 0.5, 0.7],
+     "becken_drehung": [1.7, 2.3, 1.6, 1.9, 2.9, 2.9, 2.2, 1.5, 0.7, -0.4, -1.7, -2.2, -1.7, -1.9, -2.9, -2.9, -2.2, -1.5, -0.8, 0.3],
+     "fuss_neigung": [19.6, 7.8, 1.9, 0.9, 0.5, 0.0, -0.5, -1.2, -2.4, -4.3, -8.3, -16.6, -34.4, -56.2, -59.1, -48.8, -32.6, -14.3, 3.0, 16.6]
+    }
+   },
+   {
+    "tempo_m_s": 1.27,
+    "tempo_normiert": 0.435,
+    "durchgaenge": 35,
+    "kurven": {
+     "huefte_beugung": [30.3, 29.4, 28.5, 23.8, 18.2, 13.0, 7.5, 2.6, -1.4, -5.0, -7.7, -8.7, -5.1, 2.9, 12.9, 21.9, 27.8, 31.5, 32.6, 31.2],
+     "huefte_adduktion": [-1.7, 0.3, 3.3, 5.7, 5.6, 4.4, 3.4, 2.4, 1.8, 1.2, 0.1, -2.4, -5.4, -7.7, -6.7, -4.1, -2.4, -1.5, -1.3, -1.7],
+     "huefte_innendrehung": [-3.5, -2.4, -1.5, -2.1, -3.1, -4.6, -5.2, -5.7, -6.3, -6.8, -7.4, -8.2, -7.9, -6.8, -6.0, -5.0, -3.6, -2.3, -2.2, -3.4],
+     "knie_beugung": [1.0, 7.3, 15.1, 16.4, 13.9, 10.8, 7.4, 4.7, 3.2, 3.6, 7.1, 14.7, 29.3, 47.5, 60.1, 63.0, 56.8, 43.0, 23.2, 4.6],
+     "sprunggelenk_beugung": [1.3, -3.8, -1.6, 3.2, 6.1, 7.8, 9.0, 10.1, 11.3, 12.1, 11.3, 6.3, -5.9, -14.4, -8.6, -1.4, 3.5, 5.5, 4.0, 1.3],
+     "becken_neigung": [10.6, 10.3, 9.7, 8.9, 8.9, 9.4, 9.5, 9.8, 10.5, 10.8, 10.7, 10.3, 9.7, 9.0, 9.0, 9.4, 9.5, 9.8, 10.5, 10.8],
+     "becken_kippung": [1.1, 2.5, 4.6, 5.9, 5.2, 3.3, 1.6, 0.3, -0.4, -0.7, -1.1, -2.5, -4.6, -5.9, -5.2, -3.3, -1.6, -0.3, 0.4, 0.7],
+     "becken_drehung": [4.1, 4.4, 3.1, 2.6, 3.5, 3.4, 2.1, 0.6, -0.9, -2.6, -4.1, -4.3, -3.1, -2.7, -3.5, -3.4, -2.1, -0.6, 0.9, 2.6],
+     "fuss_neigung": [22.2, 9.3, 1.6, 0.5, 0.1, -0.4, -1.0, -2.1, -3.6, -6.5, -12.2, -23.8, -46.5, -66.8, -64.5, -51.9, -34.5, -15.2, 3.5, 18.6]
+    }
+   },
+   {
+    "tempo_m_s": 1.55,
+    "tempo_normiert": 0.53,
+    "durchgaenge": 35,
+    "kurven": {
+     "huefte_beugung": [32.7, 31.9, 31.7, 26.8, 20.5, 14.6, 8.3, 2.6, -2.0, -6.0, -8.8, -9.4, -5.3, 3.0, 13.2, 22.8, 29.4, 33.5, 34.9, 33.8],
+     "huefte_adduktion": [-2.4, -0.4, 3.0, 6.1, 6.3, 5.0, 3.8, 2.8, 2.0, 1.0, -0.8, -3.5, -6.5, -8.7, -7.4, -4.2, -1.9, -1.1, -1.3, -2.1],
+     "huefte_innendrehung": [-3.2, -2.0, -0.7, -1.4, -2.2, -3.7, -4.6, -5.1, -5.9, -6.7, -7.4, -8.2, -7.9, -6.8, -5.8, -5.0, -4.0, -2.8, -2.4, -3.4],
+     "knie_beugung": [1.2, 7.9, 17.4, 19.3, 16.4, 12.2, 7.6, 3.9, 2.2, 2.8, 7.1, 15.8, 31.2, 49.7, 61.0, 62.8, 56.1, 42.3, 22.9, 5.3],
+     "sprunggelenk_beugung": [2.5, -3.4, -1.1, 4.2, 7.1, 8.6, 9.3, 9.7, 10.4, 10.6, 8.8, 2.0, -10.8, -15.1, -7.3, -0.3, 4.3, 6.0, 4.4, 2.4],
+     "becken_neigung": [11.9, 11.4, 10.8, 10.0, 10.0, 10.8, 11.1, 11.5, 12.0, 12.2, 11.9, 11.4, 10.8, 10.0, 10.0, 10.8, 11.1, 11.5, 12.0, 12.2],
+     "becken_kippung": [1.4, 3.0, 5.3, 7.0, 6.3, 4.3, 2.2, 0.7, -0.2, -0.7, -1.4, -3.0, -5.3, -6.9, -6.3, -4.3, -2.2, -0.7, 0.2, 0.7],
+     "becken_drehung": [6.0, 6.3, 4.3, 3.2, 3.8, 4.0, 2.8, 0.9, -1.3, -3.9, -6.0, -6.2, -4.3, -3.3, -3.8, -3.9, -2.8, -0.9, 1.3, 3.8],
+     "fuss_neigung": [24.1, 10.6, 1.7, 0.4, 0.0, -0.6, -1.6, -3.1, -5.4, -9.3, -16.6, -31.1, -55.9, -71.3, -65.5, -51.4, -33.4, -13.9, 5.1, 20.1]
+    }
+   },
+   {
+    "tempo_m_s": 1.89,
+    "tempo_normiert": 0.639,
+    "durchgaenge": 24,
+    "kurven": {
+     "huefte_beugung": [34.9, 33.8, 33.7, 29.0, 22.1, 15.3, 8.3, 2.2, -3.0, -7.3, -9.9, -9.8, -4.7, 3.9, 14.5, 24.2, 31.2, 35.4, 36.5, 35.6],
+     "huefte_adduktion": [-3.5, -1.3, 2.5, 6.1, 6.3, 4.9, 3.3, 2.0, 1.1, -0.1, -2.1, -4.8, -7.4, -9.1, -7.3, -3.8, -1.1, -0.3, -1.4, -3.0],
+     "huefte_innendrehung": [-1.6, -0.3, 0.8, -0.1, -0.8, -2.4, -3.5, -4.3, -5.6, -6.5, -7.5, -8.3, -7.6, -6.1, -4.8, -4.1, -3.3, -2.2, -1.6, -2.0],
+     "knie_beugung": [2.5, 9.1, 19.3, 22.0, 18.3, 12.9, 7.2, 3.3, 1.9, 3.2, 8.5, 18.7, 35.5, 53.5, 62.7, 62.4, 54.5, 40.3, 21.5, 5.5],
+     "sprunggelenk_beugung": [4.7, -1.7, -0.1, 5.5, 8.6, 9.9, 10.0, 9.8, 9.6, 8.8, 5.5, -3.4, -14.3, -13.5, -5.9, 0.9, 5.2, 6.6, 5.4, 4.2],
+     "becken_neigung": [12.8, 12.2, 11.5, 10.7, 11.1, 12.0, 12.7, 13.1, 13.3, 13.2, 12.8, 12.2, 11.5, 10.7, 11.1, 12.0, 12.7, 13.1, 13.3, 13.2],
+     "becken_kippung": [1.8, 3.6, 6.0, 7.7, 6.9, 4.9, 2.6, 0.8, -0.1, -0.8, -1.8, -3.6, -6.0, -7.7, -6.9, -4.9, -2.6, -0.9, 0.1, 0.8],
+     "becken_drehung": [7.2, 7.4, 5.2, 3.6, 4.0, 4.5, 3.7, 1.6, -1.5, -4.8, -7.3, -7.4, -5.2, -3.7, -4.0, -4.4, -3.7, -1.6, 1.5, 4.8],
+     "fuss_neigung": [26.1, 12.3, 2.1, 0.7, 0.3, -0.4, -1.9, -4.3, -7.5, -12.6, -22.1, -40.2, -64.3, -73.0, -65.3, -49.4, -30.6, -11.0, 8.1, 22.7]
+    }
+   }
+  ]
+ },
+ "geschlecht_gehen_normal": {
+  "quelle": "fukuchi_gehen",
+  "geschaetzt": false,
+  "hinweis": "Mittlerer Hub (groesster minus kleinster Wert) je Person im selben Tempo. Kleine Gruppen; als Regler verwenden, nicht als feste Regel.",
+  "maenner": {
+   "personen": 14,
+   "tempo_m_s": 1.24,
+   "hub_grad": {
+    "huefte_beugung": 39.5,
+    "huefte_adduktion": 11.1,
+    "huefte_innendrehung": 9.2,
+    "knie_beugung": 62.3,
+    "sprunggelenk_beugung": 26.0,
+    "becken_neigung": 3.4,
+    "becken_kippung": 9.0,
+    "becken_drehung": 13.1,
+    "fuss_neigung": 87.3
+   }
+  },
+  "frauen": {
+   "personen": 10,
+   "tempo_m_s": 1.25,
+   "hub_grad": {
+    "huefte_beugung": 41.1,
+    "huefte_adduktion": 16.1,
+    "huefte_innendrehung": 7.5,
+    "knie_beugung": 64.2,
+    "sprunggelenk_beugung": 29.7,
+    "becken_neigung": 2.9,
+    "becken_kippung": 14.2,
+    "becken_drehung": 14.6,
+    "fuss_neigung": 92.3
+   }
+  }
+ },
+ "formeln": {
+  "quelle": "eigene Ausgleichsrechnung ueber 596 Doppelschritte aus schreiber",
+  "geschaetzt": false,
+  "gueltig": "Gehen, v_norm 0,24 bis 0,86",
+  "v_norm": "tempo / wurzel(9.81 * beinlaenge)",
+  "doppelschrittlaenge_durch_beinlaenge": "2.452 * v_norm^0.547",
+  "standphase_prozent": "69.9 - 14.8 * v_norm",
+  "doppelstand_prozent": "39.9 - 31.5 * v_norm",
+  "becken_hub_senkrecht_cm": "0.6 + 8.1 * v_norm",
+  "becken_hub_seitlich_cm": "6.8 - 6.3 * v_norm",
+  "armhub_schulter_grad": "0.3 + 57.8 * v_norm",
+  "armhub_ellbogen_grad": "-8.6 + 77.6 * v_norm",
+  "beinlaenge": "Hoehe des grossen Rollhuegels, etwa 0.51 * Koerpergroesse"
+ }
+}

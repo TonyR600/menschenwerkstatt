@@ -1,0 +1,1594 @@
+{
+  "meta": {
+    "thema": "Körper: Maße, Massen, Gelenke, Haut",
+    "sprache": "de",
+    "stand": "2026-12-27",
+    "einheiten": "mm, kg, Grad, sofern nicht anders angegeben",
+    "reihenfolge_paare": "[Mittelwert, Standardabweichung], wo nicht anders angegeben",
+    "schluessel": {"m": "Männer", "w": "Frauen"},
+    "pruefung_werte": {
+      "geprueft": "in der geöffneten Quelle gelesen",
+      "zusammenfassung": "nur in der Zusammenfassung des Fachartikels gelesen",
+      "zweitquelle": "in einer Tabelle gelesen, die ein anderes Werk wiedergibt",
+      "berechnet": "selbst aus geprüften Daten gerechnet",
+      "abgelesen": "mit dem Auge aus einem Diagramm gelesen, ungefähr",
+      "startwert": "von uns gesetzt, keine Messung",
+      "nicht_geprueft": "nicht in einer geöffneten Quelle bestätigt"
+    }
+  },
+  "quellen": {
+    "ansur2": {"titel": "ANSUR II, Rohdaten der US-Armee 2012, öffentliche CSV", "url": "https://www.openlab.psu.edu/ansur2/"},
+    "ansur2_freigabe": {"titel": "Armee-Memo vom 14.04.2017: Freigabe zur unbegrenzten Veröffentlichung", "url": "https://tools.openlab.psu.edu/publicData/ANSURII-MFR.pdf"},
+    "drillis": {"titel": "Drillis & Contini 1966, Abbildung bei Penn State Open Design Lab", "url": "https://www.openlab.psu.edu/?p=641"},
+    "deleva": {"titel": "de Leva 1996, J Biomech 29(9), Tabelle 4", "url": "https://doi.org/10.1016/0021-9290(95)00178-6"},
+    "cdc_wachstum": {"titel": "CDC Growth Charts 2000, Datentabellen", "url": "https://www.cdc.gov/growthcharts/"},
+    "nist_kinder": {"titel": "NIST AnthroKids, Erhebung 1975 (0 bis 13 Jahre)", "url": "https://math.nist.gov/~SRessler/anthrokids/"},
+    "usf_kopf": {"titel": "USF ClipArt ETC nach Dunlop 1912, Kopfhöhen nach Alter", "url": "https://etc.usf.edu/clipart/52100/52139/52139_head.htm"},
+    "ncdrisc": {"titel": "NCD-RisC, Körpergröße mit 19 Jahren, Jahr 2019", "url": "https://www.ncdrisc.org/data-downloads-height.html"},
+    "horton1989": {"titel": "Horton & Hall 1989, Q-Winkel (Zusammenfassung)", "url": "https://pubmed.ncbi.nlm.nih.gov/2813517/"},
+    "paraskevas2004": {"titel": "Paraskevas 2004, Armwinkel (Zusammenfassung)", "url": "https://pubmed.ncbi.nlm.nih.gov/14648036/"},
+    "karakas2013": {"titel": "Karakas 2013, Schambeinwinkel (Zusammenfassung)", "url": "https://pubmed.ncbi.nlm.nih.gov/24237808/"},
+    "janssen2000": {"titel": "Janssen 2000, Muskelmasse per MRT, 468 Personen (Zusammenfassung)", "url": "https://pubmed.ncbi.nlm.nih.gov/10904038/"},
+    "sorkin1999": {"titel": "Sorkin 1999, Größenverlust im Alter (Zusammenfassung)", "url": "https://pubmed.ncbi.nlm.nih.gov/10547143/"},
+    "zappala2021": {"titel": "Zappalá 2021, Rundung der Brustwirbelsäule", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8268398/"},
+    "ambikairajah2019": {"titel": "Ambikairajah 2019, Fettverteilung in den Wechseljahren (Zusammenfassung)", "url": "https://pubmed.ncbi.nlm.nih.gov/31034807/"},
+    "hughes2004": {"titel": "Hughes 2004, 10-Jahres-Verlauf (Zusammenfassung)", "url": "https://pubmed.ncbi.nlm.nih.gov/15277173/"},
+    "knochen2026": {"titel": "Übersicht Gesichtsknochen im Alter 2026 (Zusammenfassung)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12914125/"},
+    "soucie": {"titel": "Soucie u. a. 2011 / CDC Joint ROM, 674 Personen", "url": "https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index.html"},
+    "roaas1982": {"titel": "Roaas & Andersson 1982, Männer 30 bis 40, passiv", "url": "https://actaorthop.org/actao/article/view/28654"},
+    "gill2020": {"titel": "Gill 2020, Schulter aktiv, 2404 Personen", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7549223/"},
+    "wikem": {"titel": "WikEM-Tabelle nach Luttgens & Hamilton 1997 (Zweitquelle)", "url": "https://wikem.org/wiki/Joint_ROM_(Table)"},
+    "ryu1991": {"titel": "Ryu 1991, Handgelenk im Alltag (Zusammenfassung)", "url": "https://pubmed.ncbi.nlm.nih.gov/1861019/"},
+    "zarate2023": {"titel": "Zárate-Tejero 2023, Hals, 122 Personen", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9967952/"},
+    "ishii2004": {"titel": "Ishii 2004, obere Halswirbel (Zusammenfassung)", "url": "https://pubmed.ncbi.nlm.nih.gov/15087810/"},
+    "salem2013": {"titel": "Salem 2013, Halsdrehung (Zusammenfassung)", "url": "https://pubmed.ncbi.nlm.nih.gov/23375147/"},
+    "troke2001": {"titel": "Troke 2001/2005, Lendenwirbelsäule, 405 Personen (Zusammenfassung)", "url": "https://pubmed.ncbi.nlm.nih.gov/11518438/"},
+    "lws_segment": {"titel": "Lendenwirbel je Ebene, mit Vergleichswerten White & Panjabi", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699246/"},
+    "fujii2007": {"titel": "Fujii 2007, Lendenwirbel-Drehung (Zusammenfassung)", "url": "https://pubmed.ncbi.nlm.nih.gov/17549527/"},
+    "fujimori2012": {"titel": "Fujimori 2012, Brustwirbel-Drehung (Zusammenfassung)", "url": "https://pubmed.ncbi.nlm.nih.gov/22772578/"},
+    "fujimori2014": {"titel": "Fujimori 2014, Brustwirbel-Seitneigung (Zusammenfassung)", "url": "https://pubmed.ncbi.nlm.nih.gov/24333460/"},
+    "esola1996": {"titel": "Esola 1996, Vorbeugen Lende zu Hüfte (Zusammenfassung)", "url": "https://pubmed.ncbi.nlm.nih.gov/9122766/"},
+    "finger_indien": {"titel": "Fingerbeweglichkeit, 195 Personen, Indien", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11436331/"},
+    "finger_review": {"titel": "Fingerbeweglichkeit, Übersicht", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4372184/"},
+    "goubier2009": {"titel": "Goubier 2009, Daumensattelgelenk (Zusammenfassung)", "url": "https://pubmed.ncbi.nlm.nih.gov/19762264/"},
+    "hume1990": {"titel": "Hume 1990, Finger im Alltag (Zusammenfassung)", "url": "https://pubmed.ncbi.nlm.nih.gov/2324451/"},
+    "mentzel2011": {"titel": "Mentzel 2011, Fingerkopplung (Zusammenfassung)", "url": "https://pubmed.ncbi.nlm.nih.gov/21452110/"},
+    "shimawaki2019": {"titel": "Shimawaki 2019, Greifen von Zylindern", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6339738/"},
+    "bruttel2020": {"titel": "Bruttel 2020, Schulterrhythmus (Zusammenfassung)", "url": "https://pubmed.ncbi.nlm.nih.gov/32882516/"},
+    "xiao2023": {"titel": "Xiao 2023, Schulterrhythmus im Röntgenfilm (Zusammenfassung)", "url": "https://pubmed.ncbi.nlm.nih.gov/36731626/"},
+    "ludewig2009": {"titel": "Ludewig 2009, Schlüsselbein und Schulterblatt (Zusammenfassung)", "url": "https://pubmed.ncbi.nlm.nih.gov/19181982/"},
+    "jeon2021": {"titel": "Jeon 2021, Schlussrotation am Knie (Zusammenfassung)", "url": "https://pubmed.ncbi.nlm.nih.gov/33554884/"},
+    "piazza2000": {"titel": "Piazza 2000, Schlussrotation im Modell (Zusammenfassung)", "url": "https://pubmed.ncbi.nlm.nih.gov/10828334/"},
+    "raiteri2016": {"titel": "Raiteri 2016, Muskelwölbung im Ultraschall", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4974924/"},
+    "metahuman": {
+      "titel": "Epic, MetaHuman-Skelett: Dreh- und Hilfsgelenke",
+      "url": "https://dev.epicgames.com/documentation/en-us/metahuman/metahuman-asset-changes"
+    },
+    "xiao2017": {"titel": "Xiao 2017, Hautfarbe in vier Gruppen", "url": "https://eprints.whiterose.ac.uk/id/eprint/100718/"},
+    "everett2012": {"titel": "Everett 2012, Unterarm- und Armfarbe, USA", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3465481/"},
+    "dunkel_messung": {"titel": "Hautmessung an 15 Personen", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8942554/"},
+    "gesicht_china": {"titel": "Gesichtszonen von 178 Frauen, China", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7732761/"},
+    "flament2015": {"titel": "Flament 2015, Poren bei Frauen in fünf Ländern", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4337418/"},
+    "sandby2003": {"titel": "Sandby-Møller 2003, Dicke der Oberhaut (Zusammenfassung)", "url": "https://pubmed.ncbi.nlm.nih.gov/14690333/"},
+    "donner2006": {"titel": "Donner & Jensen 2006, Spektrales Hautmodell", "url": "https://cseweb.ucsd.edu/~henrik/papers/skin_bssrdf/"},
+    "jacques1998": {"titel": "Jacques 1998, Skin Optics", "url": "https://omlc.org/news/jan98/skinoptics.html"},
+    "jensen2001": {"titel": "Jensen 2001, Streuung in RGB", "url": "https://graphics.stanford.edu/papers/bssrdf/bssrdf.pdf"},
+    "weyrich2006": {"titel": "Weyrich 2006, 149 Gesichter gemessen", "url": "https://www.merl.com/publications/docs/TR2006-071.pdf"},
+    "gpugems3": {
+      "titel": "GPU Gems 3, Kapitel 14",
+      "url": "https://developer.nvidia.com/gpugems/gpugems3/part-iii-rendering/chapter-14-advanced-techniques-realistic-real-time-skin"
+    },
+    "yoshida2013": {"titel": "Yoshida 2013, Brechzahl der Wange (Zusammenfassung)", "url": "https://pubmed.ncbi.nlm.nih.gov/23455964/"},
+    "godot": {
+      "titel": "Godot-Quelltext 4.4, Lichtberechnung (F0)",
+      "url": "https://github.com/godotengine/godot/blob/4.4-stable/servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl"
+    },
+    "gurney": {
+      "titel": "Gurney-Blog 2008, Farbzonen des Gesichts (Malerregel, keine Messung)",
+      "url": "https://gurneyjourney.blogspot.com/2008/05/color-zones-of-face.html"
+    }
+  },
+  "segmente": {
+    "quelle": ["deleva"],
+    "pruefung": "geprueft",
+    "hinweis": "Arme und Beine: Wert für EINE Seite. rumpf = rumpf_oben + rumpf_mitte + rumpf_unten, nicht doppelt zählen. Hals steckt im Rumpf bzw. Kopf je nach Endpunkt.",
+    "referenz": {"m": {"masse_kg": 73.0, "groesse_mm": 1741}, "w": {"masse_kg": 61.9, "groesse_mm": 1735}},
+    "achsen": {
+      "sagittal": "Achse von hinten nach vorn (Seitneigung)",
+      "quer": "Achse von links nach rechts (Beugung)",
+      "laengs": "Achse entlang des Knochens (Drehung)"
+    },
+    "formel": {
+      "schwerpunkt": "P = von + (bis - von) * schwerpunkt_prozent/100",
+      "traegheit": "I = masse * (laenge * traegheitsradius_prozent/100)^2",
+      "gesamt": "Summe(masse_i * P_i) / Summe(masse_i)"
+    },
+    "kontrolle_summe_prozent": {"m": 100.0, "w": 99.99},
+    "werte": {
+      "kopf": {
+        "von": "Scheitel",
+        "bis": "Mitte der Kieferwinkel",
+        "w": {
+          "laenge_mm": 200.2,
+          "masse_prozent": 6.68,
+          "schwerpunkt_prozent": 58.94,
+          "traegheitsradius_prozent": {"sagittal": 33.0, "quer": 35.9, "laengs": 31.8}
+        },
+        "m": {
+          "laenge_mm": 203.3,
+          "masse_prozent": 6.94,
+          "schwerpunkt_prozent": 59.76,
+          "traegheitsradius_prozent": {"sagittal": 36.2, "quer": 37.6, "laengs": 31.2}
+        }
+      },
+      "rumpf": {
+        "von": "Oberrand Brustbein",
+        "bis": "Mitte der Hüftgelenke",
+        "w": {
+          "laenge_mm": 529.3,
+          "masse_prozent": 42.57,
+          "schwerpunkt_prozent": 41.51,
+          "traegheitsradius_prozent": {"sagittal": 35.7, "quer": 33.9, "laengs": 17.1}
+        },
+        "m": {
+          "laenge_mm": 531.9,
+          "masse_prozent": 43.46,
+          "schwerpunkt_prozent": 44.86,
+          "traegheitsradius_prozent": {"sagittal": 37.2, "quer": 34.7, "laengs": 19.1}
+        }
+      },
+      "rumpf_oben": {
+        "von": "Oberrand Brustbein",
+        "bis": "Schwertfortsatz",
+        "w": {
+          "laenge_mm": 142.5,
+          "masse_prozent": 15.45,
+          "schwerpunkt_prozent": 20.77,
+          "traegheitsradius_prozent": {"sagittal": 74.6, "quer": 50.2, "laengs": 71.8}
+        },
+        "m": {
+          "laenge_mm": 170.7,
+          "masse_prozent": 15.96,
+          "schwerpunkt_prozent": 29.99,
+          "traegheitsradius_prozent": {"sagittal": 71.6, "quer": 45.4, "laengs": 65.9}
+        }
+      },
+      "rumpf_mitte": {
+        "von": "Schwertfortsatz",
+        "bis": "Nabel",
+        "w": {
+          "laenge_mm": 205.3,
+          "masse_prozent": 14.65,
+          "schwerpunkt_prozent": 45.12,
+          "traegheitsradius_prozent": {"sagittal": 43.3, "quer": 35.4, "laengs": 41.5}
+        },
+        "m": {
+          "laenge_mm": 215.5,
+          "masse_prozent": 16.33,
+          "schwerpunkt_prozent": 45.02,
+          "traegheitsradius_prozent": {"sagittal": 48.2, "quer": 38.3, "laengs": 46.8}
+        }
+      },
+      "rumpf_unten": {
+        "von": "Nabel",
+        "bis": "Mitte der Hüftgelenke",
+        "w": {
+          "laenge_mm": 181.5,
+          "masse_prozent": 12.47,
+          "schwerpunkt_prozent": 49.2,
+          "traegheitsradius_prozent": {"sagittal": 43.3, "quer": 40.2, "laengs": 44.4}
+        },
+        "m": {
+          "laenge_mm": 145.7,
+          "masse_prozent": 11.17,
+          "schwerpunkt_prozent": 61.15,
+          "traegheitsradius_prozent": {"sagittal": 61.5, "quer": 55.1, "laengs": 58.7}
+        }
+      },
+      "oberarm": {
+        "von": "Schultergelenk",
+        "bis": "Ellbogengelenk",
+        "w": {
+          "laenge_mm": 275.1,
+          "masse_prozent": 2.55,
+          "schwerpunkt_prozent": 57.54,
+          "traegheitsradius_prozent": {"sagittal": 27.8, "quer": 26.0, "laengs": 14.8}
+        },
+        "m": {
+          "laenge_mm": 281.7,
+          "masse_prozent": 2.71,
+          "schwerpunkt_prozent": 57.72,
+          "traegheitsradius_prozent": {"sagittal": 28.5, "quer": 26.9, "laengs": 15.8}
+        }
+      },
+      "unterarm": {
+        "von": "Ellbogengelenk",
+        "bis": "Handgelenk",
+        "w": {
+          "laenge_mm": 264.3,
+          "masse_prozent": 1.38,
+          "schwerpunkt_prozent": 45.59,
+          "traegheitsradius_prozent": {"sagittal": 26.1, "quer": 25.7, "laengs": 9.4}
+        },
+        "m": {
+          "laenge_mm": 268.9,
+          "masse_prozent": 1.62,
+          "schwerpunkt_prozent": 45.74,
+          "traegheitsradius_prozent": {"sagittal": 27.6, "quer": 26.5, "laengs": 12.1}
+        }
+      },
+      "hand": {
+        "von": "Handgelenk",
+        "bis": "Knöchel des Mittelfingers",
+        "w": {
+          "laenge_mm": 78.0,
+          "masse_prozent": 0.56,
+          "schwerpunkt_prozent": 74.74,
+          "traegheitsradius_prozent": {"sagittal": 53.1, "quer": 45.4, "laengs": 33.5}
+        },
+        "m": {"laenge_mm": 86.2, "masse_prozent": 0.61, "schwerpunkt_prozent": 79.0, "traegheitsradius_prozent": {"sagittal": 62.8, "quer": 51.3, "laengs": 40.1}}
+      },
+      "oberschenkel": {
+        "von": "Hüftgelenk",
+        "bis": "Kniegelenk",
+        "w": {
+          "laenge_mm": 368.5,
+          "masse_prozent": 14.78,
+          "schwerpunkt_prozent": 36.12,
+          "traegheitsradius_prozent": {"sagittal": 36.9, "quer": 36.4, "laengs": 16.2}
+        },
+        "m": {
+          "laenge_mm": 422.2,
+          "masse_prozent": 14.16,
+          "schwerpunkt_prozent": 40.95,
+          "traegheitsradius_prozent": {"sagittal": 32.9, "quer": 32.9, "laengs": 14.9}
+        }
+      },
+      "unterschenkel": {
+        "von": "Kniegelenk",
+        "bis": "Außenknöchel",
+        "w": {
+          "laenge_mm": 432.3,
+          "masse_prozent": 4.81,
+          "schwerpunkt_prozent": 44.16,
+          "traegheitsradius_prozent": {"sagittal": 27.1, "quer": 26.7, "laengs": 9.3}
+        },
+        "m": {
+          "laenge_mm": 434.0,
+          "masse_prozent": 4.33,
+          "schwerpunkt_prozent": 44.59,
+          "traegheitsradius_prozent": {"sagittal": 25.5, "quer": 24.9, "laengs": 10.3}
+        }
+      },
+      "fuss": {
+        "von": "Ferse",
+        "bis": "Zehenspitze",
+        "w": {
+          "laenge_mm": 228.3,
+          "masse_prozent": 1.29,
+          "schwerpunkt_prozent": 40.14,
+          "traegheitsradius_prozent": {"sagittal": 29.9, "quer": 27.9, "laengs": 13.9}
+        },
+        "m": {
+          "laenge_mm": 258.1,
+          "masse_prozent": 1.37,
+          "schwerpunkt_prozent": 44.15,
+          "traegheitsradius_prozent": {"sagittal": 25.7, "quer": 24.5, "laengs": 12.4}
+        }
+      }
+    },
+    "andere_endpunkte": {
+      "hinweis": "Gleiche Masse wie der gleichnamige Hauptabschnitt, nur andere Messpunkte.",
+      "werte": {
+        "kopf_bis_c7": {
+          "von": "Scheitel",
+          "bis": "Dornfortsatz C7",
+          "w": {"laenge_mm": 243.7, "schwerpunkt_prozent": 48.41, "traegheitsradius_prozent": {"sagittal": 27.1, "quer": 29.5, "laengs": 26.1}},
+          "m": {"laenge_mm": 242.9, "schwerpunkt_prozent": 50.02, "traegheitsradius_prozent": {"sagittal": 30.3, "quer": 31.5, "laengs": 26.1}}
+        },
+        "rumpf_ab_c7": {
+          "von": "Dornfortsatz C7",
+          "bis": "Mitte der Hüftgelenke",
+          "w": {"laenge_mm": 614.8, "schwerpunkt_prozent": 49.64, "traegheitsradius_prozent": {"sagittal": 30.7, "quer": 29.2, "laengs": 14.7}},
+          "m": {"laenge_mm": 603.3, "schwerpunkt_prozent": 51.38, "traegheitsradius_prozent": {"sagittal": 32.8, "quer": 30.6, "laengs": 16.9}}
+        },
+        "rumpf_ab_schultermitte": {
+          "von": "Mitte der Schultergelenke",
+          "bis": "Mitte der Hüftgelenke",
+          "w": {"laenge_mm": 497.9, "schwerpunkt_prozent": 37.82, "traegheitsradius_prozent": {"sagittal": 37.9, "quer": 36.1, "laengs": 18.2}},
+          "m": {"laenge_mm": 515.5, "schwerpunkt_prozent": 43.1, "traegheitsradius_prozent": {"sagittal": 38.4, "quer": 35.8, "laengs": 19.7}}
+        },
+        "rumpf_oben_ab_c7": {
+          "von": "Dornfortsatz C7",
+          "bis": "Schwertfortsatz",
+          "w": {"laenge_mm": 228.0, "schwerpunkt_prozent": 50.5, "traegheitsradius_prozent": {"sagittal": 46.6, "quer": 31.4, "laengs": 44.9}},
+          "m": {"laenge_mm": 242.1, "schwerpunkt_prozent": 50.66, "traegheitsradius_prozent": {"sagittal": 50.5, "quer": 32.0, "laengs": 46.5}}
+        },
+        "unterarm_bis_griffel": {
+          "von": "Ellbogengelenk",
+          "bis": "Griffelfortsatz",
+          "w": {"laenge_mm": 262.4, "schwerpunkt_prozent": 45.92, "traegheitsradius_prozent": {"sagittal": 26.3, "quer": 25.9, "laengs": 9.5}},
+          "m": {"laenge_mm": 266.9, "schwerpunkt_prozent": 46.08, "traegheitsradius_prozent": {"sagittal": 27.8, "quer": 26.7, "laengs": 12.2}}
+        },
+        "hand_bis_fingerspitze": {
+          "von": "Handgelenk",
+          "bis": "Spitze des Mittelfingers",
+          "w": {"laenge_mm": 170.1, "schwerpunkt_prozent": 34.27, "traegheitsradius_prozent": {"sagittal": 24.4, "quer": 20.8, "laengs": 15.4}},
+          "m": {"laenge_mm": 187.9, "schwerpunkt_prozent": 36.24, "traegheitsradius_prozent": {"sagittal": 28.8, "quer": 23.5, "laengs": 18.4}}
+        },
+        "hand_ab_griffel": {
+          "von": "Griffelfortsatz",
+          "bis": "Spitze des Mittelfingers",
+          "w": {"laenge_mm": 172.0, "schwerpunkt_prozent": 35.02, "traegheitsradius_prozent": {"sagittal": 24.1, "quer": 20.6, "laengs": 15.2}},
+          "m": {"laenge_mm": 189.9, "schwerpunkt_prozent": 36.91, "traegheitsradius_prozent": {"sagittal": 28.5, "quer": 23.3, "laengs": 18.2}}
+        },
+        "unterschenkel_bis_sprunggelenk": {
+          "von": "Kniegelenk",
+          "bis": "Sprunggelenk",
+          "w": {"laenge_mm": 438.6, "schwerpunkt_prozent": 43.52, "traegheitsradius_prozent": {"sagittal": 26.7, "quer": 26.3, "laengs": 9.2}},
+          "m": {"laenge_mm": 440.3, "schwerpunkt_prozent": 43.95, "traegheitsradius_prozent": {"sagittal": 25.1, "quer": 24.6, "laengs": 10.2}}
+        },
+        "unterschenkel_bis_innenknoechel": {
+          "von": "Kniegelenk",
+          "bis": "Innenknöchel",
+          "w": {"laenge_mm": 426.0, "schwerpunkt_prozent": 44.81, "traegheitsradius_prozent": {"sagittal": 27.5, "quer": 27.1, "laengs": 9.4}},
+          "m": {"laenge_mm": 427.7, "schwerpunkt_prozent": 45.24, "traegheitsradius_prozent": {"sagittal": 25.8, "quer": 25.3, "laengs": 10.5}}
+        }
+      }
+    }
+  },
+  "proportionen": {
+    "quelle": ["drillis"],
+    "pruefung": "geprueft",
+    "hinweis": "Anteile an der Körpergröße. Die Abbildung wird laut Penn State ohne gesicherte Herkunftsgruppe weitergereicht; nur als Startwert, gemessene Maße in ansur2 haben Vorrang.",
+    "hoehe_ueber_boden": {"schulter": 0.818, "ellbogen": 0.63, "handgelenk": 0.485, "fingerspitze": 0.377, "huefte": 0.53, "knie": 0.285, "knoechel": 0.039},
+    "laenge": {
+      "oberarm": 0.186,
+      "unterarm": 0.146,
+      "hand": 0.108,
+      "oberschenkel_abgeleitet": 0.245,
+      "unterschenkel_abgeleitet": 0.246,
+      "kopf_und_hals_abgeleitet": 0.182
+    },
+    "breite": {"schulter": 0.259, "huefte": 0.191},
+    "nicht_geprueft": {"fusslaenge": 0.152, "fussbreite": 0.055, "kinnhoehe": 0.87, "augenhoehe": 0.936}
+  },
+  "ansur2": {
+    "quelle": ["ansur2", "ansur2_freigabe"],
+    "pruefung": "berechnet",
+    "n": {"m": 4082, "w": 1986},
+    "alter": {"spanne": [17, 58], "mittel": {"m": 30.2, "w": 28.9}},
+    "hinweis": "US-Soldaten, also schlanker/muskulöser und jünger als die Bevölkerung. Messnamen wie in den CSV-Dateien. Pupillenabstand aus Zehntelmillimetern umgerechnet.",
+    "masse": {
+      "abdominalextensiondepthsitting": {
+        "de": "",
+        "m": {"mittel": 254.7, "sd": 37.3, "p5": 200.0, "p95": 320.0, "anteil_groesse": 0.1451},
+        "w": {"mittel": 229.7, "sd": 31.5, "p5": 184.0, "p95": 285.0, "anteil_groesse": 0.1411}
+      },
+      "acromialheight": {
+        "de": "Schulterhöhe",
+        "m": {"mittel": 1440.7, "sd": 63.3, "p5": 1339.0, "p95": 1546.0, "anteil_groesse": 0.8203},
+        "w": {"mittel": 1335.1, "sd": 58.1, "p5": 1242.0, "p95": 1434.0, "anteil_groesse": 0.8198}
+      },
+      "acromionradialelength": {
+        "de": "Oberarmlänge",
+        "m": {"mittel": 335.2, "sd": 17.5, "p5": 307.0, "p95": 365.0, "anteil_groesse": 0.1909},
+        "w": {"mittel": 311.2, "sd": 17.2, "p5": 283.0, "p95": 340.0, "anteil_groesse": 0.1911}
+      },
+      "anklecircumference": {
+        "de": "Knöchelumfang",
+        "m": {"mittel": 229.3, "sd": 14.6, "p5": 206.0, "p95": 254.0, "anteil_groesse": 0.1307},
+        "w": {"mittel": 215.7, "sd": 14.9, "p5": 193.0, "p95": 242.0, "anteil_groesse": 0.1326}
+      },
+      "axillaheight": {
+        "de": "",
+        "m": {"mittel": 1329.1, "sd": 59.5, "p5": 1234.0, "p95": 1427.0, "anteil_groesse": 0.7567},
+        "w": {"mittel": 1239.0, "sd": 55.8, "p5": 1149.0, "p95": 1333.0, "anteil_groesse": 0.7607}
+      },
+      "balloffootcircumference": {
+        "de": "",
+        "m": {"mittel": 252.0, "sd": 12.9, "p5": 232.0, "p95": 273.0, "anteil_groesse": 0.1436},
+        "w": {"mittel": 228.1, "sd": 11.8, "p5": 209.0, "p95": 248.0, "anteil_groesse": 0.1402}
+      },
+      "balloffootlength": {
+        "de": "Ballenlänge",
+        "m": {"mittel": 200.9, "sd": 10.5, "p5": 184.0, "p95": 218.0, "anteil_groesse": 0.1144},
+        "w": {"mittel": 182.1, "sd": 9.6, "p5": 167.0, "p95": 198.0, "anteil_groesse": 0.1118}
+      },
+      "biacromialbreadth": {
+        "de": "Knöcherne Schulterbreite",
+        "m": {"mittel": 415.7, "sd": 19.2, "p5": 384.0, "p95": 447.0, "anteil_groesse": 0.2368},
+        "w": {"mittel": 365.3, "sd": 18.3, "p5": 335.0, "p95": 396.0, "anteil_groesse": 0.2244}
+      },
+      "bicepscircumferenceflexed": {
+        "de": "Oberarmumfang gebeugt",
+        "m": {"mittel": 358.1, "sd": 34.6, "p5": 303.0, "p95": 418.0, "anteil_groesse": 0.2041},
+        "w": {"mittel": 305.6, "sd": 30.8, "p5": 259.0, "p95": 360.0, "anteil_groesse": 0.1878}
+      },
+      "bicristalbreadth": {
+        "de": "Beckenkammbreite",
+        "m": {"mittel": 275.4, "sd": 17.5, "p5": 247.0, "p95": 305.0, "anteil_groesse": 0.1569},
+        "w": {"mittel": 273.3, "sd": 22.3, "p5": 237.0, "p95": 310.0, "anteil_groesse": 0.1679}
+      },
+      "bideltoidbreadth": {
+        "de": "Schulterbreite über Muskeln",
+        "m": {"mittel": 510.4, "sd": 32.5, "p5": 459.0, "p95": 567.0, "anteil_groesse": 0.2909},
+        "w": {"mittel": 450.3, "sd": 28.7, "p5": 406.0, "p95": 499.0, "anteil_groesse": 0.2767}
+      },
+      "bimalleolarbreadth": {
+        "de": "",
+        "m": {"mittel": 74.8, "sd": 4.1, "p5": 68.0, "p95": 81.0, "anteil_groesse": 0.0426},
+        "w": {"mittel": 67.0, "sd": 3.5, "p5": 61.0, "p95": 73.0, "anteil_groesse": 0.0412}
+      },
+      "bitragionchinarc": {
+        "de": "",
+        "m": {"mittel": 331.7, "sd": 14.0, "p5": 309.0, "p95": 355.0, "anteil_groesse": 0.189},
+        "w": {"mittel": 311.0, "sd": 14.2, "p5": 288.0, "p95": 335.0, "anteil_groesse": 0.1912}
+      },
+      "bitragionsubmandibulararc": {
+        "de": "",
+        "m": {"mittel": 315.7, "sd": 16.6, "p5": 289.0, "p95": 345.0, "anteil_groesse": 0.1799},
+        "w": {"mittel": 288.0, "sd": 15.3, "p5": 264.0, "p95": 313.0, "anteil_groesse": 0.177}
+      },
+      "bizygomaticbreadth": {
+        "de": "Jochbeinbreite",
+        "m": {"mittel": 142.6, "sd": 6.2, "p5": 133.0, "p95": 153.0, "anteil_groesse": 0.0813},
+        "w": {"mittel": 133.8, "sd": 5.6, "p5": 125.0, "p95": 143.0, "anteil_groesse": 0.0822}
+      },
+      "buttockcircumference": {
+        "de": "Hüftumfang (Gesäß)",
+        "m": {"mittel": 1019.5, "sd": 76.7, "p5": 899.0, "p95": 1149.0, "anteil_groesse": 0.5808},
+        "w": {"mittel": 1021.2, "sd": 75.9, "p5": 901.0, "p95": 1156.0, "anteil_groesse": 0.6274}
+      },
+      "buttockdepth": {
+        "de": "Gesäßtiefe",
+        "m": {"mittel": 245.8, "sd": 26.5, "p5": 204.0, "p95": 291.0, "anteil_groesse": 0.1401},
+        "w": {"mittel": 232.9, "sd": 24.3, "p5": 196.0, "p95": 277.0, "anteil_groesse": 0.1431}
+      },
+      "buttockheight": {
+        "de": "",
+        "m": {"mittel": 887.9, "sd": 49.9, "p5": 809.0, "p95": 972.0, "anteil_groesse": 0.5054},
+        "w": {"mittel": 833.7, "sd": 45.7, "p5": 761.0, "p95": 911.0, "anteil_groesse": 0.5118}
+      },
+      "buttockkneelength": {
+        "de": "",
+        "m": {"mittel": 618.0, "sd": 30.6, "p5": 569.0, "p95": 669.0, "anteil_groesse": 0.3519},
+        "w": {"mittel": 590.6, "sd": 32.6, "p5": 541.0, "p95": 646.0, "anteil_groesse": 0.3626}
+      },
+      "buttockpopliteallength": {
+        "de": "",
+        "m": {"mittel": 502.9, "sd": 27.4, "p5": 459.0, "p95": 548.0, "anteil_groesse": 0.2863},
+        "w": {"mittel": 485.1, "sd": 28.7, "p5": 441.0, "p95": 535.0, "anteil_groesse": 0.2979}
+      },
+      "calfcircumference": {
+        "de": "Wadenumfang",
+        "m": {"mittel": 392.3, "sd": 29.7, "p5": 346.0, "p95": 443.0, "anteil_groesse": 0.2235},
+        "w": {"mittel": 373.3, "sd": 28.5, "p5": 328.0, "p95": 423.0, "anteil_groesse": 0.2293}
+      },
+      "cervicaleheight": {
+        "de": "Höhe C7",
+        "m": {"mittel": 1517.3, "sd": 63.3, "p5": 1416.0, "p95": 1623.0, "anteil_groesse": 0.8639},
+        "w": {"mittel": 1395.7, "sd": 59.5, "p5": 1300.0, "p95": 1498.0, "anteil_groesse": 0.857}
+      },
+      "chestbreadth": {
+        "de": "Brustbreite",
+        "m": {"mittel": 289.4, "sd": 18.3, "p5": 261.0, "p95": 320.0, "anteil_groesse": 0.1649},
+        "w": {"mittel": 269.3, "sd": 18.6, "p5": 241.0, "p95": 302.0, "anteil_groesse": 0.1655}
+      },
+      "chestcircumference": {
+        "de": "Brustumfang",
+        "m": {"mittel": 1058.7, "sd": 87.4, "p5": 922.0, "p95": 1207.0, "anteil_groesse": 0.6033},
+        "w": {"mittel": 946.9, "sd": 82.7, "p5": 824.0, "p95": 1094.0, "anteil_groesse": 0.5818}
+      },
+      "chestdepth": {
+        "de": "Brusttiefe",
+        "m": {"mittel": 253.8, "sd": 26.2, "p5": 211.0, "p95": 298.0, "anteil_groesse": 0.1446},
+        "w": {"mittel": 247.4, "sd": 27.3, "p5": 205.0, "p95": 296.0, "anteil_groesse": 0.152}
+      },
+      "chestheight": {
+        "de": "",
+        "m": {"mittel": 1291.1, "sd": 57.0, "p5": 1200.0, "p95": 1387.0, "anteil_groesse": 0.7351},
+        "w": {"mittel": 1171.6, "sd": 55.5, "p5": 1080.0, "p95": 1266.0, "anteil_groesse": 0.7194}
+      },
+      "crotchheight": {
+        "de": "Schritthöhe",
+        "m": {"mittel": 845.9, "sd": 46.5, "p5": 771.0, "p95": 925.0, "anteil_groesse": 0.4815},
+        "w": {"mittel": 782.3, "sd": 44.6, "p5": 712.0, "p95": 857.0, "anteil_groesse": 0.4802}
+      },
+      "crotchlengthomphalion": {
+        "de": "",
+        "m": {"mittel": 622.3, "sd": 46.7, "p5": 549.0, "p95": 701.0, "anteil_groesse": 0.3545},
+        "w": {"mittel": 620.8, "sd": 42.4, "p5": 553.0, "p95": 692.0, "anteil_groesse": 0.3814}
+      },
+      "crotchlengthposterioromphalion": {
+        "de": "",
+        "m": {"mittel": 355.9, "sd": 29.5, "p5": 309.0, "p95": 406.0, "anteil_groesse": 0.2027},
+        "w": {"mittel": 341.9, "sd": 28.6, "p5": 297.0, "p95": 390.0, "anteil_groesse": 0.21}
+      },
+      "earbreadth": {
+        "de": "Ohrbreite",
+        "m": {"mittel": 36.1, "sd": 3.0, "p5": 31.0, "p95": 41.0, "anteil_groesse": 0.0206},
+        "w": {"mittel": 33.2, "sd": 2.8, "p5": 29.0, "p95": 38.0, "anteil_groesse": 0.0204}
+      },
+      "earlength": {
+        "de": "Ohrlänge",
+        "m": {"mittel": 64.2, "sd": 4.5, "p5": 57.0, "p95": 72.0, "anteil_groesse": 0.0366},
+        "w": {"mittel": 59.4, "sd": 3.9, "p5": 53.0, "p95": 66.0, "anteil_groesse": 0.0365}
+      },
+      "earprotrusion": {
+        "de": "Ohrabstand",
+        "m": {"mittel": 23.2, "sd": 3.0, "p5": 19.0, "p95": 28.0, "anteil_groesse": 0.0132},
+        "w": {"mittel": 20.4, "sd": 2.7, "p5": 16.0, "p95": 25.0, "anteil_groesse": 0.0125}
+      },
+      "elbowrestheight": {
+        "de": "",
+        "m": {"mittel": 245.0, "sd": 28.7, "p5": 197.0, "p95": 291.0, "anteil_groesse": 0.1396},
+        "w": {"mittel": 232.4, "sd": 26.3, "p5": 189.0, "p95": 276.0, "anteil_groesse": 0.1429}
+      },
+      "eyeheightsitting": {
+        "de": "",
+        "m": {"mittel": 804.5, "sd": 33.2, "p5": 750.0, "p95": 860.0, "anteil_groesse": 0.4582},
+        "w": {"mittel": 747.7, "sd": 30.4, "p5": 698.0, "p95": 799.0, "anteil_groesse": 0.4593}
+      },
+      "footbreadthhorizontal": {
+        "de": "Fußbreite",
+        "m": {"mittel": 101.9, "sd": 5.2, "p5": 94.0, "p95": 111.0, "anteil_groesse": 0.058},
+        "w": {"mittel": 92.7, "sd": 4.8, "p5": 85.0, "p95": 101.0, "anteil_groesse": 0.057}
+      },
+      "footlength": {
+        "de": "Fußlänge",
+        "m": {"mittel": 271.2, "sd": 13.1, "p5": 250.0, "p95": 293.0, "anteil_groesse": 0.1544},
+        "w": {"mittel": 246.3, "sd": 12.4, "p5": 226.0, "p95": 268.0, "anteil_groesse": 0.1513}
+      },
+      "forearmcenterofgriplength": {
+        "de": "",
+        "m": {"mittel": 349.0, "sd": 18.0, "p5": 320.0, "p95": 379.0, "anteil_groesse": 0.1987},
+        "w": {"mittel": 317.7, "sd": 18.0, "p5": 290.0, "p95": 350.0, "anteil_groesse": 0.1951}
+      },
+      "forearmcircumferenceflexed": {
+        "de": "Unterarmumfang gebeugt",
+        "m": {"mittel": 310.1, "sd": 22.0, "p5": 275.0, "p95": 348.0, "anteil_groesse": 0.1767},
+        "w": {"mittel": 264.1, "sd": 18.5, "p5": 235.0, "p95": 296.0, "anteil_groesse": 0.1623}
+      },
+      "forearmforearmbreadth": {
+        "de": "",
+        "m": {"mittel": 579.9, "sd": 50.9, "p5": 497.0, "p95": 667.0, "anteil_groesse": 0.3305},
+        "w": {"mittel": 494.8, "sd": 41.0, "p5": 432.0, "p95": 564.0, "anteil_groesse": 0.304}
+      },
+      "forearmhandlength": {
+        "de": "",
+        "m": {"mittel": 480.2, "sd": 23.3, "p5": 444.0, "p95": 520.0, "anteil_groesse": 0.2734},
+        "w": {"mittel": 439.9, "sd": 23.4, "p5": 404.0, "p95": 480.0, "anteil_groesse": 0.2701}
+      },
+      "functionalleglength": {
+        "de": "",
+        "m": {"mittel": 1130.2, "sd": 56.1, "p5": 1041.0, "p95": 1224.0, "anteil_groesse": 0.6435},
+        "w": {"mittel": 1044.3, "sd": 54.0, "p5": 960.0, "p95": 1136.0, "anteil_groesse": 0.6412}
+      },
+      "handbreadth": {
+        "de": "Handbreite",
+        "m": {"mittel": 88.3, "sd": 4.4, "p5": 81.0, "p95": 96.0, "anteil_groesse": 0.0503},
+        "w": {"mittel": 78.2, "sd": 3.8, "p5": 72.0, "p95": 85.0, "anteil_groesse": 0.048}
+      },
+      "handcircumference": {
+        "de": "Handumfang",
+        "m": {"mittel": 212.3, "sd": 10.2, "p5": 195.0, "p95": 230.0, "anteil_groesse": 0.121},
+        "w": {"mittel": 186.6, "sd": 8.8, "p5": 173.0, "p95": 202.0, "anteil_groesse": 0.1146}
+      },
+      "handlength": {
+        "de": "Handlänge",
+        "m": {"mittel": 193.3, "sd": 9.9, "p5": 177.0, "p95": 210.0, "anteil_groesse": 0.1101},
+        "w": {"mittel": 181.1, "sd": 10.1, "p5": 165.0, "p95": 199.0, "anteil_groesse": 0.1112}
+      },
+      "headbreadth": {
+        "de": "Kopfbreite",
+        "m": {"mittel": 154.3, "sd": 5.5, "p5": 146.0, "p95": 163.0, "anteil_groesse": 0.088},
+        "w": {"mittel": 147.8, "sd": 5.2, "p5": 140.0, "p95": 156.0, "anteil_groesse": 0.0909}
+      },
+      "headcircumference": {
+        "de": "Kopfumfang",
+        "m": {"mittel": 574.4, "sd": 16.0, "p5": 548.0, "p95": 601.0, "anteil_groesse": 0.3274},
+        "w": {"mittel": 561.1, "sd": 19.4, "p5": 532.0, "p95": 597.0, "anteil_groesse": 0.345}
+      },
+      "headlength": {
+        "de": "Kopflänge",
+        "m": {"mittel": 199.5, "sd": 7.0, "p5": 188.0, "p95": 211.0, "anteil_groesse": 0.1137},
+        "w": {"mittel": 189.8, "sd": 7.4, "p5": 178.0, "p95": 202.0, "anteil_groesse": 0.1167}
+      },
+      "heelanklecircumference": {
+        "de": "",
+        "m": {"mittel": 343.5, "sd": 16.6, "p5": 317.0, "p95": 372.0, "anteil_groesse": 0.1956},
+        "w": {"mittel": 310.3, "sd": 15.3, "p5": 287.0, "p95": 337.0, "anteil_groesse": 0.1906}
+      },
+      "heelbreadth": {
+        "de": "Fersenbreite",
+        "m": {"mittel": 72.5, "sd": 5.5, "p5": 64.0, "p95": 82.0, "anteil_groesse": 0.0413},
+        "w": {"mittel": 67.2, "sd": 5.2, "p5": 60.0, "p95": 76.0, "anteil_groesse": 0.0413}
+      },
+      "hipbreadth": {
+        "de": "Hüftbreite",
+        "m": {"mittel": 345.7, "sd": 24.2, "p5": 308.0, "p95": 387.0, "anteil_groesse": 0.197},
+        "w": {"mittel": 353.8, "sd": 26.7, "p5": 311.0, "p95": 400.0, "anteil_groesse": 0.2174}
+      },
+      "hipbreadthsitting": {
+        "de": "",
+        "m": {"mittel": 379.3, "sd": 30.2, "p5": 333.0, "p95": 431.0, "anteil_groesse": 0.2161},
+        "w": {"mittel": 399.0, "sd": 32.7, "p5": 348.0, "p95": 456.0, "anteil_groesse": 0.2451}
+      },
+      "iliocristaleheight": {
+        "de": "",
+        "m": {"mittel": 1061.6, "sd": 52.0, "p5": 977.0, "p95": 1148.0, "anteil_groesse": 0.6044},
+        "w": {"mittel": 995.7, "sd": 49.7, "p5": 918.0, "p95": 1080.0, "anteil_groesse": 0.6113}
+      },
+      "interpupillarybreadth": {
+        "de": "Pupillenabstand",
+        "m": {"mittel": 64.0, "sd": 3.4, "p5": 58.5, "p95": 70.0, "anteil_groesse": 0.0365},
+        "w": {"mittel": 61.7, "sd": 3.6, "p5": 55.5, "p95": 67.5, "anteil_groesse": 0.0379}
+      },
+      "interscyei": {
+        "de": "",
+        "m": {"mittel": 430.9, "sd": 35.2, "p5": 374.0, "p95": 491.0, "anteil_groesse": 0.2456},
+        "w": {"mittel": 373.4, "sd": 29.8, "p5": 326.0, "p95": 423.0, "anteil_groesse": 0.2295}
+      },
+      "interscyeii": {
+        "de": "",
+        "m": {"mittel": 450.2, "sd": 30.5, "p5": 400.0, "p95": 501.0, "anteil_groesse": 0.2565},
+        "w": {"mittel": 395.7, "sd": 25.7, "p5": 354.0, "p95": 438.0, "anteil_groesse": 0.2431}
+      },
+      "kneeheightmidpatella": {
+        "de": "Kniescheibenhöhe",
+        "m": {"mittel": 488.4, "sd": 28.1, "p5": 443.0, "p95": 536.0, "anteil_groesse": 0.278},
+        "w": {"mittel": 449.0, "sd": 26.0, "p5": 408.0, "p95": 493.0, "anteil_groesse": 0.2756}
+      },
+      "kneeheightsitting": {
+        "de": "",
+        "m": {"mittel": 554.2, "sd": 27.9, "p5": 509.0, "p95": 602.0, "anteil_groesse": 0.3155},
+        "w": {"mittel": 511.3, "sd": 27.1, "p5": 469.0, "p95": 557.0, "anteil_groesse": 0.3139}
+      },
+      "lateralfemoralepicondyleheight": {
+        "de": "",
+        "m": {"mittel": 491.7, "sd": 26.6, "p5": 449.0, "p95": 537.0, "anteil_groesse": 0.2799},
+        "w": {"mittel": 465.9, "sd": 27.1, "p5": 422.0, "p95": 511.0, "anteil_groesse": 0.286}
+      },
+      "lateralmalleolusheight": {
+        "de": "Höhe Außenknöchel",
+        "m": {"mittel": 72.9, "sd": 5.7, "p5": 64.0, "p95": 83.0, "anteil_groesse": 0.0415},
+        "w": {"mittel": 62.7, "sd": 5.1, "p5": 54.0, "p95": 71.0, "anteil_groesse": 0.0385}
+      },
+      "lowerthighcircumference": {
+        "de": "Umfang über dem Knie",
+        "m": {"mittel": 409.3, "sd": 31.9, "p5": 359.0, "p95": 463.0, "anteil_groesse": 0.2332},
+        "w": {"mittel": 400.7, "sd": 35.2, "p5": 347.0, "p95": 465.0, "anteil_groesse": 0.2462}
+      },
+      "mentonsellionlength": {
+        "de": "Gesichtslänge",
+        "m": {"mittel": 122.6, "sd": 6.7, "p5": 112.0, "p95": 134.0, "anteil_groesse": 0.0699},
+        "w": {"mittel": 113.1, "sd": 6.1, "p5": 104.0, "p95": 123.0, "anteil_groesse": 0.0695}
+      },
+      "neckcircumference": {
+        "de": "Halsumfang",
+        "m": {"mittel": 397.6, "sd": 25.8, "p5": 360.0, "p95": 443.0, "anteil_groesse": 0.2267},
+        "w": {"mittel": 329.8, "sd": 19.2, "p5": 302.0, "p95": 363.0, "anteil_groesse": 0.2027}
+      },
+      "neckcircumferencebase": {
+        "de": "Halsumfang am Ansatz",
+        "m": {"mittel": 434.6, "sd": 25.7, "p5": 395.0, "p95": 479.0, "anteil_groesse": 0.2477},
+        "w": {"mittel": 371.2, "sd": 19.7, "p5": 340.0, "p95": 405.0, "anteil_groesse": 0.2281}
+      },
+      "overheadfingertipreachsitting": {
+        "de": "",
+        "m": {"mittel": 1426.7, "sd": 67.7, "p5": 1316.0, "p95": 1540.0, "anteil_groesse": 0.8124},
+        "w": {"mittel": 1309.7, "sd": 62.4, "p5": 1207.0, "p95": 1413.0, "anteil_groesse": 0.8043}
+      },
+      "palmlength": {
+        "de": "Handtellerlänge",
+        "m": {"mittel": 116.5, "sd": 6.2, "p5": 107.0, "p95": 127.0, "anteil_groesse": 0.0663},
+        "w": {"mittel": 108.7, "sd": 5.9, "p5": 100.0, "p95": 119.0, "anteil_groesse": 0.0668}
+      },
+      "poplitealheight": {
+        "de": "",
+        "m": {"mittel": 429.8, "sd": 24.8, "p5": 390.0, "p95": 471.0, "anteil_groesse": 0.2446},
+        "w": {"mittel": 388.2, "sd": 23.6, "p5": 350.0, "p95": 428.0, "anteil_groesse": 0.2383}
+      },
+      "radialestylionlength": {
+        "de": "Unterarmlänge",
+        "m": {"mittel": 267.9, "sd": 15.4, "p5": 244.0, "p95": 295.0, "anteil_groesse": 0.1525},
+        "w": {"mittel": 241.3, "sd": 15.2, "p5": 218.0, "p95": 268.0, "anteil_groesse": 0.1482}
+      },
+      "shouldercircumference": {
+        "de": "Schulterumfang",
+        "m": {"mittel": 1178.6, "sd": 63.6, "p5": 1080.0, "p95": 1288.0, "anteil_groesse": 0.6716},
+        "w": {"mittel": 1028.2, "sd": 52.9, "p5": 944.0, "p95": 1119.0, "anteil_groesse": 0.6317}
+      },
+      "shoulderelbowlength": {
+        "de": "",
+        "m": {"mittel": 363.7, "sd": 18.2, "p5": 334.0, "p95": 394.0, "anteil_groesse": 0.2071},
+        "w": {"mittel": 334.3, "sd": 17.3, "p5": 307.0, "p95": 363.0, "anteil_groesse": 0.2053}
+      },
+      "shoulderlength": {
+        "de": "",
+        "m": {"mittel": 149.8, "sd": 10.5, "p5": 133.0, "p95": 167.0, "anteil_groesse": 0.0853},
+        "w": {"mittel": 135.4, "sd": 10.3, "p5": 120.0, "p95": 153.0, "anteil_groesse": 0.0832}
+      },
+      "sittingheight": {
+        "de": "Sitzhöhe",
+        "m": {"mittel": 918.3, "sd": 35.7, "p5": 860.0, "p95": 977.0, "anteil_groesse": 0.5231},
+        "w": {"mittel": 856.6, "sd": 33.1, "p5": 803.0, "p95": 912.0, "anteil_groesse": 0.5262}
+      },
+      "sleevelengthspinewrist": {
+        "de": "",
+        "m": {"mittel": 895.8, "sd": 40.2, "p5": 831.0, "p95": 963.0, "anteil_groesse": 0.5102},
+        "w": {"mittel": 806.7, "sd": 37.9, "p5": 746.0, "p95": 870.0, "anteil_groesse": 0.4954}
+      },
+      "sleeveoutseam": {
+        "de": "",
+        "m": {"mittel": 593.1, "sd": 30.8, "p5": 545.0, "p95": 645.0, "anteil_groesse": 0.3377},
+        "w": {"mittel": 543.6, "sd": 29.4, "p5": 497.0, "p95": 594.0, "anteil_groesse": 0.3337}
+      },
+      "span": {
+        "de": "Spannweite",
+        "m": {"mittel": 1814.2, "sd": 84.6, "p5": 1680.0, "p95": 1957.0, "anteil_groesse": 1.033},
+        "w": {"mittel": 1660.3, "sd": 83.0, "p5": 1529.0, "p95": 1803.0, "anteil_groesse": 1.0195}
+      },
+      "stature": {
+        "de": "Körpergröße",
+        "m": {"mittel": 1756.2, "sd": 68.6, "p5": 1648.0, "p95": 1870.0, "anteil_groesse": 1.0},
+        "w": {"mittel": 1628.5, "sd": 64.2, "p5": 1525.0, "p95": 1740.0, "anteil_groesse": 1.0}
+      },
+      "suprasternaleheight": {
+        "de": "Höhe Brustbeinrand",
+        "m": {"mittel": 1438.6, "sd": 61.2, "p5": 1341.0, "p95": 1540.0, "anteil_groesse": 0.8191},
+        "w": {"mittel": 1329.7, "sd": 57.2, "p5": 1236.0, "p95": 1428.0, "anteil_groesse": 0.8164}
+      },
+      "tenthribheight": {
+        "de": "",
+        "m": {"mittel": 1120.7, "sd": 53.6, "p5": 1034.0, "p95": 1211.0, "anteil_groesse": 0.638},
+        "w": {"mittel": 1056.3, "sd": 50.0, "p5": 976.0, "p95": 1140.0, "anteil_groesse": 0.6485}
+      },
+      "thighcircumference": {
+        "de": "Oberschenkelumfang",
+        "m": {"mittel": 625.1, "sd": 58.5, "p5": 532.0, "p95": 723.0, "anteil_groesse": 0.3562},
+        "w": {"mittel": 616.1, "sd": 55.8, "p5": 527.0, "p95": 711.0, "anteil_groesse": 0.3785}
+      },
+      "thighclearance": {
+        "de": "",
+        "m": {"mittel": 180.5, "sd": 15.6, "p5": 157.0, "p95": 207.0, "anteil_groesse": 0.1028},
+        "w": {"mittel": 167.9, "sd": 14.1, "p5": 145.0, "p95": 191.0, "anteil_groesse": 0.1031}
+      },
+      "thumbtipreach": {
+        "de": "",
+        "m": {"mittel": 811.9, "sd": 43.7, "p5": 742.0, "p95": 886.0, "anteil_groesse": 0.4623},
+        "w": {"mittel": 744.0, "sd": 42.8, "p5": 674.0, "p95": 816.0, "anteil_groesse": 0.4569}
+      },
+      "tibialheight": {
+        "de": "",
+        "m": {"mittel": 468.2, "sd": 26.6, "p5": 426.0, "p95": 513.0, "anteil_groesse": 0.2665},
+        "w": {"mittel": 437.8, "sd": 25.0, "p5": 399.0, "p95": 479.0, "anteil_groesse": 0.2687}
+      },
+      "tragiontopofhead": {
+        "de": "Ohrhöcker bis Scheitel",
+        "m": {"mittel": 131.1, "sd": 6.2, "p5": 121.0, "p95": 141.0, "anteil_groesse": 0.0748},
+        "w": {"mittel": 126.5, "sd": 6.5, "p5": 116.0, "p95": 137.0, "anteil_groesse": 0.0778}
+      },
+      "trochanterionheight": {
+        "de": "Höhe Oberschenkelkopf außen",
+        "m": {"mittel": 900.9, "sd": 49.2, "p5": 824.0, "p95": 985.0, "anteil_groesse": 0.5128},
+        "w": {"mittel": 845.4, "sd": 44.7, "p5": 774.0, "p95": 919.0, "anteil_groesse": 0.519}
+      },
+      "verticaltrunkcircumferenceusa": {
+        "de": "",
+        "m": {"mittel": 1664.8, "sd": 89.5, "p5": 1519.0, "p95": 1814.0, "anteil_groesse": 0.9483},
+        "w": {"mittel": 1559.4, "sd": 76.0, "p5": 1440.0, "p95": 1685.0, "anteil_groesse": 0.9579}
+      },
+      "waistbacklength": {
+        "de": "",
+        "m": {"mittel": 477.6, "sd": 27.7, "p5": 433.0, "p95": 524.0, "anteil_groesse": 0.272},
+        "w": {"mittel": 425.4, "sd": 26.4, "p5": 384.0, "p95": 470.0, "anteil_groesse": 0.2613}
+      },
+      "waistbreadth": {
+        "de": "Taillenbreite",
+        "m": {"mittel": 326.4, "sd": 34.7, "p5": 272.0, "p95": 385.0, "anteil_groesse": 0.186},
+        "w": {"mittel": 299.9, "sd": 33.0, "p5": 250.0, "p95": 356.0, "anteil_groesse": 0.1842}
+      },
+      "waistcircumference": {
+        "de": "Taillenumfang (Nabel)",
+        "m": {"mittel": 940.6, "sd": 111.7, "p5": 768.0, "p95": 1131.0, "anteil_groesse": 0.5359},
+        "w": {"mittel": 860.9, "sd": 99.9, "p5": 710.0, "p95": 1040.0, "anteil_groesse": 0.5289}
+      },
+      "waistdepth": {
+        "de": "Taillentiefe",
+        "m": {"mittel": 237.8, "sd": 34.7, "p5": 188.0, "p95": 300.0, "anteil_groesse": 0.1355},
+        "w": {"mittel": 213.0, "sd": 31.4, "p5": 169.0, "p95": 271.0, "anteil_groesse": 0.1309}
+      },
+      "waistfrontlengthsitting": {
+        "de": "",
+        "m": {"mittel": 387.6, "sd": 29.3, "p5": 342.0, "p95": 438.0, "anteil_groesse": 0.2208},
+        "w": {"mittel": 355.1, "sd": 23.9, "p5": 317.0, "p95": 396.0, "anteil_groesse": 0.2182}
+      },
+      "waistheightomphalion": {
+        "de": "Nabelhöhe",
+        "m": {"mittel": 1056.5, "sd": 52.2, "p5": 972.0, "p95": 1145.0, "anteil_groesse": 0.6014},
+        "w": {"mittel": 980.1, "sd": 50.0, "p5": 900.0, "p95": 1064.0, "anteil_groesse": 0.6017}
+      },
+      "weightkg": {
+        "de": "Gewicht (kg)",
+        "m": {"mittel": 85.5, "sd": 14.2, "p5": 64.4, "p95": 110.7, "anteil_groesse": null},
+        "w": {"mittel": 67.8, "sd": 11.0, "p5": 51.3, "p95": 87.1, "anteil_groesse": null}
+      },
+      "wristcircumference": {
+        "de": "Handgelenkumfang",
+        "m": {"mittel": 175.9, "sd": 9.0, "p5": 162.0, "p95": 191.0, "anteil_groesse": 0.1002},
+        "w": {"mittel": 154.8, "sd": 7.8, "p5": 142.0, "p95": 168.0, "anteil_groesse": 0.0951}
+      },
+      "wristheight": {
+        "de": "",
+        "m": {"mittel": 847.5, "sd": 41.7, "p5": 780.0, "p95": 917.0, "anteil_groesse": 0.4825},
+        "w": {"mittel": 794.2, "sd": 38.2, "p5": 732.0, "p95": 860.0, "anteil_groesse": 0.4877}
+      }
+    },
+    "verhaeltnisse": {
+      "taille_huefte": {"m": [0.921, 0.059], "w": [0.842, 0.06]},
+      "schulter_knoechern_huefte": {"m": [1.206, 0.075], "w": [1.037, 0.079]},
+      "schulter_muskeln_huefte": {"m": [1.479, 0.072], "w": [1.276, 0.071]},
+      "bmi": {"m": [27.7, 4.0], "w": [25.5, 3.5]},
+      "sitzhoehe_groesse": {"m": [0.5231, 0.0135], "w": [0.5262, 0.0141]}
+    },
+    "kopfhoehe_abgeleitet": {"m": 236, "w": 222, "kopfhoehen_je_koerper": {"m": 7.4, "w": 7.3}, "hinweis": "Sitzhöhe - Augenhöhe im Sitzen + Gesichtslänge; leicht zu groß"}
+  },
+  "ansur2_formeln": {
+    "quelle": ["ansur2"],
+    "pruefung": "berechnet",
+    "formel": "mass_mm = c0 + c1 * groesse_m + c2 * gewicht_kg + Zufall(0, rest_sd)",
+    "format": "[c0, c1, c2, rest_sd]",
+    "gueltig": "etwa 1,45 bis 2,00 m und 45 bis 130 kg; außerhalb nur grob",
+    "werte": {
+      "m": {
+        "abdominalextensiondepthsitting": [335.3, -170.7, 2.563, 18.1],
+        "acromialheight": [-91.8, 852.6, 0.411, 15.3],
+        "acromionradialelength": [-14.6, 195.5, 0.075, 10.6],
+        "anklecircumference": [153.1, 7.9, 0.729, 10.1],
+        "axillaheight": [-156.0, 849.9, -0.089, 14.7],
+        "balloffootcircumference": [133.5, 45.4, 0.453, 9.9],
+        "balloffootlength": [34.3, 88.1, 0.14, 7.6],
+        "biacromialbreadth": [204.6, 91.7, 0.586, 14.5],
+        "bicepscircumferenceflexed": [380.3, -122.3, 2.253, 18.8],
+        "bicristalbreadth": [105.9, 63.5, 0.679, 12.5],
+        "bideltoidbreadth": [433.5, -61.0, 2.153, 14.9],
+        "bimalleolarbreadth": [30.4, 20.6, 0.095, 3.4],
+        "bitragionchinarc": [278.1, 0.6, 0.615, 11.0],
+        "bitragionsubmandibulararc": [278.3, -19.8, 0.843, 12.1],
+        "bizygomaticbreadth": [142.4, -12.6, 0.262, 5.2],
+        "buttockcircumference": [808.4, -140.1, 5.346, 26.3],
+        "buttockdepth": [259.0, -98.1, 1.86, 11.1],
+        "buttockheight": [-181.9, 616.9, -0.158, 28.1],
+        "buttockkneelength": [52.7, 286.6, 0.724, 15.9],
+        "buttockpopliteallength": [-11.4, 280.6, 0.252, 17.5],
+        "calfcircumference": [351.0, -68.4, 1.888, 16.1],
+        "cervicaleheight": [-56.1, 883.3, 0.258, 10.8],
+        "chestbreadth": [206.2, 3.6, 0.9, 12.9],
+        "chestcircumference": [1036.4, -290.9, 6.235, 32.3],
+        "chestdepth": [258.1, -89.4, 1.785, 12.4],
+        "chestheight": [-90.9, 786.2, 0.014, 18.1],
+        "crotchheight": [-209.6, 620.0, -0.39, 23.4],
+        "crotchlengthomphalion": [316.6, 68.8, 2.163, 32.8],
+        "crotchlengthposterioromphalion": [101.4, 122.7, 0.456, 26.6],
+        "earbreadth": [28.2, 3.1, 0.029, 3.0],
+        "earlength": [50.0, 3.4, 0.095, 4.3],
+        "earprotrusion": [22.4, 0.3, 0.003, 3.0],
+        "elbowrestheight": [175.0, 6.3, 0.689, 26.9],
+        "eyeheightsitting": [169.2, 355.3, 0.132, 21.5],
+        "footbreadthhorizontal": [55.8, 18.0, 0.168, 4.2],
+        "footlength": [44.9, 120.4, 0.173, 8.9],
+        "forearmcenterofgriplength": [17.2, 180.6, 0.171, 11.7],
+        "forearmcircumferenceflexed": [252.7, -31.5, 1.317, 12.9],
+        "forearmforearmbreadth": [587.1, -166.1, 3.327, 27.0],
+        "forearmhandlength": [22.0, 254.4, 0.133, 14.3],
+        "functionalleglength": [19.6, 594.8, 0.772, 30.8],
+        "handbreadth": [46.6, 17.6, 0.126, 3.5],
+        "handcircumference": [120.0, 35.6, 0.349, 7.9],
+        "handlength": [30.0, 88.3, 0.097, 7.3],
+        "headbreadth": [156.6, -8.6, 0.151, 5.2],
+        "headcircumference": [475.9, 31.9, 0.497, 13.7],
+        "headlength": [144.7, 24.5, 0.137, 6.3],
+        "heelanklecircumference": [121.7, 96.6, 0.609, 10.2],
+        "heelbreadth": [55.6, 0.0, 0.197, 4.7],
+        "hipbreadth": [232.6, -6.5, 1.456, 12.8],
+        "hipbreadthsitting": [261.4, -27.2, 1.936, 14.1],
+        "iliocristaleheight": [-163.1, 704.6, -0.149, 21.5],
+        "interpupillarybreadth": [53.32, 3.17, 0.06, 3.28],
+        "interscyei": [411.9, -73.3, 1.726, 27.0],
+        "interscyeii": [333.5, 2.6, 1.312, 24.1],
+        "kneeheightmidpatella": [-113.0, 343.0, -0.011, 15.5],
+        "kneeheightsitting": [-64.8, 341.5, 0.223, 12.4],
+        "lateralfemoralepicondyleheight": [-96.6, 336.9, -0.04, 13.6],
+        "lateralmalleolusheight": [11.7, 31.0, 0.079, 4.9],
+        "lowerthighcircumference": [344.2, -65.8, 2.112, 14.9],
+        "mentonsellionlength": [78.2, 21.1, 0.085, 6.3],
+        "neckcircumference": [407.8, -85.1, 1.629, 14.9],
+        "neckcircumferencebase": [377.8, -39.4, 1.472, 16.3],
+        "overheadfingertipreachsitting": [97.8, 730.8, 0.532, 40.8],
+        "palmlength": [29.3, 45.8, 0.079, 4.9],
+        "poplitealheight": [-138.2, 341.3, -0.367, 12.5],
+        "radialestylionlength": [-13.0, 159.1, 0.016, 10.8],
+        "shouldercircumference": [877.4, -17.1, 3.873, 32.7],
+        "shoulderelbowlength": [-17.5, 217.2, -0.003, 10.5],
+        "shoulderlength": [39.6, 62.7, 0.0, 9.6],
+        "sittingheight": [216.7, 393.3, 0.128, 22.3],
+        "sleevelengthspinewrist": [176.5, 367.0, 0.874, 23.2],
+        "sleeveoutseam": [-42.6, 362.8, -0.017, 18.4],
+        "span": [69.0, 971.1, 0.464, 47.7],
+        "suprasternaleheight": [-70.8, 841.9, 0.36, 10.8],
+        "tenthribheight": [-135.3, 706.6, 0.175, 20.2],
+        "thighcircumference": [594.7, -183.6, 4.125, 22.6],
+        "thighclearance": [165.9, -40.4, 1.0, 8.4],
+        "thumbtipreach": [92.0, 379.4, 0.627, 30.6],
+        "tibialheight": [-121.6, 337.2, -0.028, 13.5],
+        "tragiontopofhead": [103.2, 14.0, 0.04, 6.0],
+        "trochanterionheight": [-189.0, 631.5, -0.224, 25.8],
+        "verticaltrunkcircumferenceusa": [769.5, 271.2, 4.899, 40.0],
+        "waistbacklength": [171.4, 132.1, 0.867, 20.7],
+        "waistbreadth": [306.0, -103.3, 2.359, 15.9],
+        "waistcircumference": [1024.9, -435.8, 7.962, 44.0],
+        "waistdepth": [302.4, -153.3, 2.392, 16.6],
+        "waistfrontlengthsitting": [134.1, 98.2, 0.95, 23.4],
+        "waistheightomphalion": [-204.4, 744.8, -0.551, 20.7],
+        "wristcircumference": [97.5, 25.2, 0.398, 6.0],
+        "wristheight": [-17.1, 464.2, 0.577, 20.3]
+      },
+      "w": {
+        "abdominalextensiondepthsitting": [316.6, -169.7, 2.796, 16.9],
+        "acromialheight": [-74.2, 853.7, 0.281, 13.4],
+        "acromionradialelength": [-18.5, 194.5, 0.191, 10.3],
+        "anklecircumference": [139.9, 14.1, 0.782, 11.8],
+        "axillaheight": [-142.1, 854.1, -0.144, 14.1],
+        "balloffootcircumference": [118.6, 48.3, 0.455, 9.4],
+        "balloffootlength": [29.6, 85.4, 0.197, 6.8],
+        "biacromialbreadth": [132.0, 128.3, 0.361, 14.7],
+        "bicepscircumferenceflexed": [341.4, -139.9, 2.833, 14.0],
+        "bicristalbreadth": [165.8, 9.3, 1.362, 16.2],
+        "bideltoidbreadth": [386.8, -62.7, 2.443, 14.2],
+        "bimalleolarbreadth": [27.6, 20.1, 0.099, 2.8],
+        "bitragionchinarc": [243.0, 16.2, 0.614, 12.1],
+        "bitragionsubmandibulararc": [228.6, 4.1, 0.778, 12.6],
+        "bizygomaticbreadth": [125.2, -4.0, 0.224, 5.1],
+        "buttockcircumference": [846.9, -178.4, 6.861, 29.5],
+        "buttockdepth": [263.6, -111.3, 2.222, 11.5],
+        "buttockheight": [-119.4, 574.3, 0.265, 24.7],
+        "buttockkneelength": [86.4, 250.8, 1.413, 17.2],
+        "buttockpopliteallength": [11.3, 261.0, 0.721, 18.5],
+        "calfcircumference": [305.9, -51.4, 2.23, 17.0],
+        "cervicaleheight": [-84.6, 906.0, 0.072, 10.5],
+        "chestbreadth": [206.4, -12.9, 1.238, 13.1],
+        "chestcircumference": [990.3, -329.2, 7.269, 42.6],
+        "chestdepth": [277.8, -116.3, 2.347, 15.2],
+        "chestheight": [-154.5, 833.7, -0.464, 21.9],
+        "crotchheight": [-205.3, 619.9, -0.324, 23.4],
+        "crotchlengthomphalion": [304.6, 110.3, 2.016, 33.1],
+        "crotchlengthposterioromphalion": [106.4, 123.9, 0.496, 26.1],
+        "earbreadth": [25.6, 3.4, 0.03, 2.7],
+        "earlength": [44.2, 6.3, 0.074, 3.7],
+        "earprotrusion": [15.2, 3.6, -0.009, 2.6],
+        "elbowrestheight": [178.9, 20.9, 0.287, 26.0],
+        "eyeheightsitting": [180.1, 349.1, -0.013, 20.6],
+        "footbreadthhorizontal": [57.7, 13.8, 0.185, 4.0],
+        "footlength": [37.9, 118.0, 0.239, 8.3],
+        "forearmcenterofgriplength": [7.2, 180.1, 0.254, 12.2],
+        "forearmcircumferenceflexed": [215.9, -31.8, 1.477, 10.5],
+        "forearmforearmbreadth": [457.7, -116.2, 3.342, 23.9],
+        "forearmhandlength": [14.2, 250.4, 0.263, 15.2],
+        "functionalleglength": [-8.6, 601.6, 1.081, 28.2],
+        "handbreadth": [41.6, 17.6, 0.118, 3.2],
+        "handcircumference": [108.2, 34.2, 0.335, 7.1],
+        "handlength": [30.8, 84.7, 0.181, 7.5],
+        "headbreadth": [135.1, 3.7, 0.098, 5.0],
+        "headcircumference": [446.9, 49.4, 0.498, 17.8],
+        "headlength": [134.3, 27.9, 0.15, 6.8],
+        "heelanklecircumference": [111.0, 94.6, 0.667, 9.8],
+        "heelbreadth": [50.7, 0.6, 0.228, 4.5],
+        "hipbreadth": [262.4, -31.6, 2.108, 14.9],
+        "hipbreadthsitting": [305.6, -52.4, 2.638, 18.1],
+        "iliocristaleheight": [-151.9, 701.6, 0.075, 20.0],
+        "interpupillarybreadth": [48.51, 5.43, 0.064, 3.5],
+        "interscyei": [332.8, -50.8, 1.819, 23.5],
+        "interscyeii": [246.4, 42.7, 1.179, 21.2],
+        "kneeheightmidpatella": [-101.0, 334.7, 0.073, 14.0],
+        "kneeheightsitting": [-62.4, 337.6, 0.352, 12.6],
+        "lateralfemoralepicondyleheight": [-72.8, 324.9, 0.143, 16.3],
+        "lateralmalleolusheight": [6.9, 33.8, 0.011, 4.6],
+        "lowerthighcircumference": [350.2, -91.1, 2.936, 19.1],
+        "mentonsellionlength": [77.3, 16.7, 0.126, 5.7],
+        "neckcircumference": [305.8, -46.9, 1.48, 12.2],
+        "neckcircumferencebase": [269.9, 8.9, 1.28, 13.4],
+        "overheadfingertipreachsitting": [41.1, 771.7, 0.177, 36.5],
+        "palmlength": [27.0, 46.0, 0.099, 4.7],
+        "poplitealheight": [-136.9, 344.5, -0.53, 13.1],
+        "radialestylionlength": [-14.9, 152.5, 0.118, 11.0],
+        "shouldercircumference": [690.9, 47.5, 3.836, 29.7],
+        "shoulderelbowlength": [-20.0, 215.2, 0.056, 9.9],
+        "shoulderlength": [36.6, 58.4, 0.054, 9.4],
+        "sittingheight": [215.3, 394.0, -0.006, 21.3],
+        "sleevelengthspinewrist": [108.6, 390.4, 0.92, 20.9],
+        "sleeveoutseam": [-33.6, 346.3, 0.197, 17.8],
+        "span": [-9.5, 997.5, 0.669, 47.2],
+        "suprasternaleheight": [-66.2, 843.1, 0.339, 10.5],
+        "tenthribheight": [-125.0, 720.3, 0.121, 17.2],
+        "thighcircumference": [584.0, -194.2, 5.142, 22.8],
+        "thighclearance": [148.3, -37.1, 1.179, 7.6],
+        "thumbtipreach": [82.9, 371.8, 0.822, 30.8],
+        "tibialheight": [-100.3, 328.7, 0.041, 13.1],
+        "tragiontopofhead": [98.2, 13.3, 0.098, 6.3],
+        "trochanterionheight": [-121.3, 590.7, 0.069, 23.0],
+        "verticaltrunkcircumferenceusa": [755.1, 289.1, 4.922, 37.9],
+        "waistbacklength": [169.7, 115.1, 1.007, 20.8],
+        "waistbreadth": [295.9, -113.8, 2.793, 18.2],
+        "waistcircumference": [1014.1, -471.7, 9.076, 48.5],
+        "waistdepth": [317.1, -181.0, 2.815, 16.6],
+        "waistfrontlengthsitting": [167.3, 73.5, 1.006, 19.3],
+        "waistheightomphalion": [-223.6, 765.2, -0.624, 20.1],
+        "wristcircumference": [80.9, 27.9, 0.419, 5.3],
+        "wristheight": [-10.2, 481.9, 0.289, 19.7]
+      }
+    }
+  },
+  "ansur2_korrelation": {
+    "quelle": ["ansur2"],
+    "pruefung": "berechnet",
+    "hinweis": "Einfache Korrelationen innerhalb eines Geschlechts. Für zufällige, aber stimmige Körper: Cholesky-Zerlegung, Zufallsvektor, dann mittel + sd * z.",
+    "reihenfolge": ["stature", "weightkg", "sittingheight", "crotchheight", "biacromialbreadth", "bideltoidbreadth", "hipbreadth", "chestcircumference", "waistcircumference", "buttockcircumference", "acromionradialelength", "radialestylionlength", "handlength", "handbreadth", "footlength", "footbreadthhorizontal", "headlength", "headbreadth", "headcircumference", "neckcircumference", "bicepscircumferenceflexed", "forearmcircumferenceflexed", "thighcircumference", "calfcircumference"],
+    "m": [
+      [1.0, 0.469, 0.779, 0.858, 0.532, 0.313, 0.383, 0.247, 0.208, 0.34, 0.795, 0.715, 0.673, 0.466, 0.718, 0.45, 0.369, 0.075, 0.343, 0.195, 0.192, 0.301, 0.255, 0.266],
+      [0.469, 1.0, 0.405, 0.309, 0.588, 0.881, 0.848, 0.907, 0.888, 0.933, 0.42, 0.347, 0.423, 0.537, 0.484, 0.567, 0.389, 0.338, 0.504, 0.793, 0.812, 0.806, 0.903, 0.83],
+      [0.779, 0.405, 1.0, 0.428, 0.432, 0.28, 0.397, 0.216, 0.201, 0.333, 0.474, 0.323, 0.395, 0.385, 0.458, 0.341, 0.331, 0.112, 0.328, 0.186, 0.151, 0.237, 0.239, 0.278],
+      [0.858, 0.309, 0.428, 1.0, 0.427, 0.177, 0.204, 0.117, 0.054, 0.183, 0.79, 0.793, 0.664, 0.371, 0.688, 0.374, 0.278, 0.007, 0.228, 0.077, 0.116, 0.207, 0.138, 0.133],
+      [0.532, 0.588, 0.432, 0.427, 1.0, 0.698, 0.474, 0.518, 0.386, 0.49, 0.471, 0.449, 0.482, 0.451, 0.517, 0.444, 0.328, 0.225, 0.383, 0.476, 0.459, 0.509, 0.448, 0.453],
+      [0.313, 0.881, 0.28, 0.177, 0.698, 1.0, 0.733, 0.888, 0.792, 0.816, 0.301, 0.234, 0.318, 0.453, 0.359, 0.463, 0.32, 0.331, 0.438, 0.758, 0.802, 0.765, 0.797, 0.72],
+      [0.383, 0.848, 0.397, 0.204, 0.474, 0.733, 1.0, 0.754, 0.814, 0.931, 0.329, 0.244, 0.301, 0.409, 0.377, 0.454, 0.28, 0.268, 0.377, 0.605, 0.629, 0.601, 0.835, 0.708],
+      [0.247, 0.907, 0.216, 0.117, 0.518, 0.888, 0.754, 1.0, 0.886, 0.836, 0.264, 0.176, 0.262, 0.433, 0.303, 0.434, 0.299, 0.325, 0.418, 0.793, 0.786, 0.746, 0.802, 0.725],
+      [0.208, 0.888, 0.201, 0.054, 0.386, 0.792, 0.814, 0.886, 1.0, 0.876, 0.219, 0.12, 0.199, 0.352, 0.232, 0.365, 0.261, 0.275, 0.37, 0.744, 0.678, 0.637, 0.825, 0.706],
+      [0.34, 0.933, 0.333, 0.183, 0.49, 0.816, 0.931, 0.836, 0.876, 1.0, 0.299, 0.24, 0.298, 0.434, 0.37, 0.487, 0.322, 0.308, 0.436, 0.709, 0.744, 0.708, 0.943, 0.793],
+      [0.795, 0.42, 0.474, 0.79, 0.471, 0.301, 0.329, 0.264, 0.219, 0.299, 1.0, 0.719, 0.624, 0.398, 0.623, 0.374, 0.29, 0.067, 0.269, 0.204, 0.173, 0.275, 0.228, 0.221],
+      [0.715, 0.347, 0.323, 0.793, 0.449, 0.234, 0.244, 0.176, 0.12, 0.24, 0.719, 1.0, 0.674, 0.373, 0.669, 0.395, 0.276, 0.037, 0.247, 0.146, 0.181, 0.253, 0.208, 0.18],
+      [0.673, 0.423, 0.395, 0.664, 0.482, 0.318, 0.301, 0.262, 0.199, 0.298, 0.624, 0.674, 1.0, 0.582, 0.787, 0.528, 0.324, 0.105, 0.32, 0.261, 0.277, 0.392, 0.261, 0.283],
+      [0.466, 0.537, 0.385, 0.371, 0.451, 0.453, 0.409, 0.433, 0.352, 0.434, 0.398, 0.373, 0.582, 1.0, 0.553, 0.61, 0.325, 0.213, 0.356, 0.441, 0.451, 0.568, 0.398, 0.46],
+      [0.718, 0.484, 0.458, 0.688, 0.517, 0.359, 0.377, 0.303, 0.232, 0.37, 0.623, 0.669, 0.787, 0.553, 1.0, 0.589, 0.371, 0.136, 0.368, 0.275, 0.31, 0.415, 0.328, 0.375],
+      [0.45, 0.567, 0.341, 0.374, 0.444, 0.463, 0.454, 0.434, 0.365, 0.487, 0.374, 0.395, 0.528, 0.61, 0.589, 1.0, 0.341, 0.236, 0.394, 0.395, 0.435, 0.497, 0.468, 0.555],
+      [0.369, 0.389, 0.331, 0.278, 0.328, 0.32, 0.28, 0.299, 0.261, 0.322, 0.29, 0.276, 0.324, 0.325, 0.371, 0.341, 1.0, 0.176, 0.823, 0.322, 0.278, 0.318, 0.302, 0.311],
+      [0.075, 0.338, 0.112, 0.007, 0.225, 0.331, 0.268, 0.325, 0.275, 0.308, 0.067, 0.037, 0.105, 0.213, 0.136, 0.236, 0.176, 1.0, 0.554, 0.379, 0.293, 0.303, 0.304, 0.297],
+      [0.343, 0.504, 0.328, 0.228, 0.383, 0.438, 0.377, 0.418, 0.37, 0.436, 0.269, 0.247, 0.32, 0.356, 0.368, 0.394, 0.823, 0.554, 1.0, 0.455, 0.382, 0.419, 0.422, 0.417],
+      [0.195, 0.793, 0.186, 0.077, 0.476, 0.758, 0.605, 0.793, 0.744, 0.709, 0.204, 0.146, 0.261, 0.441, 0.275, 0.395, 0.322, 0.379, 0.455, 1.0, 0.716, 0.74, 0.682, 0.635],
+      [0.192, 0.812, 0.151, 0.116, 0.459, 0.802, 0.629, 0.786, 0.678, 0.744, 0.173, 0.181, 0.277, 0.451, 0.31, 0.435, 0.278, 0.293, 0.382, 0.716, 1.0, 0.879, 0.789, 0.711],
+      [0.301, 0.806, 0.237, 0.207, 0.509, 0.765, 0.601, 0.746, 0.637, 0.708, 0.275, 0.253, 0.392, 0.568, 0.415, 0.497, 0.318, 0.303, 0.419, 0.74, 0.879, 1.0, 0.726, 0.716],
+      [0.255, 0.903, 0.239, 0.138, 0.448, 0.797, 0.835, 0.802, 0.825, 0.943, 0.228, 0.208, 0.261, 0.398, 0.328, 0.468, 0.302, 0.304, 0.422, 0.682, 0.789, 0.726, 1.0, 0.804],
+      [0.266, 0.83, 0.278, 0.133, 0.453, 0.72, 0.708, 0.725, 0.706, 0.793, 0.221, 0.18, 0.283, 0.46, 0.375, 0.555, 0.311, 0.297, 0.417, 0.635, 0.711, 0.716, 0.804, 1.0]
+    ],
+    "w": [
+      [1.0, 0.533, 0.764, 0.849, 0.566, 0.359, 0.387, 0.26, 0.229, 0.379, 0.793, 0.687, 0.646, 0.472, 0.722, 0.412, 0.358, 0.156, 0.315, 0.295, 0.248, 0.357, 0.317, 0.343],
+      [0.533, 1.0, 0.406, 0.396, 0.457, 0.861, 0.828, 0.829, 0.836, 0.913, 0.511, 0.428, 0.486, 0.492, 0.536, 0.524, 0.349, 0.232, 0.37, 0.762, 0.856, 0.817, 0.893, 0.797],
+      [0.764, 0.406, 1.0, 0.378, 0.427, 0.268, 0.382, 0.213, 0.167, 0.317, 0.451, 0.266, 0.313, 0.35, 0.418, 0.296, 0.22, 0.169, 0.146, 0.228, 0.159, 0.252, 0.225, 0.309],
+      [0.849, 0.396, 0.378, 1.0, 0.474, 0.242, 0.214, 0.119, 0.119, 0.242, 0.806, 0.777, 0.688, 0.381, 0.716, 0.344, 0.345, 0.084, 0.339, 0.187, 0.174, 0.276, 0.226, 0.22],
+      [0.566, 0.457, 0.427, 0.474, 1.0, 0.562, 0.301, 0.289, 0.252, 0.33, 0.472, 0.495, 0.529, 0.45, 0.523, 0.41, 0.308, 0.194, 0.33, 0.362, 0.278, 0.379, 0.313, 0.317],
+      [0.359, 0.861, 0.268, 0.242, 0.562, 1.0, 0.685, 0.816, 0.789, 0.769, 0.381, 0.316, 0.376, 0.426, 0.397, 0.434, 0.287, 0.216, 0.314, 0.73, 0.792, 0.732, 0.755, 0.628],
+      [0.387, 0.828, 0.382, 0.214, 0.301, 0.685, 1.0, 0.678, 0.734, 0.942, 0.365, 0.225, 0.289, 0.315, 0.341, 0.351, 0.198, 0.157, 0.187, 0.54, 0.688, 0.608, 0.845, 0.672],
+      [0.26, 0.829, 0.213, 0.119, 0.289, 0.816, 0.678, 1.0, 0.844, 0.743, 0.293, 0.195, 0.242, 0.342, 0.282, 0.35, 0.184, 0.184, 0.208, 0.729, 0.746, 0.659, 0.692, 0.557],
+      [0.229, 0.836, 0.167, 0.119, 0.252, 0.789, 0.734, 0.844, 1.0, 0.803, 0.273, 0.195, 0.222, 0.281, 0.26, 0.33, 0.17, 0.184, 0.202, 0.702, 0.758, 0.652, 0.759, 0.565],
+      [0.379, 0.913, 0.317, 0.242, 0.33, 0.769, 0.942, 0.743, 0.803, 1.0, 0.377, 0.296, 0.343, 0.365, 0.394, 0.405, 0.264, 0.162, 0.273, 0.641, 0.79, 0.711, 0.94, 0.737],
+      [0.793, 0.511, 0.451, 0.806, 0.472, 0.381, 0.365, 0.293, 0.273, 0.377, 1.0, 0.687, 0.628, 0.409, 0.642, 0.341, 0.3, 0.109, 0.284, 0.307, 0.277, 0.349, 0.325, 0.309],
+      [0.687, 0.428, 0.266, 0.777, 0.495, 0.316, 0.225, 0.195, 0.195, 0.296, 0.687, 1.0, 0.688, 0.433, 0.689, 0.374, 0.363, 0.112, 0.409, 0.261, 0.25, 0.354, 0.304, 0.24],
+      [0.646, 0.486, 0.313, 0.688, 0.529, 0.376, 0.289, 0.242, 0.222, 0.343, 0.628, 0.688, 1.0, 0.57, 0.799, 0.487, 0.371, 0.168, 0.415, 0.336, 0.311, 0.415, 0.348, 0.334],
+      [0.472, 0.492, 0.35, 0.381, 0.45, 0.426, 0.315, 0.342, 0.281, 0.365, 0.409, 0.433, 0.57, 1.0, 0.539, 0.597, 0.292, 0.177, 0.298, 0.435, 0.405, 0.509, 0.358, 0.394],
+      [0.722, 0.536, 0.418, 0.716, 0.523, 0.397, 0.341, 0.282, 0.26, 0.394, 0.642, 0.689, 0.799, 0.539, 1.0, 0.555, 0.405, 0.191, 0.409, 0.36, 0.325, 0.444, 0.379, 0.41],
+      [0.412, 0.524, 0.296, 0.344, 0.41, 0.434, 0.351, 0.35, 0.33, 0.405, 0.341, 0.374, 0.487, 0.597, 0.555, 1.0, 0.319, 0.232, 0.348, 0.419, 0.4, 0.473, 0.408, 0.485],
+      [0.358, 0.349, 0.22, 0.345, 0.308, 0.287, 0.198, 0.184, 0.17, 0.264, 0.3, 0.363, 0.371, 0.292, 0.405, 0.319, 1.0, 0.22, 0.757, 0.284, 0.258, 0.287, 0.287, 0.285],
+      [0.156, 0.232, 0.169, 0.084, 0.194, 0.216, 0.157, 0.184, 0.184, 0.162, 0.109, 0.112, 0.168, 0.177, 0.191, 0.232, 0.22, 1.0, 0.494, 0.297, 0.155, 0.176, 0.159, 0.163],
+      [0.315, 0.37, 0.146, 0.339, 0.33, 0.314, 0.187, 0.208, 0.202, 0.273, 0.284, 0.409, 0.415, 0.298, 0.409, 0.348, 0.757, 0.494, 1.0, 0.364, 0.274, 0.32, 0.31, 0.283],
+      [0.295, 0.762, 0.228, 0.187, 0.362, 0.73, 0.54, 0.729, 0.702, 0.641, 0.307, 0.261, 0.336, 0.435, 0.36, 0.419, 0.284, 0.297, 0.364, 1.0, 0.703, 0.714, 0.618, 0.532],
+      [0.248, 0.856, 0.159, 0.174, 0.278, 0.792, 0.688, 0.746, 0.758, 0.79, 0.277, 0.25, 0.311, 0.405, 0.325, 0.4, 0.258, 0.155, 0.274, 0.703, 1.0, 0.852, 0.816, 0.717],
+      [0.357, 0.817, 0.252, 0.276, 0.379, 0.732, 0.608, 0.659, 0.652, 0.711, 0.349, 0.354, 0.415, 0.509, 0.444, 0.473, 0.287, 0.176, 0.32, 0.714, 0.852, 1.0, 0.733, 0.719],
+      [0.317, 0.893, 0.225, 0.226, 0.313, 0.755, 0.845, 0.692, 0.759, 0.94, 0.325, 0.304, 0.348, 0.358, 0.379, 0.408, 0.287, 0.159, 0.31, 0.618, 0.816, 0.733, 1.0, 0.767],
+      [0.343, 0.797, 0.309, 0.22, 0.317, 0.628, 0.672, 0.557, 0.565, 0.737, 0.309, 0.24, 0.334, 0.394, 0.41, 0.485, 0.285, 0.163, 0.283, 0.532, 0.717, 0.719, 0.767, 1.0]
+    ]
+  },
+  "wachstum": {
+    "quelle": ["cdc_wachstum", "nist_kinder", "usf_kopf"],
+    "pruefung": "geprueft",
+    "groesse_median_cm": {
+      "alter_jahre": [2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20],
+      "jungen": [86.5, 95.3, 102.5, 109.2, 115.7, 128.1, 138.8, 149.3, 164.1, 173.6, 176.2, 176.8],
+      "maedchen": [85.0, 94.2, 101.0, 108.0, 115.0, 127.8, 138.2, 151.5, 160.5, 162.6, 163.1, 163.3]
+    },
+    "laenge_liegend_median_cm": {"alter_monate": [0, 12.5, 24.5, 35.5], "jungen": [50.0, 76.1, 87.7, 95.4], "maedchen": [49.3, 74.4, 86.2, 94.4]},
+    "gewicht_median_kg": {
+      "alter_monate": [24, 36.5, 60.5, 72.5, 120.5, 168.5, 192.5, 240],
+      "jungen": [12.7, 14.4, 18.5, 20.8, 32.1, 51.2, 61.1, 70.6],
+      "maedchen": [12.1, 13.9, 18.0, 20.3, 33.1, 49.5, 53.9, 58.2]
+    },
+    "kopfumfang_median_cm": {"alter_monate": [0, 12.5, 24.5, 36], "jungen": [35.8, 46.5, 48.7, 49.7], "maedchen": [34.7, 45.2, 47.5, 48.6]},
+    "sitzhoehe_1975": [
+      {"alter": "0-3 mon", "groesse_cm": 55.1, "sitzhoehe_cm": 36.8, "anteil": 0.668},
+      {"alter": "4-6 mon", "groesse_cm": 64.4, "sitzhoehe_cm": 42.3, "anteil": 0.657},
+      {"alter": "7-9 mon", "groesse_cm": 69.4, "sitzhoehe_cm": 44.8, "anteil": 0.646},
+      {"alter": "10-12 mon", "groesse_cm": 72.9, "sitzhoehe_cm": 46.7, "anteil": 0.641},
+      {"alter": "13-18 mon", "groesse_cm": 77.5, "sitzhoehe_cm": 48.8, "anteil": 0.63},
+      {"alter": "19-24 mon", "groesse_cm": 84.7, "sitzhoehe_cm": 51.5, "anteil": 0.608},
+      {"alter": "25-30 mon", "groesse_cm": 88.6, "sitzhoehe_cm": 52.0, "anteil": 0.587},
+      {"alter": "31-36 mon", "groesse_cm": 93.1, "sitzhoehe_cm": 53.5, "anteil": 0.575},
+      {"alter": "43-48 mon", "groesse_cm": 99.7, "sitzhoehe_cm": 56.4, "anteil": 0.566},
+      {"alter": "55-60 mon", "groesse_cm": 107.0, "sitzhoehe_cm": 59.3, "anteil": 0.554},
+      {"alter": "67-72 mon", "groesse_cm": 113.3, "sitzhoehe_cm": 61.9, "anteil": 0.546},
+      {"alter": "79-84 mon", "groesse_cm": 119.6, "sitzhoehe_cm": 64.4, "anteil": 0.538},
+      {"alter": "85-96 mon", "groesse_cm": 124.3, "sitzhoehe_cm": 66.4, "anteil": 0.534},
+      {"alter": "97-108 mon", "groesse_cm": 130.1, "sitzhoehe_cm": 68.8, "anteil": 0.529},
+      {"alter": "109-120 mon", "groesse_cm": 134.7, "sitzhoehe_cm": 70.7, "anteil": 0.525},
+      {"alter": "121-132 mon", "groesse_cm": 141.5, "sitzhoehe_cm": 73.4, "anteil": 0.519},
+      {"alter": "133-144 mon", "groesse_cm": 146.1, "sitzhoehe_cm": 75.4, "anteil": 0.516},
+      {"alter": "145-156 mon", "groesse_cm": 152.8, "sitzhoehe_cm": 79.2, "anteil": 0.518}
+    ],
+    "kopfhoehen": {"geprueft": {"0": 4, "5": 6, "erwachsen": 7.5}, "nicht_geprueft": {"1": 4.25, "8": 6.25, "12": 6.75}}
+  },
+  "groesse_welt": {
+    "quelle": ["ncdrisc"],
+    "pruefung": "geprueft",
+    "hinweis": "19-Jährige, 2019, cm. Datensatz trägt 'All Rights Reserved': nur Einzelwerte nennen, Gesamtdatei nicht beilegen.",
+    "werte": {
+      "Niederlande": {"m": 183.8, "w": 170.4},
+      "Montenegro": {"m": 183.3, "w": 170.0},
+      "Deutschland": {"m": 180.3, "w": 166.2},
+      "USA": {"m": 176.9, "w": 163.3},
+      "Brasilien": {"m": 175.7, "w": 162.4},
+      "China": {"m": 175.7, "w": 163.5},
+      "Südkorea": {"m": 175.5, "w": 163.2},
+      "Ägypten": {"m": 174.6, "w": 160.9},
+      "Japan": {"m": 172.1, "w": 158.5},
+      "Nigeria": {"m": 171.6, "w": 158.1},
+      "Mexiko": {"m": 170.3, "w": 157.9},
+      "Indien": {"m": 166.5, "w": 155.2},
+      "Guatemala": {"m": 164.4, "w": 150.9},
+      "Timor-Leste": {"m": 160.1, "w": 152.7}
+    }
+  },
+  "geschlecht": {
+    "quelle": ["horton1989", "paraskevas2004", "karakas2013", "janssen2000"],
+    "pruefung": "zusammenfassung",
+    "q_winkel_grad": {"m": [11.2, 3.0], "w": [15.8, 4.5]},
+    "armwinkel_grad": {"m": [10.97, 4.27], "w": [15.07, 4.95]},
+    "schambeinwinkel_grad": {"m": [65.9, 7.2], "w": [82.6, 7.7]},
+    "muskelmasse_kg": {"m": 33.0, "w": 21.0},
+    "muskelanteil_prozent": {"m": 38.4, "w": 30.6},
+    "hinweis": "Der Unterschied der Muskelmasse ist oben (40 %) größer als unten (33 %)."
+  },
+  "alter": {
+    "quelle": ["sorkin1999", "zappala2021", "ambikairajah2019", "hughes2004", "janssen2000", "knochen2026"],
+    "pruefung": "zusammenfassung",
+    "groessenverlust_cm_seit_30": {"70": {"m": 3, "w": 5}, "80": {"m": 5, "w": 8}},
+    "brustkyphose_grad": {
+      "pruefung": "geprueft",
+      "messbereich": "T5 bis T12",
+      "w": {"unter_40": [27.3, 5.3], "40_60": [29.8, 4.2], "ueber_60": [33.5, 5.2]},
+      "m": {"unter_40": [26.2, 4.9], "40_60": [31.9, 8.9], "ueber_60": [32.3, 3.7]},
+      "europa_T4_T12": {"unter_50": [36.2, 2.4], "ueber_50": [47.1, 7.8]}
+    },
+    "wechseljahre": {
+      "taille_cm": 4.63,
+      "huefte_cm": 2.01,
+      "taille_huefte": 0.04,
+      "koerperfett_prozentpunkte": 2.88,
+      "rumpffett_prozent": 5.49,
+      "beinfett_prozent": -3.19
+    },
+    "zehn_jahre_ab_60": {"unterhautfett_prozent": -17.2, "gesamtfett_prozent": 7.2},
+    "muskel": "Anteil sinkt ab dem 3. Lebensjahrzehnt, absolut deutlich erst ab Ende des 5., vor allem an den Beinen",
+    "gesichtsknochen": {
+      "augenhoehle_groesser_prozent": [15, 20],
+      "oberkieferhoehe_kleiner_prozent": [8, 15],
+      "kieferwinkel_groesser_grad": [3, 7],
+      "format": "[von, bis], bis zum 7. Lebensjahrzehnt"
+    }
+  },
+  "gelenkgrenzen": {
+    "quelle": ["soucie", "roaas1982", "gill2020", "wikem", "zarate2023", "troke2001", "ryu1991"],
+    "pruefung": "siehe Einzelwert",
+    "hinweis": "Mittelwerte Erwachsener, meist passiv gemessen (von außen bewegt); aus eigener Kraft etwas weniger. w = null: Quelle maß nur Männer, dann m verwenden. Grenzen gelten einzeln, nicht gleichzeitig in allen Richtungen.",
+    "rohdaten": "CDC-Rohdatensatz nur für statistische Auswertung freigegeben: nur Mittelwerte verwendet, Datei nicht beilegen.",
+    "erwachsen": {
+      "hals": {
+        "beugung": {"m": 39.9, "w": 39.9, "quelle": "zarate2023", "pruefung": "geprueft", "sd": 9.8},
+        "streckung": {"m": 60.5, "w": 60.5, "quelle": "zarate2023", "pruefung": "geprueft", "sd": 10.3},
+        "seitneigung": {"m": 45, "w": 45, "quelle": "wikem", "pruefung": "zweitquelle"},
+        "drehung": {"m": 80, "w": 80, "quelle": "wikem", "pruefung": "zweitquelle"}
+      },
+      "lende": {
+        "beugung": {"m": 72, "w": 72, "quelle": "troke2001", "pruefung": "zusammenfassung", "zusatz": "junge Erwachsene"},
+        "streckung": {"m": 29, "w": 29, "quelle": "troke2001", "pruefung": "zusammenfassung"},
+        "seitneigung": {"m": 29, "w": 29, "quelle": "troke2001", "pruefung": "zusammenfassung"},
+        "drehung": {"m": 7, "w": 7, "quelle": "troke2001", "pruefung": "zusammenfassung"}
+      },
+      "brust": {
+        "seitneigung": {"m": 15.6, "w": 15.6, "quelle": "fujimori2014", "pruefung": "zusammenfassung", "sd": 6.3},
+        "drehung": {"m": 24.9, "w": 24.9, "quelle": "fujimori2012", "pruefung": "zusammenfassung", "sd": 4.9}
+      },
+      "schulter": {
+        "beugung": {"m": 168.8, "w": 172.0, "quelle": "soucie", "pruefung": "geprueft"},
+        "beugung_aktiv": {"m": 161.5, "w": 158.5, "quelle": "gill2020", "pruefung": "geprueft"},
+        "streckung": {"m": 50, "w": 50, "quelle": "wikem", "pruefung": "zweitquelle"},
+        "abduktion": {"m": 180, "w": 180, "quelle": "wikem", "pruefung": "zweitquelle"},
+        "abduktion_aktiv": {"m": 151.5, "w": 149.7, "quelle": "gill2020", "pruefung": "geprueft"},
+        "adduktion": {"m": 50, "w": 50, "quelle": "wikem", "pruefung": "zweitquelle"},
+        "innenrotation": {"m": 90, "w": 90, "quelle": "wikem", "pruefung": "zweitquelle"},
+        "aussenrotation": {"m": 90, "w": 90, "quelle": "wikem", "pruefung": "zweitquelle"},
+        "aussenrotation_aktiv": {"m": 56.8, "w": 60.9, "quelle": "gill2020", "pruefung": "geprueft"}
+      },
+      "ellbogen": {
+        "beugung": {"m": 144.6, "w": 150.0, "quelle": "soucie", "pruefung": "geprueft"},
+        "ueberstreckung": {"m": 0.8, "w": 4.7, "quelle": "soucie", "pruefung": "geprueft"},
+        "pronation": {"m": 76.9, "w": 82.0, "quelle": "soucie", "pruefung": "geprueft"},
+        "supination": {"m": 85.0, "w": 90.6, "quelle": "soucie", "pruefung": "geprueft"}
+      },
+      "handgelenk": {
+        "beugung": {"m": 60, "w": 60, "quelle": "wikem", "pruefung": "zweitquelle"},
+        "streckung": {"m": 60, "w": 60, "quelle": "wikem", "pruefung": "zweitquelle"},
+        "radial": {"m": 20, "w": 20, "quelle": "wikem", "pruefung": "zweitquelle"},
+        "ulnar": {"m": 30, "w": 30, "quelle": "wikem", "pruefung": "zweitquelle"}
+      },
+      "huefte": {
+        "beugung": {"m": 130.4, "w": 133.8, "quelle": "soucie", "pruefung": "geprueft"},
+        "streckung": {"m": 17.4, "w": 18.1, "quelle": "soucie", "pruefung": "geprueft"},
+        "abduktion": {"m": 38.8, "w": null, "sd": 7.0, "quelle": "roaas1982", "pruefung": "geprueft"},
+        "adduktion": {"m": 30.5, "w": null, "sd": 7.3, "quelle": "roaas1982", "pruefung": "geprueft"},
+        "innenrotation": {"m": 32.6, "w": null, "sd": 8.2, "quelle": "roaas1982", "pruefung": "geprueft"},
+        "aussenrotation": {"m": 33.6, "w": null, "sd": 6.8, "quelle": "roaas1982", "pruefung": "geprueft"}
+      },
+      "knie": {
+        "beugung": {"m": 137.7, "w": 141.9, "quelle": "soucie", "pruefung": "geprueft"},
+        "ueberstreckung": {"m": 1.0, "w": 1.6, "quelle": "soucie", "pruefung": "geprueft"}
+      },
+      "sprunggelenk": {
+        "dorsalflexion": {"m": 12.7, "w": 13.8, "quelle": "soucie", "pruefung": "geprueft"},
+        "plantarflexion": {"m": 54.6, "w": 62.1, "quelle": "soucie", "pruefung": "geprueft"},
+        "inversion": {"m": 27.7, "w": null, "sd": 6.9, "quelle": "roaas1982", "pruefung": "geprueft"},
+        "eversion": {"m": 27.6, "w": null, "sd": 4.6, "quelle": "roaas1982", "pruefung": "geprueft"}
+      },
+      "grosszehe": {
+        "streckung": {"m": 70, "w": 70, "quelle": null, "pruefung": "nicht_geprueft"},
+        "beugung": {"m": 45, "w": 45, "quelle": null, "pruefung": "nicht_geprueft"}
+      }
+    },
+    "alltag_handgelenk": {
+      "quelle": "ryu1991",
+      "pruefung": "zusammenfassung",
+      "streckung": 60,
+      "beugung": 54,
+      "ulnar": 40,
+      "radial": 17,
+      "meiste_taetigkeiten": {"beugung": 40, "streckung": 40, "radial_plus_ulnar": 40}
+    },
+    "nach_alter_soucie": {
+      "quelle": "soucie",
+      "pruefung": "geprueft",
+      "format": "[Frauen, Männer]",
+      "spalten": ["huefte_streckung", "huefte_beugung", "knie_beugung", "knie_ueberstreckung", "fuss_dorsal", "fuss_plantar", "schulter_beugung", "ellbogen_beugung", "ellbogen_ueberstreckung", "pronation", "supination"],
+      "2-8": [
+        [26.2, 28.3],
+        [140.8, 131.1],
+        [152.6, 147.8],
+        [5.4, 1.6],
+        [24.8, 22.8],
+        [67.1, 55.8],
+        [178.6, 177.8],
+        [152.9, 151.4],
+        [6.8, 2.2],
+        [84.6, 79.6],
+        [93.7, 86.4]
+      ],
+      "9-19": [
+        [20.5, 18.2],
+        [134.9, 135.2],
+        [142.3, 142.2],
+        [2.4, 1.8],
+        [17.3, 16.3],
+        [57.3, 52.8],
+        [171.8, 170.9],
+        [149.7, 148.3],
+        [6.4, 5.3],
+        [81.2, 79.8],
+        [90.0, 87.8]
+      ],
+      "20-44": [
+        [18.1, 17.4],
+        [133.8, 130.4],
+        [141.9, 137.7],
+        [1.6, 1.0],
+        [13.8, 12.7],
+        [62.1, 54.6],
+        [172.0, 168.8],
+        [150.0, 144.6],
+        [4.7, 0.8],
+        [82.0, 76.9],
+        [90.6, 85.0]
+      ],
+      "45-69": [
+        [16.7, 13.5],
+        [130.8, 127.2],
+        [137.8, 132.9],
+        [1.2, 0.5],
+        [11.6, 11.9],
+        [56.5, 49.4],
+        [168.1, 164.0],
+        [148.3, 143.5],
+        [3.6, -0.7],
+        [80.8, 77.7],
+        [87.2, 82.4]
+      ]
+    },
+    "aelter": {
+      "schulter_aktiv_80_84": {"quelle": "gill2020", "pruefung": "geprueft", "beugung": {"m": 140.2, "w": 133.7}, "abduktion": {"m": 130.5, "w": 120.9}},
+      "hals_66_75": {"quelle": "zarate2023", "pruefung": "geprueft", "beugung": 35.2, "streckung": 51.1},
+      "hals_verlust_je_jahrzehnt": {"beugung": -2.0, "streckung": -3.3},
+      "lende_sehr_alt": {"quelle": "troke2001", "pruefung": "zusammenfassung", "beugung": 40, "streckung": 6, "seitneigung": 15, "drehung": 7}
+    }
+  },
+  "finger": {
+    "quelle": ["finger_indien", "finger_review", "goubier2009", "hume1990", "mentzel2011", "shimawaki2019"],
+    "pruefung": "geprueft",
+    "gelenke": {"mcp": "Grundgelenk", "pip": "Mittelgelenk", "dip": "Endgelenk", "ip": "Daumen-Endgelenk", "cmc": "Daumensattelgelenk"},
+    "aktiv_grad": {
+      "zeigefinger": {"mcp_beugung": 86.0, "mcp_streckung": 25.7, "pip_beugung": 97.2, "pip_streckung": 13.7, "dip_beugung": 81.6, "dip_streckung": 6.0},
+      "mittelfinger": {"mcp_beugung": 86.6, "mcp_streckung": 24.7, "pip_beugung": 96.2, "pip_streckung": 15.6, "dip_beugung": 84.5, "dip_streckung": 8.4},
+      "ringfinger": {"mcp_beugung": 84.2, "mcp_streckung": 22.3, "pip_beugung": 96.0, "pip_streckung": 16.2, "dip_beugung": 82.1, "dip_streckung": 8.1},
+      "kleiner_finger": {"mcp_beugung": 85.0, "mcp_streckung": 26.3, "pip_beugung": 91.8, "pip_streckung": 13.2, "dip_beugung": 84.6, "dip_streckung": 6.8}
+    },
+    "daumen_beugung": {"cmc": 49, "mcp": 61, "ip": 81},
+    "daumen_sattelgelenk_gesamt": {"pruefung": "zusammenfassung", "beugen_strecken": 41, "ab_adduktion": 51, "drehung": 21},
+    "alltag_beugung": {"pruefung": "zusammenfassung", "mcp": 61, "pip": 60, "dip": 39, "daumen_mcp": 21, "daumen_ip": 18},
+    "kopplung_dip_zu_pip": {"pruefung": "zusammenfassung", "zeigefinger": 0.77, "mittelfinger": 0.75, "ringfinger": 0.75, "kleiner_finger": 0.57},
+    "faust_dauer_s": [0.5, 1.0],
+    "griff_zylinder": {
+      "format": "[dip, pip, mcp] je Durchmesser in mm",
+      "10": {"zeigefinger": [48, 106, 66], "mittelfinger": [65, 105, 76], "ringfinger": [57, 111, 77], "kleiner_finger": [66, 93, 64]},
+      "60": {"zeigefinger": [35, 48, 40], "mittelfinger": [35, 48, 46], "ringfinger": [27, 49, 39], "kleiner_finger": [30, 33, 35]},
+      "120": {"zeigefinger": [19, 24, 32], "mittelfinger": [20, 26, 23], "ringfinger": [16, 25, 15], "kleiner_finger": [12, 15, 13]}
+    }
+  },
+  "wirbelsaeule": {
+    "quelle": ["fujimori2012", "fujimori2014", "fujii2007", "lws_segment", "troke2001", "ishii2004", "salem2013", "esola1996"],
+    "pruefung": "zusammenfassung",
+    "brust_drehung_je_seite": {
+      "gesamt": [24.9, 4.9],
+      "ebenen": {
+        "T1-T2": 1.2,
+        "T2-T3": 1.6,
+        "T3-T4": 1.4,
+        "T4-T5": 1.6,
+        "T5-T6": 1.8,
+        "T6-T7": 1.9,
+        "T7-T8": 2.3,
+        "T8-T9": 2.5,
+        "T9-T10": 2.7,
+        "T10-T11": 2.6,
+        "T11-T12": 1.3,
+        "T12-L1": 0.5
+      }
+    },
+    "brust_seitneigung_je_seite": {
+      "gesamt": [15.6, 6.3],
+      "ebenen": {
+        "T1-T2": 1.4,
+        "T2-T3": 1.3,
+        "T3-T4": 1.4,
+        "T4-T5": 0.9,
+        "T5-T6": 0.8,
+        "T6-T7": 1.1,
+        "T7-T8": 1.7,
+        "T8-T9": 1.3,
+        "T9-T10": 1.6,
+        "T10-T11": 1.8,
+        "T11-T12": 2.3,
+        "T12-L1": 2.2
+      },
+      "mitdrehung_gleiche_richtung": 6.2
+    },
+    "lende_beugen_plus_strecken": {
+      "pruefung": "geprueft",
+      "gemessen": {"L1-L2": 11.8, "L2-L3": 9.6, "L3-L4": 12.2, "L4-L5": 13.1},
+      "white_panjabi_1990_zitiert": {"L1-L2": 12, "L2-L3": 14, "L3-L4": 15, "L4-L5": 17}
+    },
+    "lende_drehung_je_ebene": [1.2, 1.7],
+    "hals_drehung_je_seite": {"C0-C1": 1.7, "C1-C2": 36.2, "C4-C5_groesster_wert_darunter": 5.5, "mitneigung": "oberhalb C2 zur Gegenseite, darunter zur gleichen Seite"},
+    "verteilung_drehung": {"pruefung": "berechnet", "lende": 0.22, "brust_unten": 0.43, "brust_oben": 0.35},
+    "verteilung_seitneigung": {"pruefung": "berechnet", "lende": 0.65, "brust_unten": 0.21, "brust_oben": 0.14},
+    "verteilung_beugung": {"pruefung": "startwert", "lende": 0.75, "brust_unten": 0.15, "brust_oben": 0.1},
+    "aufteilung_knochen": {"brust_unten": "T7 bis L1", "brust_oben": "T1 bis T7"},
+    "vorbeugen": {
+      "gesamt": 111,
+      "lende": 41.6,
+      "huefte": 69.4,
+      "verhaeltnis_lende_zu_huefte": {"0-30": 1.9, "30-60": 0.9, "60-90": 0.4},
+      "anteil_lende_berechnet": {"0-30": 0.66, "30-60": 0.47, "60-90": 0.29}
+    }
+  },
+  "kopplungen": {
+    "quelle": ["bruttel2020", "xiao2023", "ludewig2009", "jeon2021", "piazza2000", "metahuman", "raiteri2016"],
+    "pruefung": "zusammenfassung",
+    "schulterrhythmus": {
+      "anteil_schulterblatt": {"nach_vorn": 0.285, "zur_seite": 0.302},
+      "andere_messung_verhaeltnis": [3.39, 0.79],
+      "klassisch_2_zu_1": "nicht_geprueft",
+      "start_empfehlung_anteil_schulterblatt": 0.3,
+      "schluesselbein_rueckdrehung_grad": 31,
+      "schulterblatt_kippung_nach_hinten_grad": 19
+    },
+    "knie_schlussrotation": {
+      "regel": "Unterschenkel dreht beim Strecken nach außen, beim Beugen nach innen; vor allem in den letzten 20 Grad",
+      "modellwert_bis_grad": 15,
+      "ueber_beugung_grad": 90,
+      "start_empfehlung_grad": 8,
+      "start_pruefung": "startwert"
+    },
+    "unterarm_drehung": {
+      "pruefung": "startwert",
+      "anteil_der_handdrehung": {"ellbogen": 0, "ein_viertel": 0.25, "mitte": 0.5, "drei_viertel": 0.75, "handgelenk": 1},
+      "hinweis": "Keine Messung der Hautverdrehung gefunden; linear angenommen."
+    },
+    "oberarm_drehung": {
+      "pruefung": "startwert",
+      "anteil_der_schulterdrehung": {"schulter": 0, "mitte": 0.5, "ellbogen": 1},
+      "hinweis": "MetaHuman mischt am Oberarm 0.8/0.2 und am Oberschenkel mit 0.6."
+    },
+    "muskelwoelbung": {
+      "formel": "dicke_faktor = 1 / wurzel(laenge / ruhelaenge)",
+      "pruefung": "berechnet",
+      "grundlage": "Muskelvolumen bleibt gleich (gemessen am vorderen Schienbeinmuskel)",
+      "schienbeinmuskel_bei_50_prozent_kraft": {"pruefung": "geprueft", "dicke_plus_mm": [2.5, 0.8], "breite_plus_mm": [0.4, 1.7], "querschnitt_plus_mm2": [63.3, 47.7]}
+    }
+  },
+  "hautfarbe": {
+    "quelle": ["xiao2017", "everett2012", "dunkel_messung", "gesicht_china", "flament2015", "gurney"],
+    "pruefung": "geprueft",
+    "hinweis": "lab = CIELAB (L*, a*, b*). ita, srgb und linear_rgb selbst berechnet (Weißpunkt D65, 2-Grad-Beobachter angenommen; kleine Abweichung zum Messgerät möglich). Gruppennamen wie in den Studien, sie beschreiben nur die Stichprobe.",
+    "formel_ita": "ITA = atan((L - 50) / b) * 180 / pi",
+    "ita_klassen": {"pruefung": "nicht_geprueft", "untergrenzen": {"sehr_hell": 55, "hell": 41, "mittel": 28, "gebraeunt": 10, "braun": -30, "dunkel": -90}},
+    "gruppen": {
+      "kaukasisch": {
+        "stirn": {"lab": [59.2, 11.6, 15.1], "sd": [5.1, 2.8, 2.3], "ita": 31.4, "srgb": "#ac8775", "linear_rgb": [0.412, 0.241, 0.177]},
+        "wange": {"lab": [59.6, 11.8, 14.6], "sd": [5.5, 3.1, 2.6], "ita": 33.3, "srgb": "#ad8877", "linear_rgb": [0.418, 0.244, 0.183]},
+        "handruecken": {"lab": [60.1, 7.4, 14.7], "sd": [5.5, 1.9, 2.4], "ita": 34.5, "srgb": "#a78c77", "linear_rgb": [0.389, 0.261, 0.186]},
+        "innenarm": {"lab": [63.0, 5.6, 14.0], "sd": [5.5, 1.9, 2.9], "ita": 42.9, "srgb": "#ac9480", "linear_rgb": [0.412, 0.297, 0.216]},
+        "alle_stellen": {"lab": [60.5, 9.0, 14.6], "sd": [5.6, 3.6, 2.6], "ita": 35.7, "srgb": "#ab8c79", "linear_rgb": [0.407, 0.261, 0.19]}
+      },
+      "chinesisch": {
+        "stirn": {"lab": [56.4, 11.7, 16.3], "sd": [3.2, 2.1, 1.4], "ita": 21.4, "srgb": "#a57f6c", "linear_rgb": [0.376, 0.213, 0.149]},
+        "wange": {"lab": [58.9, 11.4, 14.2], "sd": [3.1, 2.1, 1.5], "ita": 32.1, "srgb": "#aa8675", "linear_rgb": [0.403, 0.238, 0.179]},
+        "handruecken": {"lab": [57.9, 9.3, 16.1], "sd": [3.5, 1.9, 1.6], "ita": 26.1, "srgb": "#a58570", "linear_rgb": [0.377, 0.233, 0.161]},
+        "innenarm": {"lab": [60.9, 7.0, 15.0], "sd": [3.4, 1.7, 1.8], "ita": 36.0, "srgb": "#a98e79", "linear_rgb": [0.397, 0.27, 0.191]},
+        "alle_stellen": {"lab": [58.5, 9.8, 15.4], "sd": [3.7, 2.7, 1.8], "ita": 28.9, "srgb": "#a78672", "linear_rgb": [0.388, 0.238, 0.169]}
+      },
+      "kurdisch": {
+        "stirn": {"lab": [56.1, 11.3, 16.4], "sd": [4.5, 2.1, 2.2], "ita": 20.4, "srgb": "#a47f6b", "linear_rgb": [0.369, 0.211, 0.146]},
+        "wange": {"lab": [58.0, 11.7, 15.8], "sd": [4.4, 2.3, 2.1], "ita": 26.9, "srgb": "#a98370", "linear_rgb": [0.397, 0.229, 0.163]},
+        "handruecken": {"lab": [57.3, 8.6, 16.5], "sd": [5.5, 1.9, 1.9], "ita": 23.9, "srgb": "#a3846d", "linear_rgb": [0.364, 0.229, 0.154]},
+        "innenarm": {"lab": [60.6, 6.5, 16.4], "sd": [4.8, 1.6, 2.3], "ita": 32.9, "srgb": "#a88d76", "linear_rgb": [0.393, 0.268, 0.18]},
+        "alle_stellen": {"lab": [58.0, 9.5, 16.2], "sd": [5.1, 2.9, 2.2], "ita": 26.3, "srgb": "#a68570", "linear_rgb": [0.38, 0.234, 0.161]}
+      },
+      "thailaendisch": {
+        "stirn": {"lab": [56.8, 11.6, 17.7], "sd": [4.1, 2.2, 1.8], "ita": 21.0, "srgb": "#a7806a", "linear_rgb": [0.384, 0.217, 0.144]},
+        "wange": {"lab": [60.7, 10.5, 17.2], "sd": [4.0, 2.3, 2.1], "ita": 31.9, "srgb": "#af8b75", "linear_rgb": [0.43, 0.258, 0.177]},
+        "handruecken": {"lab": [57.6, 9.4, 19.0], "sd": [4.5, 1.7, 1.8], "ita": 21.8, "srgb": "#a6846a", "linear_rgb": [0.381, 0.229, 0.143]},
+        "innenarm": {"lab": [61.9, 7.1, 17.4], "sd": [3.7, 1.7, 2.0], "ita": 34.4, "srgb": "#ad9077", "linear_rgb": [0.419, 0.28, 0.185]},
+        "alle_stellen": {"lab": [59.3, 9.7, 17.9], "sd": [4.6, 2.6, 2.1], "ita": 27.5, "srgb": "#ab8870", "linear_rgb": [0.405, 0.246, 0.162]}
+      }
+    },
+    "unterarm_aussen_usa_frauen": {
+      "schwarz_n101": {"lab": [47.26, 9.44, 20.07], "sd": [7.66, 1.12, 2.07], "ita": -7.8, "srgb": "#8a6a4f", "linear_rgb": [0.256, 0.143, 0.078]},
+      "weiss_n118": {"lab": [65.0, 7.14, 17.37], "sd": [4.45, 1.63, 2.55], "ita": 40.8, "srgb": "#b6987f", "linear_rgb": [0.467, 0.316, 0.213]},
+      "asiatisch_n13": {"lab": [59.47, 8.55, 19.6], "sd": [7.33, 1.53, 2.17], "ita": 25.8, "srgb": "#aa896d", "linear_rgb": [0.402, 0.25, 0.154]}
+    },
+    "extremwerte_L": {"unterarm_dunkelster": 36.7, "unterarm_hellster": 66.4, "handflaeche_spanne": [52.5, 67.9]},
+    "gesichtszonen_frauen_china": {
+      "stirn": {
+        "lab": [63.64, 9.86, 14.97],
+        "ita": 42.3,
+        "srgb": "#b59380",
+        "linear_rgb": [0.463, 0.293, 0.216],
+        "talg": 38.7,
+        "melanin_index": 185,
+        "roetung_index": 305
+      },
+      "wange": {
+        "lab": [63.79, 11.2, 13.57],
+        "ita": 45.5,
+        "srgb": "#b79383",
+        "linear_rgb": [0.474, 0.291, 0.227],
+        "talg": 29.8,
+        "melanin_index": 158,
+        "roetung_index": 281
+      },
+      "kinn": {
+        "lab": [59.68, 10.83, 14.24],
+        "ita": 34.2,
+        "srgb": "#ac8877",
+        "linear_rgb": [0.41, 0.248, 0.186],
+        "talg": 42.1,
+        "melanin_index": 212,
+        "roetung_index": 378
+      }
+    },
+    "malerregel": {"pruefung": "nicht_geprueft", "stirn": "gelblich", "mitte": "rötlich", "unten": "bläulich/grünlich (Bartschatten)"},
+    "poren_wange_frauen_18_29": {
+      "dichte_je_cm2": {"brasilien": 91, "indien": 83, "japan": 67, "kaukasisch": 64, "china": 21},
+      "flaeche_mm2": {"brasilien": 0.23, "indien": 0.17, "japan": 0.14, "kaukasisch": 0.16, "china": 0.06}
+    }
+  },
+  "hautoptik": {
+    "quelle": ["donner2006", "jacques1998", "jensen2001", "weyrich2006", "gpugems3", "yoshida2013", "sandby2003", "godot"],
+    "pruefung": "geprueft",
+    "melanin_haemoglobin_modell": {
+      "quelle": "donner2006",
+      "einheit": "1/mm, lambda in nm",
+      "eumelanin": "6.6e10 * l^-3.33",
+      "phaeomelanin": "2.9e14 * l^-4.75",
+      "grundabsorption": "0.0244 + 8.53*exp(-(l-154)/66.2)",
+      "oberhaut": "Cm*(bm*eu + (1-bm)*phaeo) + (1-Cm)*grund",
+      "lederhaut": "Ch*(g*oxy + (1-g)*deoxy) + (1-Ch)*grund, g = 0.75",
+      "streuung": "14.74*l^-0.22 + 2.2e11*l^-4, Lederhaut mal 0.5",
+      "oberhaut_dicke_mm": 0.25,
+      "parameter": {"Cm": [0, 1], "bm": [0, 1], "Ch": [0.001, 0.1]},
+      "beispiele": {
+        "kaukasisch": {"Cm": 0.005, "bm": 0.7, "Ch": 0.005},
+        "asiatisch": {"Cm": 0.15, "bm": 0, "Ch": 0.01},
+        "afrikanisch": {"Cm": 0.5, "bm": 0.7, "Ch": 0.05}
+      }
+    },
+    "melanin_volumenanteil": {"quelle": "jacques1998", "hell": [0.013, 0.063], "mittel": [0.11, 0.16], "dunkel": [0.18, 0.43], "blutanteil_mittel": 0.002},
+    "streuweite_mm": {
+      "quelle": "weyrich2006",
+      "mittel_rgb": [1.82, 1.02, 0.65],
+      "min_rgb": [1.0904, 0.6376, 0.6035],
+      "max_rgb": [2.8106, 1.2607, 0.659],
+      "sigma_tr_je_mm": {"wange": [0.5572, 0.9751, 1.5494], "stirn": [0.5443, 0.9831, 1.5499], "hals": [0.6911, 1.2488, 1.9159]}
+    },
+    "jensen_rgb": {
+      "haut1": {"sigma_s_strich": [0.74, 0.88, 1.01], "sigma_a": [0.032, 0.17, 0.48], "reflexion": [0.44, 0.22, 0.13]},
+      "haut2": {"sigma_s_strich": [1.09, 1.59, 1.79], "sigma_a": [0.013, 0.07, 0.145], "reflexion": [0.63, 0.44, 0.34]}
+    },
+    "gauss_profil": {
+      "quelle": "gpugems3",
+      "format": "[Varianz mm2, R, G, B]",
+      "werte": [
+        [0.0064, 0.233, 0.455, 0.649],
+        [0.0484, 0.1, 0.336, 0.344],
+        [0.187, 0.118, 0.198, 0],
+        [0.567, 0.113, 0.007, 0.007],
+        [1.99, 0.358, 0.004, 0],
+        [7.41, 0.078, 0, 0]
+      ]
+    },
+    "f0": {
+      "wert": 0.028,
+      "brechzahl": 1.4,
+      "godot_specular": 0.418,
+      "godot_pruefung": "berechnet aus F0 = 0.16 * specular^2 (Quelltext 4.4, 4.8 nicht nachgesehen)",
+      "gemessene_brechzahl_wange_550nm": [1.51, 1.53],
+      "f0_daraus": [0.041, 0.044]
+    },
+    "glanz_regionen": {
+      "quelle": "weyrich2006",
+      "pruefung": "abgelesen",
+      "format": "[m, rho_s, godot_roughness = wurzel(m), Näherung]",
+      "werte": {
+        "nase": [0.234, 0.304, 0.48],
+        "augenlider": [0.263, 0.292, 0.51],
+        "augenbrauen": [0.276, 0.296, 0.53],
+        "stirn": [0.27, 0.272, 0.52],
+        "lippen": [0.285, 0.288, 0.53],
+        "oberlippe_bartzone": [0.304, 0.247, 0.55],
+        "wangen": [0.272, 0.234, 0.52],
+        "kinn": [0.289, 0.228, 0.54],
+        "bartzone_wange": [0.282, 0.204, 0.53]
+      }
+    },
+    "oberhaut_dicke_um": {
+      "pruefung": "zusammenfassung",
+      "hornschicht": {"unterarm": 18.3, "schulter": 11.0, "gesaess": 14.9},
+      "lebende_oberhaut": {"unterarm": 56.6, "schulter": 70.3, "gesaess": 81.5}
+    }
+  }
+}
