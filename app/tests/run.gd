@@ -1,5 +1,5 @@
 extends SceneTree
-## Checks the program: godot --headless --path app -s tests/run.gd [-- part of a test name]
+## Checks the program: godot --headless --path app -s tests/run.gd [-- parts of test names]
 ## Ends with 0 when everything holds.
 
 const Recipe := preload("res://core/recipe.gd")
@@ -36,7 +36,7 @@ func _run() -> void:
 	var a := OS.get_cmdline_user_args()
 	for m: Dictionary in get_method_list():
 		var n: String = m.name
-		if n.begins_with("test_") and (a.is_empty() or a[0] in n):
+		if n.begins_with("test_") and (a.is_empty() or Array(a).any(func(x: String) -> bool: return x in n)):
 			_name = n.trim_prefix("test_")
 			var b := bad
 			var t := Time.get_ticks_msec()
@@ -162,7 +162,7 @@ func test_figure() -> void:
 				worst = maxf(worst, absf(sum - 1.0))
 			check(worst < 0.01, "weights of %s sum to 1 (off by %.3f)" % [m.name, worst])
 	check(f.face.mesh.get_blend_shape_count() == 55, "55 expressions")
-	check(f.skeleton.get_bone_count() == 80, "%d bones, not 80" % f.skeleton.get_bone_count())
+	check(f.skeleton.get_bone_count() == 84, "%d bones, not 84" % f.skeleton.get_bone_count())
 
 
 func test_faces_out() -> void:
@@ -263,6 +263,115 @@ func test_feet_stay() -> void:
 			check(s < 22.0 + v * 6.0, "%s at %.2f m/s slips %.1f cm/s" % [st, v, s])
 
 
+## Old names still lead somewhere, every walker has walks from slow to fast, and a person keeps the own walk.
+func test_walkers() -> void:
+	for n: String in Motion.open().alias:
+		check(not Motion.info(n).is_empty() and Motion.length(n) > 0.1, "old name " + n)
+	for n: String in Gait.people():
+		var p: Dictionary = Gait.people()[n]
+		for l: Array in [p.walk, p.run]:
+			for i in l.size() - 1:
+				check(Motion.clip(l[i]).speed.length() < Motion.clip(l[i + 1]).speed.length(), "%s: %s is slower than %s" % [n, l[i], l[i + 1]])
+	check(Gait.own(1.0, 30.0, "Ben") == Gait.own(1.0, 30.0, "Ben"), "the same person walks the same way")
+	check(Gait.own(1.0, 30.0, "Ben").begins_with("m") and Gait.own(0.0, 30.0, "Ben").begins_with("w"), "a walk of the own sex")
+	var seen := {}
+	for i in 30:
+		seen[Gait.own(1.0, 35.0, "person %d" % i)] = true
+	check(seen.size() > 2, "people walk differently (%d ways)" % seen.size())
+
+
+## Standing, walking and talking follow each other with recorded steps in between; a standing foot stays where it is.
+func test_scene_flows() -> void:
+	var f := person()
+	var p: RefCounted = Play.new()
+	p.clips = [{clip = "stand_m", start = 0.0, length = 1.2}, {clip = "@walk", start = 1.2, length = 5.5, speed = 1.35}, {clip = "@talk", start = 6.7, length = 8.0}]
+	p.speech = [{text = "Guten Morgen, wir haben heute sehr viel vor. Die große Maschine läuft endlich wieder!", start = 7.4, lang = "de", rate = 1.0}]
+	p.life.glance = 0.0
+	p.evaluate(0.0, f.fitted)
+	var used: Array = p._main.map(func(c: Dictionary) -> String: return c.clip)
+	check(("start_walk_m" in used or "start_walk_w" in used) and "stop_walk_m" in used, "recorded first and last steps: %s" % str(used))
+	var slides := []
+	var from := [null, null]
+	var toe: float = f.joints.LeftToes.z - f.joints.LeftFoot.z
+	var rest := Quaternion(Rig.profile()["LeftFoot"].global).inverse()
+	var last := {}
+	var fast := 0.0
+	var i := 0
+	while i < 14.5 * 60:
+		var e: Dictionary = p.evaluate(i / 60.0, f.fitted)
+		var s := Motion.solve(e.pose, f.fitted)
+		for k in 2:
+			var foot := Motion.bone("LeftFoot" if k == 0 else "RightFoot")
+			var x: Vector3 = e.root * (s.x[foot] + s.g[foot] * rest * Vector3(0, -f.fitted.ankle[k], toe))      # sole under the ball
+			if e.pose.contact[k] > 0.99 and x.y < 0.009:      # higher up it is already being lifted
+				if from[k] == null:
+					from[k] = [x, 0.0]
+				from[k][1] = maxf(from[k][1], Vector2(x.x - from[k][0].x, x.z - from[k][0].z).length())
+			elif from[k] != null:
+				slides.append(from[k][1])
+				from[k] = null
+		for b: String in ["Head", "LeftHand", "RightHand"]:
+			var x: Vector3 = e.root * s.x[Motion.bone(b)]
+			if last.has(b):
+				fast = maxf(fast, x.distance_to(last[b]) * 60.0)
+			last[b] = x
+		i += 1
+	slides.sort()
+	check(slides.size() > 8 and slides[int(slides.size() * 0.8)] < 0.021, "a standing foot slides %.1f cm" % (slides[int(slides.size() * 0.8)] * 100.0))
+	check(fast < 6.0, "nothing jumps: %.1f m/s" % fast)
+
+
+## In a group nobody copies the gestures of the others: no stretch of a recording is used by more than two of five.
+## (A stricter limit costs quality: independent reviewers marked the talks half a point lower when it was one of four.)
+func test_own_gestures() -> void:
+	var Talk: GDScript = load("res://core/talk.gd")
+	for male: bool in [true, false]:
+		var seen := {}
+		for s in 40:
+			var mine := {}
+			for c: Dictionary in Talk.plan({clip = "@talk", start = 0.0, length = 10.0}, [{start = 0.5, length = 9.0, stress = [0.4, 1.5, 2.6, 3.9, 5.2, 6.4, 7.7]}], male, 1000 + s * 7919, {}):
+				if c.has("warp"):
+					mine["%s %d" % [c.clip, int(c.warp[0].y / 3.0)]] = true
+			for k: String in mine:
+				seen[k] = seen.get(k, 0) + 1
+		check(seen.values().max() <= 16, "%d of 40 people with the same gestures" % seen.values().max())
+		check(seen.size() >= 12, "only %d different stretches among 40 people" % seen.size())
+
+
+## Hands arrive on stressed words, and no recording is stretched beyond what looks natural.
+func test_talk() -> void:
+	var Talk: GDScript = load("res://core/talk.gd")
+	for text: String in ["Guten Morgen, wir haben heute sehr viel vor. Die große Maschine läuft endlich wieder!", "Well, I never thought that this old machine could possibly work again after such a long winter."]:
+		for male: bool in [true, false]:
+			var lang: String = load("res://core/face_motion.gd").language(text)
+			check(lang == ("de" if text.begins_with("Guten") else "en"), "language of the text")
+			var sp: Dictionary = load("res://core/face_motion.gd").speak(text, lang)
+			var l: Array = Talk.plan({clip = "@talk", start = 0.0, length = 9.0}, [{start = 0.8, length = sp.length, stress = sp.stress}], male, 3, {})
+			var t := 0.0
+			for c: Dictionary in l:
+				near(c.start, t, 0.01, "no gap in the plan")
+				t = c.start + c.length
+				if not c.has("warp"):
+					continue
+				check(String(c.clip).begins_with("speech_m" if male else "speech_w") or String(c.clip).ends_with("_m" if male else "_w"), "a speaker of the own sex")
+				var before: float = Talk.at(c.warp, c.start)
+				for i in range(1, int(c.length * 30.0)):
+					var now: float = Talk.at(c.warp, c.start + i / 30.0)
+					var rate := (now - before) * 30.0
+					if rate < 0.7 or rate > 1.45:
+						check(false, "stretched %.2f times at %.2f" % [rate, c.start + i / 30.0])
+					before = now
+				var near_ := 0
+				var all := 0
+				for s: Array in Motion.info(c.clip).strokes:
+					for i in range(1, c.warp.size()):
+						if absf(c.warp[i].y - s[0]) < 0.001 and c.warp[i].x < c.start + c.length:
+							all += 1
+							near_ += 1 if sp.stress.any(func(x: float) -> bool: return absf(x + 0.8 - c.warp[i].x) < 0.15) else 0
+				check(all == 0 or near_ >= all * 0.6, "%d of %d strokes on a stress" % [near_, all])
+			near(t, 9.0, 0.25, "the plan fills the entry")
+
+
 func test_speed_is_real() -> void:
 	var f := person()
 	for v in [1.0, 1.4, 3.2]:
@@ -313,6 +422,81 @@ func test_joints_stay_human() -> void:
 				var axis = f.skeleton.get_bone_global_pose(f.skeleton.find_bone(s + "UpperLeg")).basis.x
 				var way := thigh.cross(shin).dot(axis)
 				check(-way > -0.04 * thigh.length() or bend < 8.0, "%s: %s knee the wrong way (%.3f)" % [n, s, way])
+
+
+## How far a joint is bent, turned about its bone and pushed aside, in degrees.
+func _joint(s: Dictionary, bone: String) -> Vector3:
+	var q: Quaternion = Quaternion(Rig.profile()[bone].local).inverse() * (s.rot[Motion.bone(bone)] as Quaternion)
+	if q.w < 0.0:
+		q = -q
+	return q.get_axis() * rad_to_deg(q.get_angle()) if q.w < 0.99999 else Vector3.ZERO
+
+
+## Elbows and knees are hinges, a knee never opens to the front, the trunk turns no further than trunks do.
+func test_hinges() -> void:
+	var f := person()
+	for n: String in ["@walk", "@stand", "@talk", "run_m", "wave_m", "speech_w4", "speech_m8"]:
+		var p: RefCounted = Play.new()
+		p.clips = [{clip = n, start = 0.0, length = 9.0}]
+		var worst := {elbow = 0.0, knee = 0.0, open = 99.0}
+		for i in 60:
+			var s := Motion.solve(p.evaluate(0.2 + i * 0.13, f.fitted).pose, f.fitted)
+			for side: String in ["Left", "Right"]:
+				var elbow := _joint(s, side + "LowerArm")
+				var knee := _joint(s, side + "LowerLeg")
+				worst.elbow = maxf(worst.elbow, absf(elbow.z))
+				worst.knee = maxf(worst.knee, maxf(absf(knee.z), absf(knee.y)))
+				worst.open = minf(worst.open, knee.x)
+		check(worst.elbow < 12.0 and worst.knee < 8.0 and worst.open > -2.0, "%s: elbow %.0f and knee %.0f degrees off their hinge, knee opens to %.0f" % [n, worst.elbow, worst.knee, worst.open])
+
+
+## The shoulder goes along with the arm: a third of the way up it has hardly risen, overhead by a good 20 degrees.
+func test_shoulder_rhythm() -> void:
+	var up := func(deg: float) -> float:
+		var arm := Vector3(sin(deg_to_rad(deg)), -cos(deg_to_rad(deg)), 0.0)
+		var q := Motion.girdle(arm, true)
+		return rad_to_deg(asin((q * Vector3(1, 0, 0)).y))
+	check(absf(up.call(20.0)) < 5.0, "hanging arm: shoulder lifted %.1f degrees" % up.call(20.0))
+	check(up.call(90.0) > 6.0 and up.call(90.0) < 14.0, "level arm: shoulder lifted %.1f degrees" % up.call(90.0))
+	check(up.call(160.0) > 18.0 and up.call(160.0) < 30.0, "arm overhead: shoulder lifted %.1f degrees" % up.call(160.0))
+
+
+## Someone who stands has the shoulders at the height people have them (0.82 of the body) and is in balance over the feet.
+func test_standing_like_people() -> void:
+	var f := person()
+	var tall := 0.0
+	for p: Vector3 in f.points:
+		tall = maxf(tall, p.y)
+	for n: String in ["stand_m", "wait_m", "talk_m", "speech_m5", "speech_m9", "stand_w", "wait_w", "talk_w", "speech_w5", "speech_w13"]:
+		var ahead := []
+		var right_leg := 0
+		var clear := 0
+		var knee := []
+		var high := []
+		for i in 40:
+			var s := Motion.solve(Motion.sample(n, Motion.length(n) * i / 40.0), f.fitted)
+			var x := func(b: String) -> Vector3: return s.x[Motion.bone(b)]
+			var hip: Vector3 = (x.call("LeftUpperLeg") + x.call("RightUpperLeg")) / 2.0
+			var top: Vector3 = (x.call("LeftUpperArm") + x.call("RightUpperArm")) / 2.0
+			var feet: Vector3 = (x.call("LeftFoot") + x.call("RightFoot")) / 2.0
+			var front: Vector3 = ((s.g[0] as Quaternion) * Vector3(0, 0, 1) * Vector3(1, 0, 1)).normalized()
+			ahead.append((hip.lerp(top, 0.4) - feet).dot(front))      # about where the centre of gravity is
+			knee.append(minf(_joint(s, "LeftLowerLeg").x, _joint(s, "RightLowerLeg").x))
+			high.append(top.y / tall)
+			# whoever has the weight on one leg stands on the straight one
+			var across: Vector3 = (x.call("LeftFoot") - x.call("RightFoot")) * Vector3(1, 0, 1)
+			var load := 0.5 + (hip.lerp(top, 0.4) - feet).dot(across) / across.length_squared()
+			var bend := _joint(s, "LeftLowerLeg").x - _joint(s, "RightLowerLeg").x
+			if absf(load - 0.5) > 0.12 and absf(bend) > 4.0:
+				clear += 1
+				right_leg += 1 if (load > 0.5) == (bend < 0.0) else 0
+		for l: Array in [ahead, knee, high]:
+			l.sort()
+		check(ahead[20] > 0.0 and ahead[20] < 0.10, "%s: weight %.0f mm in front of the ankles" % [n, ahead[20] * 1000.0])
+		check(knee[20] < 14.0, "%s: stands with knees bent %.0f degrees" % [n, knee[20]])
+		check(right_leg >= clear * 0.75, "%s: stands on the bent leg in %d of %d moments" % [n, clear - right_leg, clear])
+		if n.begins_with("stand"):      # the joint lies about 3 % of the height below the top of the shoulder
+			check(high[20] > 0.770 and high[20] < 0.805, "%s: shoulders at %.3f of the height" % [n, high[20]])
 
 
 func test_leg_key() -> void:
@@ -373,7 +557,7 @@ func test_export() -> void:
 	check(doc.append_from_file(to, st) == OK, "can be read")
 	var s := doc.generate_scene(st)
 	var sk: Skeleton3D = s.find_children("*", "Skeleton3D", true, false)[0]
-	check(sk.get_bone_count() == 80, "all bones arrive")
+	check(sk.get_bone_count() == 84, "all bones arrive")
 	check(s.find_children("Face_LOD0", "", true, false).size() == 1, "names arrive")
 	var ap: AnimationPlayer = s.find_children("*", "AnimationPlayer", true, false)[0]
 	near(ap.get_animation(ap.get_animation_list()[0]).length, Motion.length("walk_m"), 0.04, "length of the motion")
@@ -621,6 +805,46 @@ func test_photo_person() -> void:
 
 
 ## The whole way including the skin. Needs a graphics card.
+func test_photo_hair() -> void:
+	var H: GDScript = load("res://core/hair_map.gd")
+	var hair: GDScript = load("res://core/hair.gd")
+	var n: int = H.N
+	var t: Dictionary = H.table()
+	var raw := PackedByteArray()
+	raw.resize(n * n * 4)
+	for i in n * n:
+		raw[i] = 40      # 16 mm everywhere
+		raw[n * n + i] = roundi(255.0 * t.grow[i])
+		raw[n * n * 2 + i] = 64
+		raw[n * n * 3 + i] = 128
+	var r := Recipe.new()
+	r.hair.style = "photo"
+	check(hair.style_of(r).is_empty(), "no pictures, no hair")
+	r.photo = {hair = {n = n, map = Marshalls.raw_to_base64(raw.compress(FileAccess.COMPRESSION_DEFLATE))}}
+	r = Recipe.from_dict(JSON.parse_string(JSON.stringify(r.to_dict())))
+	var st: Dictionary = hair.style_of(r)
+	check(int(st.get("n", 0)) > 20000 and st.pos.size() == int(st.n) * int(st.k) * 6, "hairs grow from the map")
+	var fig: Node3D = Figure.new()
+	root.add_child(fig)
+	fig.build(r)
+	var a: Array = hair.strands(fig)
+	check(not a.is_empty() and fig.hair.mesh != null, "hair on the head")
+	var mid: Vector3 = PhotoFit.middle(fig.points)
+	var far := 0.0
+	var low := INF
+	for q: Vector3 in a[Mesh.ARRAY_VERTEX]:
+		far = maxf(far, q.distance_to(mid))
+		low = minf(low, q.y - mid.y)
+	check(far < 0.21 and low > -0.16, "stays on the head: %.3f %.3f" % [far, low])
+	check(hair.cards(fig).size() > 0, "cards for games")
+	var g: PackedFloat32Array = H.ground(r.photo.hair, fig.points.size())
+	check(g[t.at.keys()[0]] >= 0.0 and Array(g).max() > 0.9, "dark ground below")
+	Photo.clear(r)
+	check(r.hair.style == "crop" and r.photo.is_empty(), "a drawn style again")
+	check(H.open({n = n, map = "AAAA"}).is_empty() and H.open({}).is_empty(), "broken map")
+	fig.free()
+
+
 func test_photo_skin() -> void:
 	if DisplayServer.get_name() == "headless":
 		print("       photo_skin needs a graphics card, run without --headless")

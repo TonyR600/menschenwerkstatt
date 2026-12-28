@@ -50,12 +50,30 @@ static func add(o: Dictionary, t: Dictionary, w: float) -> void:
 
 
 ## Text -> list of [time, viseme, length, strength], and the whole length.
+## Little words that carry no stress.
+const SMALL := {
+	de = "der die das den dem des ein eine einen einem einer eines und oder aber ich du er sie es wir ihr mich dich sich uns euch ihn ihm ihnen mir dir mein dein sein seine ihre unser unsere ist sind bin bist war waren wird werden wurde hat haben habe hatte in im an am auf aus bei mit nach von vom zu zum zur für um dass wenn als wie da so auch nur noch schon ja mal man kann können",
+	en = "the a an and or but i you he she it we they me him her us them my your his its our their is are am was were be been has have had do does did in on at of to for from with by as that this if so than then there can will would could should not just",
+}
+
+
+## "de" or "en": whose little words are more frequent.
+static func language(text: String) -> String:
+	var n := {de = 0, en = 0}
+	for w in text.to_lower().split(" ", false):
+		for l: String in n:
+			if w.trim_suffix(".").trim_suffix(",").trim_suffix("!").trim_suffix("?") in String(SMALL[l]).split(" "):
+				n[l] += 1
+	return "en" if n.en > n.de else "de"
+
+
 static func speak(text: String, lang := "de", rate := 1.0) -> Dictionary:
 	var out := []
 	var t := 0.0
 	var table: Array = LETTERS_DE if lang == "de" else LETTERS_EN
 	var words := text.to_lower().split(" ", false)
 	var stress := []
+	var small := String(SMALL.get(lang, "")).split(" ")
 	for wi in words.size():
 		var w := words[wi]
 		var i := 0
@@ -76,7 +94,8 @@ static func speak(text: String, lang := "de", rate := 1.0) -> Dictionary:
 						var l := ((0.115 if vow else 0.07) * (0.6 if weak else 1.0) + (0.035 if vow and first else 0.0)) / rate
 						out.append([t, v, l, (0.45 if weak else (1.0 if first or not vow else 0.75))])
 						if vow and first:
-							stress.append(t)
+							if not w.trim_suffix(".").trim_suffix(",").trim_suffix("!").trim_suffix("?") in small:
+								stress.append(t)
 							first = false
 						t += l
 					i += r[0].length()
@@ -151,5 +170,8 @@ static func glance(t: float, seed: int, wide := 1.0) -> Vector2:
 			return from.lerp(to, smoothstep(0.0, dur, t - at)) + micro
 		at += hold
 		from = to
+		if rng.randf() < 0.14:      # now and then a look around
+			to = Vector2(rng.randfn(0, 22.0), rng.randfn(-2.0, 5.0)) * wide
+			continue
 		to = Vector2(rng.randfn(0, 7.0), rng.randfn(-1.0, 3.5)) * wide if rng.randf() < 0.6 else Vector2(rng.randfn(0, 1.2), rng.randfn(0, 0.8))
 	return Vector2.ZERO

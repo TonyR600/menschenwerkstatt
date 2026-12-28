@@ -11,7 +11,7 @@ const Play := preload("res://core/performance.gd")
 const BodyData := preload("res://core/body_data.gd")
 
 var desk: Node
-var gait := {clip = "@walk", set = "male", speed = 1.35, speed_to = 1.35, turn = 0.0, length = 4.0, style = {}}
+var gait := {clip = "@walk", set = "own", speed = 1.35, speed_to = 1.35, turn = 0.0, length = 4.0, style = {}}
 var tag := "walk"
 var bone := "Head"
 var reach_side := "right"
@@ -47,6 +47,10 @@ func _library(b: Control) -> void:
 	var fill := func(find := "") -> void:
 		list.clear()
 		names.clear()
+		var own: String = {talk = "@talk", idle = "@stand", sit = "@sit"}.get(tag, "")
+		if own != "" and find == "":
+			names.append(own)
+			list.add_item(Words.clip(own))
 		for n: String in Motion.names("" if find != "" else tag):
 			var w := Words.clip(n)
 			if find == "" or w.containsn(find) or n.containsn(find):
@@ -65,7 +69,7 @@ func _library(b: Control) -> void:
 	var chosen := func() -> String:
 		var s := list.get_selected_items()
 		return names[s[0]] if not s.is_empty() else ""
-	list.item_selected.connect(func(i: int) -> void: desk.try_clip({clip = names[i], start = 0.0, length = Motion.length(names[i])}))
+	list.item_selected.connect(func(i: int) -> void: desk.try_clip({clip = names[i], start = 0.0, length = Play.clip_length({clip = names[i]})}))
 	b.add_child(Kit.row([
 		Kit.button(t("append"), func() -> void:
 			if chosen.call() != "":
@@ -78,8 +82,12 @@ func _library(b: Control) -> void:
 func _walker(b: Control) -> void:
 	var tryit := func() -> void: desk.try_clip(gait)
 	var o := []
+	o.append(["own", t("own_gait")])
+	for k: String in Gait.people():
+		o.append([k, Words.clip("walk_" + k)])
 	for k: String in Gait.SETS:
-		o.append([k, t(k)])
+		if Gait.SETS[k] is Dictionary:
+			o.append([k, t(k)])
 	b.add_child(Kit.choice(t("gait_set"), o, func() -> Variant: return gait.set, func(v: Variant) -> void:
 		gait.set = v
 		tryit.call()))
@@ -135,7 +143,17 @@ func piece(b: Control) -> void:
 				e.mirror = on
 				_touch()
 				desk.commit()))
-			if String(e.clip).begins_with("@"):
+			if e.clip == "@talk":
+				var takes := [["", t("any_take")]]
+				for n in Motion.names("talk"):
+					if n.begins_with("speech_"):
+						takes.append([n, Words.clip(n)])
+				b.add_child(num.call("energy", "energy", 0, 1, 0.5))
+				b.add_child(Kit.choice(t("take"), takes, func() -> Variant: return e.get("take", ""), func(v: Variant) -> void:
+					e.take = v
+					_touch()
+					desk.commit()))
+			elif String(e.clip).begins_with("@"):
 				b.add_child(num.call("speed", "speed", 0, 7, 1.35))
 				b.add_child(num.call("speed_to", "speed_to", 0, 7, e.get("speed", 1.35)))
 				b.add_child(num.call("turn", "turn", -90, 90, 0))

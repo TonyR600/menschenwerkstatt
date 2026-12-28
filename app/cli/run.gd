@@ -10,12 +10,15 @@ const HELP := """Menschenwerkstatt, batch mode
                                                        people who are all told apart
   photo    PICTURE... --out FILE.json --sex 0..1 [--age N] [--hair NAME] [--person BASE.json]
                                                        head from one or more pictures of the same person (PNG, JPG, WebP);
-                                                       one from the front is needed, only invented or consenting people please
+                                                       one from the front is needed, only invented or consenting people please;
+                                                       the hair is read from the pictures unless --hair names a style
   export   IN.json... --out FILE|DIR [--format glb|fbx|res] [--levels 1-4] [--texture 1024]
            [--head-texture 2048] [--no-expressions] [--motions walk_m,run_m,my.motion.json]
                                                        res: person on the small game rig (54 bones)
   motion   NAME|FILE... --out FILE|DIR [--person IN.json] [--format glb|bvh]
                                                        motions only; NAME may be @walk:1.4 (metres per second)
+                                                       or "@talk:Good morning, how are you?" (hands on the stressed words),
+                                                       @stand and @sit: the own way of the person
   picture  IN.json --out FILE.png [--view full|half|face|side|back] [--size 800x1000]
            [--motion NAME|FILE] [--time SECONDS] [--mood studio|sun|overcast|evening]
   list     motions|clothes|hair|origins|moods|sliders
@@ -88,11 +91,19 @@ static func wishes(o: Dictionary) -> Dictionary:
 	return w
 
 
-## A motion by name of the library, "@walk:1.4" or file.
+## A motion by name of the library, "@walk:1.4", "@talk:words" or file.
 static func motion(n: String) -> RefCounted:
 	var Play: GDScript = load("res://core/performance.gd")
 	if n.ends_with(".json"):
 		return Play.load_file(path(n))
+	if n.begins_with("@talk"):
+		var p: RefCounted = Play.of("@talk")
+		var said := n.substr(6)
+		p.name = "talk"
+		if said != "":
+			p.speech = [{text = said, start = 0.6, lang = load("res://core/face_motion.gd").language(said), rate = 1.0}]
+			p.clips[0].length = p.length() + 1.4
+		return p
 	if n.begins_with("@"):
 		var p: RefCounted = Play.of("@walk")
 		p.name = n.trim_prefix("@").replace(":", "_").replace(".", "_")
@@ -179,6 +190,8 @@ func photo(o: Dictionary) -> void:
 	var i: Dictionary = await P.make(root, r, l.faces)
 	if i.has("error"):
 		return fail(i.error)
+	if o.has("hair"):      # asked for by name: not the hair of the pictures
+		i.recipe.hair.style = o.hair
 	if i.doubt:
 		printerr("the pictures do not match well; do all show the same person?")
 	DirAccess.make_dir_recursive_absolute(path(o.out).get_base_dir())

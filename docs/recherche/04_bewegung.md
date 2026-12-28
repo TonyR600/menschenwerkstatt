@@ -12,6 +12,10 @@ Stand: 27.12.2026. Dazu gehört die Datei `daten/gang.json` mit allen Kurven zum
 | (Schätzung) | Unsere Annahme, keine Messung |
 | nicht geprüft | Nicht in einer geöffneten Quelle bestätigt |
 
+> **Nachtrag vom 28. Dezember 2026:** Zu Gesten, Armen und Aufnahmen gibt es eine zweite Recherche, [05_echte_bewegung.md](05_echte_bewegung.md).
+> Sie korrigiert drei Stellen hier: Es gibt inzwischen freie Redegesten **mit Fingern** und eine freie echte **Sprint**-Aufnahme, und das
+> Ausholen einer Geste beginnt 0,75 s, der Schlag 0,23 s vor dem Wort (nicht 0,8 und 0,4 s).
+
 ## Das Wichtigste in Kürze
 
 1. Für Gehen und Laufen brauchen wir keine erfundenen Kurven. Offene Messdaten decken 0,5 bis 4,5 m/s ab. Nur der Sprint ist aus Stützpunkten gebaut und als geschätzt markiert.
@@ -65,7 +69,7 @@ Das Nachgeben des Knies direkt nach dem Aufsetzen wird in Animationen leicht ver
 | Ellbogen | 28 bis 44° | 27 bis 46° | 25 bis 58° |
 
 - Der Brustkorb dreht gegen das Becken. Beim Aufsetzen ist das Becken auf dieser Seite vorn, die Schulter hinten.
-- Der Arm schwingt weiter nach hinten als nach vorn.
+- Der Arm schwingt weiter nach hinten als nach vorn. Das gilt gegen die Senkrechte; gegen den Brustkorb sind es 8° nach hinten und 17° nach vorn (Kahn 2019). Der Ellbogen ist dort mit im Mittel 12° deutlich gestreckter als in unserer Messung, vermutlich wegen einer anderen Nulllage.
 - Der Ellbogen ist nie gestreckt. Er beugt sich, wenn der Arm nach vorn kommt.
 - Der Armschwung entsteht fast von selbst. Wer die Arme festhält, verbraucht etwa 12 % mehr Energie (Collins 2009). Im Programm passt deshalb ein gedämpftes Pendel.
 
@@ -201,9 +205,9 @@ Troje 2002 zeigt, dass sich Gangarten als Mittelwert plus wenige Richtungen dars
 
 ### 2.4 Gesten und Blick
 
-- Eine Geste hat Vorbereitung, Kern und Rückweg. Die Vorbereitung beginnt etwa 0,8 s vor dem zugehörigen Wort, der Kern etwa 0,4 s davor (Auszug, Ter Bekke 2024).
+- Eine Geste hat Vorbereitung, Kern und Rückweg. Die Vorbereitung beginnt im Mittel 0,75 s vor dem zugehörigen Wort, der Kern 0,23 s davor (Ter Bekke 2024).
 - Der Kern fällt auf betonte Silben (Shattuck-Hufnagel 2018).
-- Dauer von Halten und Rückweg: nicht gefunden (nicht geprüft).
+- Halten nach dem Kern etwa 0,57 s (Gullberg und Kita 2009), Rückweg etwa 0,8 s (Neff und andere 2008).
 - Große Drehung zu einem Ziel: Augen nach 0,5 s, Kopf 0,6 s, Rumpf 0,7 s, Fuß 1,1 s (Anastasopoulos 2009). Die Abstände zählen, nicht die lange Anlaufzeit im Labor.
 - Kleine Blickwechsel macht nur das Auge, größere nimmt der Kopf anteilig mit (Stahl 1999).
 
@@ -375,9 +379,9 @@ Die Auswahl folgt den Beschreibungen im Verzeichnis. Angesehen und berechnet wur
 | Bedarf | Beste Quelle | Lücke |
 |---|---|---|
 | Gehen, Laufen in jedem Tempo | `gang.json`, 100STYLE, ACCAD | |
-| Sprint | UAL 1, `gang.json` | keine freie echte Aufnahme gefunden |
+| Sprint | UAL 1, `gang.json` | inzwischen gefunden: HOLD, siehe [05](05_echte_bewegung.md) |
 | Losgehen, Anhalten, Drehen | ACCAD, 100STYLE „StartStop“ | |
-| Sitzen, Aufheben, Gesten | CMU, ACCAD, UAL 1 | Finger fehlen, aus Griffen ergänzen |
+| Sitzen, Aufheben, Gesten | CMU, ACCAD, UAL 1 | Finger fehlen dort; inzwischen Rocketbox und BEAT, siehe [05](05_echte_bewegung.md) |
 | Fallen und Aufstehen | CMU, ACCAD, UAL 1 und 2 | |
 | Soldat mit Gewehr | 100STYLE „Swat“ und „Crouched“, CMU, UAL 1 (Pistole) | Gewehrhaltung per Handkorrektur aufsetzen; „Swat“ nicht angesehen |
 | Dorfleben | UAL 2, Mesh2Motion | |

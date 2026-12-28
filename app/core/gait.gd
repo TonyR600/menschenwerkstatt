@@ -8,23 +8,49 @@ const Pose := preload("pose.gd")
 
 ## speed marks: which cycle is pure at which own speed
 const SETS := {
-	"male": {walk = ["walk_m", "walk_m2"], run = ["run_m2", "run_m", "sprint"]},
-	"female": {walk = ["walk_w", "walk_m2"], run = ["run_m2", "run_m", "sprint"]},
+	"male": "m1",
+	"female": "w1",
 	"box": {walk = ["walk_box_m"], run = ["run_m2"]},
 	"back": {walk = ["walk_back_m", "walk_back_m2"], run = ["run_back_w"]},
 	"left": {walk = ["step_left_w"], run = ["step_left_w"]},
 	"right": {walk = ["step_right_w"], run = ["step_right_w"]},
 	"crouch": {walk = ["crouch_walk"], run = ["crouch_walk"]},
 }
-const STYLE := {arms = 1.0, stride = 1.0, width = 0.0, lean = 0.0, stoop = 0.0, sway = 1.0, bounce = 1.0, heavy = 0.0, limp = 0.0, head = 0.0}
+const STYLE := {arms = 1.0, stride = 1.0, width = 0.0, lean = 0.0, stoop = 0.0, sway = 1.0, bounce = 1.0, heavy = 0.0, limp = 0.0, head = 0.0, quick = 0.0, left = 1.0, right = 1.0, old = 0.0}
 
 static var _mean := {}
 
 
+## Walkers of the library: name -> {walk, run, sex, age}. Each is one measured person.
+static func people() -> Dictionary:
+	return Motion.open().get("gaits", {})
+
+
+## The cycles of a way of walking: one of SETS or a person of the library.
+static func walker(set_name: String) -> Dictionary:
+	var s: Variant = SETS.get(set_name, set_name)
+	return s if s is Dictionary else people().get(s, people().m1)
+
+
+## Whose walk fits a person: same sex, near in age, and always the same one for the same name.
+static func own(sex: float, age: float, key: String) -> String:
+	var best := ""
+	var least := INF
+	for n: String in people():
+		var p: Dictionary = people()[n]
+		if (float(p.sex) > 0.5) != (sex > 0.5):
+			continue
+		var d := absf(float(p.age) - age) / 14.0 + rand_from_seed(("%s %s" % [key, n]).hash())[0] % 1000 / 1000.0 * 1.6
+		if d < least:
+			least = d
+			best = n
+	return best
+
+
 ## Mix for a speed in hip heights per second: [[clip, share]], blended ground speed, cycle length in seconds.
 static func mix(u: float, set_name: String, bias := 0.0) -> Dictionary:
-	var s: Dictionary = SETS.get(set_name, SETS.male)
-	var run := smoothstep(2.05, 2.45, u + bias)
+	var s := walker(set_name)
+	var run := smoothstep(2.3, 2.52, u + bias)      # nobody does half of each: people change over within one or two steps
 	var l := []
 	for part: Array in [[s.walk, 1.0 - run], [s.run, run]]:
 		var names: Array = part[0]
@@ -47,14 +73,15 @@ static func mix(u: float, set_name: String, bias := 0.0) -> Dictionary:
 	var rate := 0.0
 	for e: Array in l:
 		speed += Motion.clip(e[0]).speed.length() * e[1]
-		rate += e[1] / Motion.length(e[0])
+		rate += e[1] * Motion.cycles(e[0]) / Motion.length(e[0])
 	return {parts = l, speed = speed, rate = rate}
 
 
 ## Turns per second of the cycle and stretch of the step for a wanted speed.
-static func tempo(u: float, m: Dictionary) -> Vector2:
+## quick: so much shorter and quicker are the steps at the same speed (older people)
+static func tempo(u: float, m: Dictionary, quick := 0.0) -> Vector2:
 	var q := clampf(u / maxf(m.speed, 0.01), 0.05, 2.5)
-	return Vector2(m.rate * pow(q, 0.45), pow(q, 0.55))
+	return Vector2(m.rate * pow(q, 0.45) * (1.0 + quick), pow(q, 0.55) / (1.0 + quick))
 
 
 ## u: speed in hip heights per second, phase 0..1 (0 = left foot touches down).
@@ -67,21 +94,35 @@ static func pose(u: float, phase: float, set_name := "male", style := {}) -> Ref
 	var sum := 0.0
 	for e: Array in m.parts:
 		var c := Motion.clip(e[0])
-		var p := Motion.at_frame(c, fposmod(ph + c.phase, 1.0) * (c.frames - 1))
+		var p := Motion.at_frame(c, Motion.phase_frame(c, ph))
 		_style(p, e[0], st)
 		sum += e[1]
 		if out == null:
 			out = p
 		else:
 			out.blend(p, e[1] / sum)
-	var k: float = tempo(u, m).y * st.stride
+	var k: float = tempo(u, m, st.quick).y * st.stride
 	var dir: Vector3 = out.speed.normalized()
 	for i in 2:
 		var a: Vector3 = out.ankle[i]
 		var along: float = (a - out.hips * Vector3(1, 0, 1)).dot(dir)
-		a += dir * along * (k - 1.0)
+		a += dir * (along + _rolled(out, i).dot(dir)) * (k - 1.0)
 		a.x += (1.0 if i == 0 else -1.0) * st.width * 0.12
 		out.ankle[i] = a
+	var walks := 1.0 - 0.85 * smoothstep(2.3, 2.52, u)      # whoever runs at all has to push and to lift the feet
+	st.heavy *= walks
+	if st.old > 0.0:      # the push from the toes is what age takes first; knees and elbows stay a little bent
+		for i in 2:
+			_flatter(out, i, 0.62 * st.old * walks)
+			out.ankle[i].y = lerpf(out.ankle[i].y, minf(out.ankle[i].y, 0.071), 0.32 * st.old * walks)      # the feet hardly come up
+		out.hips.y -= 0.010 * st.old * walks
+		# with every step the trunk goes over to the leg that carries, one side a little more than the other
+		var over: float = -1.5 * st.old * (sin((ph - 0.04) * TAU) + 0.25)
+		turn(out, "Spine", Vector3(0, 0, over * 0.5))
+		turn(out, "Chest", Vector3(0, 0, over * 0.5))
+		turn(out, "Neck", Vector3(0, 0, -over * 0.4))
+		for side: String in ["Left", "Right"]:
+			turn(out, side + "LowerArm", Vector3(9.0 * st.old, 0, 0))
 	# short steps lift the feet less, the pelvis moves less
 	var calm := clampf(k, 0.35, 1.1)
 	for i in 2:
@@ -91,12 +132,47 @@ static func pose(u: float, phase: float, set_name := "male", style := {}) -> Ref
 	return out
 
 
+## Where the ball of the foot is, seen from the ankle, against a flat foot (hip heights): steps are shortened around the ball,
+## which stays on the ground while the heel rises.
+static func _rolled(p: RefCounted, i: int) -> Vector3:
+	var side := "Left" if i == 0 else "Right"
+	var g := Quaternion.IDENTITY
+	for b: String in ["Hips", side + "UpperLeg", side + "LowerLeg", side + "Foot"]:
+		g *= p.rot[Motion.bone(b)]
+	var ball := Vector3(0, -0.075, 0.145)
+	return g * Quaternion(Motion.Rig.profile()[side + "Foot"].global).inverse() * ball - ball
+
+
+## A foot behind the body is rolled over its ball by less: the heel stays lower.
+static func _flatter(p: RefCounted, i: int, much: float) -> void:
+	var side := "Left" if i == 0 else "Right"
+	var up: Quaternion = p.rot[0] * p.rot[Motion.bone(side + "UpperLeg")] * p.rot[Motion.bone(side + "LowerLeg")]
+	var f := Motion.bone(side + "Foot")
+	var rest := Quaternion(Motion.Rig.profile()[side + "Foot"].global)
+	var g: Quaternion = up * p.rot[f]
+	var front := g * rest.inverse() * Vector3(0, 0, 1)
+	if front.y > 0.0:      # in front of the body the toes come up less: it is put down almost flat
+		var low := Quaternion(Vector3.UP, atan2(front.x, front.z)) * rest
+		var heel := rest.inverse() * Vector3(0, -0.075, -0.052)
+		var m := g.slerp(low, minf(much * 1.5, 0.6))
+		p.ankle[i] += g * heel - m * heel
+		p.rot[f] = (up.inverse() * m).normalized()
+		return
+	var flat := Quaternion(Vector3.UP, atan2(front.x, front.z)) * rest
+	var ball := rest.inverse() * Vector3(0, -0.075, 0.145)
+	var n := g.slerp(flat, much)
+	p.ankle[i] += g * ball - n * ball
+	p.rot[f] = (up.inverse() * n).normalized()
+
+
 static func _style(p: RefCounted, name: String, st: Dictionary) -> void:
 	var mean := mean_of(name)
-	if st.arms != 1.0:
-		for b: String in ["LeftUpperArm", "RightUpperArm", "LeftLowerArm", "RightLowerArm", "LeftShoulder", "RightShoulder"]:
-			var i := Motion.bone(b)
-			p.rot[i] = _amplify(p.rot[i], mean.rot[i], st.arms)
+	for side: String in ["Left", "Right"]:
+		var k: float = st.arms * st[side.to_lower()]
+		if k != 1.0:
+			for b: String in ["UpperArm", "LowerArm", "Shoulder"]:
+				var i := Motion.bone(side + b)
+				p.rot[i] = _amplify(p.rot[i], mean.rot[i], k)
 	if st.sway != 1.0:
 		p.hips.x = mean.hips.x + (p.hips.x - mean.hips.x) * st.sway
 		for b: String in ["Hips", "Spine", "Chest", "UpperChest"]:
@@ -113,7 +189,7 @@ static func _amplify(q: Quaternion, mean: Quaternion, k: float) -> Quaternion:
 	if k <= 1.0:
 		return mean * Quaternion.IDENTITY.slerp(d, maxf(k, 0.0))
 	var a := d.get_angle()
-	return mean * Quaternion(d.get_axis(), minf(a * k, 2.6)) if a > 0.0005 else q
+	return mean * Quaternion(d.get_axis().normalized(), minf(a * k, 2.6)) if a > 0.0005 else q
 
 
 static func _posture(p: RefCounted, st: Dictionary, phase: float) -> void:
@@ -141,6 +217,16 @@ static func bend(p: RefCounted, lean: float, stoop: float) -> void:
 		turn(p, "Chest", Vector3(lean * 0.4, 0, 0))
 		turn(p, "Neck", Vector3(-lean * 0.25, 0, 0))
 		turn(p, "Head", Vector3(-lean * 0.35, 0, 0))
+	var f := (lean + stoop * 21.0) * 0.6      # arms hang down whatever the back does
+	if absf(f) > 0.05:
+		var g: Quaternion = p.rot[0] * p.rot[Motion.bone("Spine")] * p.rot[Motion.bone("Chest")] * p.rot[Motion.bone("UpperChest")]
+		var ax: Vector3 = g * Quaternion(Motion.Rig.profile().UpperChest.global).inverse() * Vector3(-1, 0, 0)
+		for side: String in ["Left", "Right"]:
+			var s: Quaternion = g * p.rot[Motion.bone(side + "Shoulder")]
+			var i := Motion.bone(side + "UpperArm")
+			var hang: Vector3 = s * p.rot[i] * Vector3(0, 1, 0)
+			var w := smoothstep(0.2, 0.8, -hang.y)      # only an arm that hangs
+			p.rot[i] = (s.inverse() * Quaternion(ax.normalized(), deg_to_rad(f * w)) * s * p.rot[i]).normalized()
 	if stoop != 0.0:
 		turn(p, "Chest", Vector3(stoop * 9.0, 0, 0))
 		turn(p, "UpperChest", Vector3(stoop * 12.0, 0, 0))
@@ -158,7 +244,7 @@ static func mean_of(name: String) -> RefCounted:
 	if not _mean.has(name):
 		var c := Motion.clip(name)
 		var m: RefCounted = Motion.at_frame(c, 0)
-		var n := 16
+		var n := 16 * Motion.cycles(name)
 		for k in range(1, n):
 			var q: RefCounted = Motion.at_frame(c, k / float(n) * (c.frames - 1))
 			m.blend(q, 1.0 / (k + 1.0))

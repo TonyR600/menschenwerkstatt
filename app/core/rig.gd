@@ -17,7 +17,9 @@ static func _helpers() -> Dictionary:
 	var h := {}
 	h["NeckTwist"] = ["Neck", "NeckTwist", "half", "Head", 0.5]
 	for s: String in ["Left", "Right"]:
+		h[s + "ShoulderLow"] = [s + "Shoulder", s + "UpperArm", "swing", s + "UpperArm", 0.25]      # about as far as the shoulder blade
 		h[s + "ShoulderHalf"] = [s + "Shoulder", s + "UpperArm", "swing", s + "UpperArm", 0.5]
+		h[s + "ShoulderTop"] = [s + "Shoulder", s + "UpperArm", "swing", s + "UpperArm", 0.75]
 		h[s + "ElbowHalf"] = [s + "UpperArm", s + "LowerArm", "half", s + "LowerArm", 0.5]
 		h[s + "WristHalf"] = [s + "LowerArm", s + "Hand", "half", s + "Hand", 0.5]
 		h[s + "HipHalf"] = ["Hips", s + "UpperLeg", "swing", s + "UpperLeg", 0.5]

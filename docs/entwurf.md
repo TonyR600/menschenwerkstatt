@@ -38,7 +38,7 @@ Grundlage sind die vier Berichte in [recherche/](recherche/).
 ## Wie eine Person entsteht
 
 1. Regler und Messrichtungen ergeben rund 46.000 Punkte für Haut, Augen und Mund.
-2. Daraus folgen Gelenke, Skelett (80 Knochen mit Hilfsknochen) und Gewichte.
+2. Daraus folgen Gelenke, Skelett (84 Knochen mit Hilfsknochen) und Gewichte.
 3. Kleidung liegt auf der Haut, Schicht für Schicht nach außen, und hängt unten frei. Haare wachsen aus der Kopfhaut.
 4. Shader mischen Hautfarbe aus Melanin und Blut, dazu Poren, Falten, Bartschatten.
 
@@ -46,6 +46,11 @@ Grundlage sind die vier Berichte in [recherche/](recherche/).
 
 - Aufnahmen werden auf Gelenkwinkel umgerechnet, Bodenkontakte erkannt und Füße festgehalten.
 - Beim Gehen mit wählbarem Tempo mischt das Programm Aufnahmen gleicher Schrittphase. Zahlen aus Gangstudien prüfen das Ergebnis.
+  Ohne Angabe geht jede Person in ihrem eigenen Tempo, ältere langsamer.
+- Reden ist aus Aufnahmen echter Gespräche zusammengesetzt. Betonte Wörter und Gesten fallen zusammen. Gewählt wird nach unabhängigen
+  Noten für je zwei Sekunden Aufnahme (`pipeline/casting.json`), und keine Geste kommt gleich noch einmal. Wo die Hände unten sind, darf
+  die Aufnahme wechseln.
+- Vor dem ersten Schritt geht das Gewicht auf das Standbein, nach dem Anhalten setzt sich der Körper noch einmal zurecht.
 - Übergänge laufen mit Trägheit aus, statt überzublenden. Hände bleiben außerhalb von Rumpf und Schenkeln.
 
 ## Oberfläche

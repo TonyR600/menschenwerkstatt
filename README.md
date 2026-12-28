@@ -8,9 +8,9 @@
 ## What it does
 
 - **People:** age, sex, build, proportions, face, skin, eyes, hair, beard, clothes. By slider or by chance, one or a whole crowd in which nobody looks like the next.
-- **Heads from pictures:** one or more photo-like pictures of a face, for example invented ones from ChatGPT, become shape and skin of the head. [How to](docs/koepfe_aus_bildern.md)
+- **Heads from pictures:** one or more photo-like pictures of a face, for example invented ones from ChatGPT, become shape, skin and hairstyle of the head. [How to](docs/koepfe_aus_bildern.md)
 - **Expression:** 55 face shapes, 17 moods, lip movement from text in English and German, blinking, glances, breathing.
-- **Motion:** 132 recorded motions, a walk with free speed, length and character, layers for parts of the body, your own joint keys, hands and grips. Feet stay where they step.
+- **Motion:** 310 clips, most of them recorded from real people, talking with all fingers included. Everybody walks, stands, sits and talks in an own way, from strolling to running; gestures fall on stressed words. Layers for parts of the body, your own joint keys, hands and grips. Feet stay where they step.
 - **Export:** GLB, FBX, BVH and Godot `.res`, with up to four detail levels, baked textures and motions.
 - **Batch mode** for everything, without a window in the way.
 
@@ -21,8 +21,11 @@
 
 ## How good is it?
 
-Reviews by an independent AI that did not know our goal gave **5.0 to 5.3 out of 10** in eight rounds, where 10 is the best of current big
-productions. Good enough for people in the background and at medium distance, not for long close-ups. Skin does best, hair and hands worst.
+Reviews by an independent AI that did not know our goal, on a scale where 10 is the best of current big productions:
+
+- **Whole picture: 5.0 to 5.3** in eight rounds. Good enough for people in the background and at medium distance, not for long close-ups. Skin does best, hair and hands worst.
+- **Motion alone: 7.6 to 8.1** in the last rounds, after it was rebuilt on recordings of real people. Walking and running do best, talking gestures and turning on the spot worst. The reviewers saw picture sequences, not a running film.
+
 All marks and the reasons are in [docs/noten.md](docs/noten.md) (German).
 
 ## Start
@@ -62,7 +65,7 @@ On Windows: `..\menschen.cmd run jobs.json`
 
 ## Into a game
 
-- **GLB:** drag into the project. One skeleton with 80 bones in Godot's humanoid names, meshes `Face_LOD0` … `Hair_LOD3`, 55 blend shapes on `Face_LOD0`.
+- **GLB:** drag into the project. One skeleton with 84 bones in Godot's humanoid names, meshes `Face_LOD0` … `Hair_LOD3`, 55 blend shapes on `Face_LOD0`.
 - **FBX:** made by a [Blender](https://www.blender.org) on your computer. Name it in the window or in the variable `BLENDER`.
 - **`.res`:** a person on a small rig with 54 bones. Copy `app/addons/menschen/game_rig.gd` and call `make(load("res://anna.res"))`.
 
@@ -78,8 +81,8 @@ godot --headless --path app -s tests/run.gd
 
 ## Licences
 
-The code is under the [MIT licence](LICENSE). The data come from ICT-FaceKit (MIT), MakeHuman (CC0), Quaternius (CC0), ACCAD (CC BY 3.0) and MediaPipe (Apache 2.0).
-**If you use exports, name what [SOURCES.md](SOURCES.md) asks for:** the MIT notice of the head model, and one line when you use motions from ACCAD.
+The code is under the [MIT licence](LICENSE). The data come from ICT-FaceKit (MIT), MakeHuman (CC0), Quaternius (CC0), ACCAD (CC BY 3.0), Microsoft Rocketbox (MIT), BEAT and O3DE (Apache 2.0), Schreiber and Moissenet (CC BY 4.0), CMU and MediaPipe (Apache 2.0).
+**If you use exports, name what [SOURCES.md](SOURCES.md) asks for:** the MIT notice of the head model, and a ready paragraph when you use motions.
 No real person is built in. For heads from pictures please use only invented people, yourself, or people who agreed.
 
 ## More

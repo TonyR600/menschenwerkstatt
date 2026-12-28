@@ -8,6 +8,7 @@ uniform float variation : hint_range(0, 1) = 0.35;
 uniform float shine : hint_range(0, 2) = 1.0;
 uniform float rough : hint_range(0.05, 1) = 0.30;
 uniform float dirt : hint_range(0, 1) = 0.0;
+uniform float own_light : hint_range(0, 1) = 0.0;   // hair from pictures: lightness of the locks in COLOR.a
 uniform bool fades = false;   // brows: painted on the skin in the distance
 uniform float ao_floor : hint_range(0, 1) = 0.25;
 uniform bool on_face = false;  // beard: goes along with the skin, CUSTOM0 = three skin points and their shares
@@ -53,6 +54,7 @@ void fragment() {
 	float r1 = UV2.y, r2 = COLOR.b;
 	vec3 c = mix(color, tip_color, UV.y);
 	c *= exp((r1 - 0.5) * variation * 1.2 + (r2 - 0.5) * variation * 1.0);
+	c *= mix(1.0, exp((COLOR.a - 0.5) * 2.2), own_light);
 	c = mix(c, mix(c, vec3(0.34, 0.335, 0.32) * (0.7 + 0.6 * r1), 0.45 + 0.55 * grey), step(1.0 - grey, fract(r1 * 7.31 + r2)));
 	c = mix(c, vec3(0.10, 0.075, 0.05), dirt * 0.5);
 	ALBEDO = c;

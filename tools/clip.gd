@@ -2,6 +2,7 @@ extends SceneTree
 ## Renders a motion as single pictures for a video: godot --path app -s ../tools/clip.gd -- job.json
 ## job: {out: folder, size: [w, h], fps, from, seconds, person: seed, wish: {}, file: "x.person.json", motion: {performance},
 ##       cam: [azimuth, elevation, distance, height, fov], turn: degrees while the clip runs, face: true follows the head, stool: true}
+## stool_at: second of the motion in which the person sits on it (else the end)
 ## Afterwards: ffmpeg -framerate 30 -i folder/%04d.jpg -c:v libx264 -pix_fmt yuv420p clip.mp4
 
 
@@ -57,7 +58,7 @@ func _run() -> void:
 	var fps: float = job.get("fps", 30.0)
 	var n := int(float(job.seconds) * fps)
 	if job.get("stool", false):
-		fig.show_moment(perf, from + float(job.seconds))
+		fig.show_moment(perf, job.get("stool_at", from + float(job.seconds)))
 		_stool(vp, sk.get_bone_global_pose(hips).origin, fig.fitted.hip * 0.484)
 	# the way of the camera: the person's way, smoothed forwards and backwards
 	var way := PackedVector3Array()
@@ -65,7 +66,7 @@ func _run() -> void:
 		fig.show_moment(perf, from + i / fps)
 		way.append(sk.get_bone_global_pose(head if job.get("face", false) else hips).origin)
 	var raw := way.duplicate()
-	var half := int(fps * 0.6)
+	var half := maxi(int(fps * 0.6), 1)
 	for i in n:      # before the start and after the end the way goes straight on
 		var sum := Vector3.ZERO
 		for k in range(i - half, i + half + 1):

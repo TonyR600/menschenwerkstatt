@@ -21,9 +21,51 @@ Skala: 10 = beste aktuelle Großproduktionen, 5 = durchschnittliches Indie-Spiel
 
 Nach Runde 8 wurden noch Wut, Ekel, die Falte am unteren Rücken und der Sitzplatz verbessert. Diese Änderungen sind nicht neu bewertet.
 
+## Bewegung
+
+Beim Umbau der Bewegung am 27. und 28.12.2026 gab es eigene Prüfungen nur dafür: zwölf Szenen als Bildfolgen mit 15 Bildern pro Sekunde,
+jede Runde frische Prüfinstanzen ohne Kenntnis von Ziel und früheren Noten, ab Runde 8 je zwei unabhängig voneinander. Gesichter, Kleidung und
+Haare zählten nicht mit. Die Szenen blieben im Wesentlichen gleich. Vorher lag Gehen bei 5,5 und Laufen bei 4,5 (Runde 8 der Tabelle oben).
+
+| Runde | Gehen | Laufen | Losgehen, Anhalten, Drehen | Gesten beim Reden | Stehen, Sitzen | Gesamt |
+|---|---|---|---|---|---|---|
+| 1 | 7,2 | 7,6 | 6,2 | 6,9 | 6,4 | **6,8** |
+| 2 | 7,1 | 7,2 | 6,1 | 6,8 | 6,9 | **6,8** |
+| 3 | 8,0 | 7,8 | 6,6 | 6,9 | 7,3 | **7,3** |
+| 4 | 8,0 | 7,8 | 7,2 | 8,0 | 7,4 | **7,7** |
+| 5 | 7,9 | 8,0 | 7,5 | 7,9 | 7,9 | **7,9** |
+| 6 | 8,1 | 8,1 | 7,7 | 8,2 | 7,5 | **8,0** |
+| 7 | 7,8 | 7,7 | 7,0 | 6,8 | 7,0 | **7,2** |
+| 8 | 7,7 / 7,1 | 7,6 / 7,4 | 7,2 / 6,6 | 7,2 / 6,6 | 7,0 / 6,9 | **7,4 / 6,9** |
+| 9 | 8,0 / 8,4 | 8,2 / 8,5 | 7,5 / 7,6 | 7,3 / 7,6 | 7,2 / 7,9 | **7,6 / 8,0** |
+| 10 | 8,4 / 8,3 | 8,3 / 8,4 | 7,7 / 8,0 | 7,5 / 7,9 | 8,1 / 8,0 | **7,9 / 8,1** |
+| 11 | 8,1 / 8,5 | 8,0 / 8,4 | 7,8 / 8,1 | 7,8 / 8,3 | 8,0 / 8,1 | **8,0 / 8,3** |
+| 12 | 8,0 / 8,4 | 8,2 / 8,4 | 7,4 / 8,1 | 7,5 / 7,8 | 7,7 / 8,1 | **7,7 / 8,1** |
+| 13 | 7,7 / 8,3 | 7,9 / 8,1 | 7,5 / 7,6 | 7,0 / 7,4 | 7,5 / 8,2 | **7,5 / 7,9** |
+| 14 | 8,3 / 8,2 | 7,9 / 8,1 | 7,8 / 7,7 | 7,5 / 7,5 | 7,9 / 8,1 | **7,9 / 7,9** |
+| 15 | 8,3 / 8,3 | 8,0 / 8,4 | 8,3 / 7,7 | 7,5 / 8,0 | 8,2 / 8,4 | **8,0 / 8,1** |
+| 16 | 8,2 / 8,0 | 8,2 / 7,9 | 7,6 / 7,5 | 7,9 / 7,7 | 8,1 / 8,1 | **7,9 / 7,8** |
+| 17 | 7,9 / 7,9 | 8,2 / 7,9 | 7,5 / 7,5 | 7,2 / 7,3 | 7,5 / 7,8 | **7,6 / 7,7** |
+| 18 | 7,9 / 8,3 | 7,8 / 8,4 | 7,1 / 7,6 | 7,7 / 7,7 | 7,7 / 8,2 | **7,6 / 8,0** |
+| 19 | 7,8 / 8,2 | 7,8 / 8,2 | 7,5 / 7,9 | 7,6 / 8,2 | 7,6 / 8,0 | **7,7 / 8,1** |
+
+Skala dieser Prüfungen: 7 = gutes modernes Spiel, 8 = Zwischenszenen und Fortbewegung im Spiel auf dem Stand großer Produktionen,
+9 = deren Filmszenen.
+
+**Auch hier ist das Ziel von 8,5 nicht erreicht.** Die Bewegung liegt bei rund 8 und bleibt dort: In den letzten vier Runden gab es Noten
+von 7,6 bis 8,1, im Mittel 7,8. Der gleiche Stand bekommt von zwei Prüfern bis zu einem halben Punkt Unterschied, einzelne Bereiche mehr.
+Gehen und Laufen sind am besten, Gesten beim Reden und das Drehen auf der Stelle am schwächsten. Die Prüfer sahen Bildfolgen, keinen
+laufenden Film. Feines Zittern oder falsche Beschleunigung können ihnen entgangen sein.
+
+**Wie weit man diesen Noten trauen kann:** Ein Mensch sah nach Runde 17 im laufenden Film sofort, was keine Prüfung genannt hatte: Die
+Schultern hingen zu tief, hoben sich falsch mit dem Arm, und auch Oberkörper und Beine wirkten nicht echt. Danach wurden Schultergürtel, Ellbogen,
+Knie und Gleichgewicht nach der Anatomie neu gebaut (`docs/recherche/02_anatomie.md`, Abschnitt 3.5). Die Runden 18 und 19 zeigen den
+Stand danach. Nach Runde 19 kamen noch ein flacherer erster Schritt, ruhigere kleine Schritte im Stand und ein trägerer Oberkörper
+beim Reden dazu. Das ist nicht neu bewertet.
+
 ## Was das heißt
 
-**Das Ziel von 8,5 ist nicht erreicht.** Die Figuren sind für Nebenfiguren in mittlerer Entfernung brauchbar. Für lange Nahaufnahmen und
+**Das Ziel von 8,5 ist nicht erreicht.** Im Gesamtbild sind die Figuren für Nebenfiguren in mittlerer Entfernung brauchbar. Für lange Nahaufnahmen und
 Gesprächsszenen reichen sie nicht. Zwischen den Runden schwankt eine Note um etwa einen halben Punkt, ohne dass sich etwas geändert hat.
 
 ## Warum der Wert stehen bleibt
@@ -33,11 +75,12 @@ Gesprächsszenen reichen sie nicht. Zwischen den Runden schwankt eine Note um et
 2. **Die besten Datensätze sind gesperrt.** Gescannte Köpfe, Körper und Bewegungen der Forschung sind meist nur für nichtkommerzielle
    Zwecke frei. Sie hätten das Veröffentlichen und den Einsatz in Spielen verhindert.
 3. **Haare und Kleidung** brauchen am meisten Handarbeit. Haaransatz, Frisuren und Faltenwurf nennen alle acht Prüfungen als Schwäche.
-4. **Bewegung:** Die freien Aufnahmen sind kurz und ohne Finger- und Gesichtsaufnahme. Übergänge stimmen, das Schwere und Beiläufige fehlt.
+4. **Bewegung:** Freie Gesprächsaufnahmen mit Fingern gibt es, aber sie zeigen Menschen, die frei erzählen, nicht Schauspieler zu genau
+   diesem Text. Die Hände sagen darum selten etwas Bestimmtes, und ähnliche Gesten kommen wieder.
 
 ## Was am meisten bringen würde
 
 - Handgemachte Haarkarten und zwei bis drei gescannte oder modellierte Kleidungsstücke mit passender Lizenz.
 - Eine eigene oder gekaufte Hautaufnahme (Farbe, Poren, Falten) mit Erlaubnis zur Weitergabe.
-- Eigene Bewegungsaufnahmen mit Fingern und Gesicht.
+- Eigene Bewegungsaufnahmen mit Fingern und Gesicht, gespielt zum gesprochenen Text.
 - 100STYLE (CC BY 4.0, 1,47 GB) für mehr Gangarten. Wegen der Größe bisher nicht geladen.

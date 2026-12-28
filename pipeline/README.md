@@ -12,6 +12,11 @@ about 2 GB for the raw data. `MW_CACHE` names the folder for raw data and interm
 | `$MW_CACHE/roh/mh/sys` | MakeHuman system assets (skins, clothes) | https://static.makehumancommunity.org |
 | `$MW_CACHE/roh/ual1/a.zip`, `ual2/a.zip` | Universal Animation Library 1 and 2, Standard | https://quaternius.com |
 | `$MW_CACHE/roh/accad/{Female1,Male1,Male2}.zip` | ACCAD BVH files | https://accad.osu.edu/research/motion-lab/mocap-system-and-data |
+| `$MW_CACHE/roh/rocketbox/<name>.fbx` | Rocketbox animations named in `s15_library.py` | https://github.com/microsoft/Microsoft-Rocketbox, `Assets/Animations`, without `.max` in the name |
+| `$MW_CACHE/roh/beat/<name>.bvh`, `.TextGrid` | BEAT recordings named in `s15_library.py` | https://huggingface.co/datasets/haiyangliu0/BEAT |
+| `$MW_CACHE/roh/schreiber/gait.zip` | Walking of 50 people, 381 MB | https://doi.org/10.6084/m9.figshare.7734767 |
+| `$MW_CACHE/roh/cmu` | CMU recordings as BVH | https://github.com/una-dinosauria/cmu-mocap |
+| `$MW_CACHE/roh/o3de/<name>.fbx` | Motion Matching gem | https://github.com/o3de/o3de/tree/development/Gems/MotionMatching |
 | `$MW_CACHE/dl/mediapipe/face_landmarker.task` | MediaPipe Face Landmarker, float16, 3.8 MB | https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker |
 
 ## Order
@@ -20,13 +25,18 @@ about 2 GB for the raw data. `MW_CACHE` names the folder for raw data and interm
 |---|---|
 | `s01_load.py`, `s02_register.py`, `s03_template.py`, `s03b_uv.py` | one body from the scanned head and the MakeHuman body |
 | `s04_data.py` | `body.mwd`: shape, sliders, expressions, weights, levels |
+| `tools/arm_positions.gd` (Godot), then `s04b_shoulder.py solve m`, `solve w`, `s04b_shoulder.py fit` | the shoulder's skin weights in `body.mwd`: flesh as a soft body around rib cage, collar bone, blade and arm bone in 18 arm positions, weights fitted to where the skin comes out. Only needed when body, skeleton or shoulder rhythm change |
 | `s05_skin.py head`, `body`, `wrinkles`, `region` | skin maps |
 | `s06_eyes.py` | eye maps |
 | `s07_hair.py all`, then `s07_pack.py data` | `hair.mwd`; the shade in nostrils and ears is computed with Blender |
 | `s08_cloth.py`, `panels.py <garment>`, `s08_folds.py`, then `s08_pack.py maps` and `s08_pack.py data` | garments: cut, draped, laid flat, folds, maps, `cloth.mwd` |
-| `s09_motion.py` | `motion.mwd` |
+| `s15_library.py <part>` for `base`, `run`, `o3de`, `walk0` to `walk3`, `rocket0` to `rocket3`, `beat0` to `beat3`, then `s15_library.py pack` | `motion.mwd` and `docs/bewegungen.md`. Uses `s09_motion.py` (Quaternius, ACCAD, file format), `s12_walk.py` (walks from markers), `s13_cmu.py`, `s14_people.py` (Rocketbox, BEAT, repairs), `s16_o3de.py`, `fbx.py` |
+| `joint_check.py` | checks every joint of all motions against the ranges measured on people |
 | `s10_face_net.py` | `face_net.mwd`: the two networks that find faces and their points |
 | `face_points.gd` (Godot), then `s11_face_points.py` | `face_points.json`: where these points lie on our head |
+
+`casting.json` holds marks from 0 to 10 for every two seconds of the talks, the mean of two independent AI reviewers who saw only pictures.
+The program prefers the better stretches.
 
 After that open the project once: `godot --headless --path app --import`.
 

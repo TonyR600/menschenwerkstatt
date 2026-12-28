@@ -8,9 +8,9 @@
 ## Was es kann
 
 - **Menschen:** Alter, Geschlecht, Statur, Proportionen, Gesicht, Haut, Augen, Haare, Bart, Kleidung. Mit Reglern oder per Zufall, einzeln oder als Gruppe, in der keiner dem anderen gleicht.
-- **Köpfe aus Bildern:** Aus einem oder mehreren fotoähnlichen Bildern eines Gesichts, zum Beispiel erfundenen aus ChatGPT, werden Form und Haut des Kopfes. [So geht es](docs/koepfe_aus_bildern.md)
+- **Köpfe aus Bildern:** Aus einem oder mehreren fotoähnlichen Bildern eines Gesichts, zum Beispiel erfundenen aus ChatGPT, werden Form, Haut und Frisur des Kopfes. [So geht es](docs/koepfe_aus_bildern.md)
 - **Mimik:** 55 Gesichtsformen, 17 Stimmungen, Lippenbewegung aus deutschem und englischem Text, Blinzeln, Blicke, Atmung.
-- **Bewegung:** 132 aufgenommene Bewegungen, ein Gang mit freiem Tempo, Schritt und Charakter, Ebenen für einzelne Körperteile, eigene Gelenkstellungen, Hände und Griffe. Füße bleiben stehen, wo sie auftreten.
+- **Bewegung:** 310 Clips, die meisten von echten Menschen aufgenommen, auch Reden mit allen Fingern. Jede Person geht, steht, sitzt und redet auf ihre eigene Art, vom Schlendern bis zum Laufen; Gesten fallen auf betonte Wörter. Dazu Ebenen für einzelne Körperteile, eigene Gelenkstellungen, Hände und Griffe. Füße bleiben stehen, wo sie auftreten.
 - **Ausgabe:** GLB, FBX, BVH und Godot-`.res`, mit bis zu vier Detailstufen, fertigen Bildern und Bewegungen.
 - **Stapelbetrieb** für alles, ohne störendes Fenster.
 
@@ -21,8 +21,11 @@
 
 ## Wie gut ist es?
 
-Eine unabhängige KI, die das Ziel nicht kannte, gab in acht Runden **5,0 bis 5,3 von 10**; 10 sind die besten aktuellen Großproduktionen.
-Das reicht für Menschen im Hintergrund und in mittlerer Entfernung, nicht für lange Nahaufnahmen. Am besten ist die Haut, am schwächsten sind Haare und Hände.
+Noten einer unabhängigen KI, die das Ziel nicht kannte; 10 sind die besten aktuellen Großproduktionen:
+
+- **Gesamtbild: 5,0 bis 5,3** in acht Runden. Das reicht für Menschen im Hintergrund und in mittlerer Entfernung, nicht für lange Nahaufnahmen. Am besten ist die Haut, am schwächsten sind Haare und Hände.
+- **Bewegung allein: 7,6 bis 8,1** in den letzten Runden, seit sie auf Aufnahmen echter Menschen beruht. Am besten sind Gehen und Laufen, am schwächsten Gesten beim Reden und das Drehen auf der Stelle. Die Prüfer sahen Bildfolgen, keinen laufenden Film.
+
 Alle Noten und Gründe: [docs/noten.md](docs/noten.md).
 
 ## Starten
@@ -56,7 +59,7 @@ Ausprobieren: `cd examples`, dann `..\menschen.cmd run jobs.json` (Windows) oder
 
 ## Ins Spiel
 
-- **GLB:** ins Projekt ziehen. Ein Skelett mit 80 Knochen in Godots Menschen-Namen, Netze `Face_LOD0` bis `Hair_LOD3`, 55 Gesichtsformen auf `Face_LOD0`.
+- **GLB:** ins Projekt ziehen. Ein Skelett mit 84 Knochen in Godots Menschen-Namen, Netze `Face_LOD0` bis `Hair_LOD3`, 55 Gesichtsformen auf `Face_LOD0`.
 - **FBX:** erzeugt ein [Blender](https://www.blender.org) auf dem eigenen Rechner. Den Ort im Fenster oder in der Variable `BLENDER` angeben.
 - **`.res`:** Person auf einem kleinen Skelett mit 54 Knochen. `app/addons/menschen/game_rig.gd` kopieren und `make(load("res://anna.res"))` aufrufen.
 
@@ -73,8 +76,8 @@ godot --headless --path app -s tests/run.gd
 
 ## Lizenzen
 
-Der Programmcode steht unter der [MIT-Lizenz](LICENSE). Die Daten stammen von ICT-FaceKit (MIT), MakeHuman (CC0), Quaternius (CC0), ACCAD (CC BY 3.0) und MediaPipe (Apache 2.0).
-**Wer Ausgaben benutzt, nennt, was in [SOURCES.md](SOURCES.md) steht:** den MIT-Hinweis des Kopfmodells und eine Zeile, wenn Bewegungen von ACCAD dabei sind.
+Der Programmcode steht unter der [MIT-Lizenz](LICENSE). Die Daten stammen von ICT-FaceKit (MIT), MakeHuman (CC0), Quaternius (CC0), ACCAD (CC BY 3.0), Microsoft Rocketbox (MIT), BEAT und O3DE (Apache 2.0), Schreiber und Moissenet (CC BY 4.0), CMU und MediaPipe (Apache 2.0).
+**Wer Ausgaben benutzt, nennt, was in [SOURCES.md](SOURCES.md) steht:** den MIT-Hinweis des Kopfmodells und bei Bewegungen einen fertigen Absatz zum Einfügen.
 Eingebaut sind keine echten Personen. Für Köpfe aus Bildern bitte nur erfundene Personen, dich selbst oder Menschen, die zugestimmt haben.
 
 ## Mehr

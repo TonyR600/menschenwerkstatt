@@ -83,6 +83,7 @@ func build(r: RefCounted = null) -> void:
 	fitted = Motion.fit(skeleton)
 	fitted.ankle = [joints.LeftFoot.y, joints.RightFoot.y]      # over the ground as the person was built, shoes included
 	fitted.merge(_girth())
+	fitted.who = {male = recipe.sex > 0.5, age = recipe.age, own = recipe.name.hash(), gait = Motion.Gait().own(recipe.sex, recipe.age, recipe.name)}
 	skin = Rig.make_skin(skeleton, binds)
 	# clothes, hair and face do not need each other
 	var got := {}
@@ -136,7 +137,16 @@ func _girth() -> Dictionary:
 			q[2] = maxf(q[2], mid - p.z)
 	for k in 3:
 		r[k] = r[k] / maxf(c[k], 1.0) + 0.012
-	return {thigh = r, trunk = rows, trunk_from = y0 - joints.Hips.y, trunk_to = y1 - joints.Hips.y, trunk_z = mid - joints.Hips.z}
+	var lo := Vector3(9, 9, 9)
+	var hi := -lo
+	for s: String in ["head", "body"]:
+		for i: int in _surf[s].point:
+			var p := points[i]
+			if p.y > joints.Head.y + 0.02 and absf(p.x) < 0.076:      # without the ears
+				lo = lo.min(p)
+				hi = hi.max(p)
+	lo.y = joints.Head.y - 0.025
+	return {skull = [(lo + hi) * 0.5 - joints.Head, (hi - lo) * 0.5], thigh = r, trunk = rows, trunk_from = y0 - joints.Hips.y, trunk_to = y1 - joints.Hips.y, trunk_z = mid - joints.Hips.z}
 
 
 ## Area weighted normals over all parts; scan head and body share their points, so the seam stays smooth.
@@ -189,8 +199,9 @@ func _color(part: String) -> PackedColorArray:
 		var rim := Hair.rim()
 		var light := Hair.light()
 		var gone := Hair.recession(recipe)
+		var own := Hair.HairMap.ground(recipe.photo.get("hair", {}), points.size()) if recipe.hair.style == "photo" else PackedFloat32Array()
 		for i in c.size():
-			c[i].g = sc[s.point[i]] / 255.0 * smoothstep(gone - 0.05, gone + 0.16, hold[s.point[i]] / 255.0)
+			c[i].g = sc[s.point[i]] / 255.0 * smoothstep(gone - 0.05, gone + 0.16, hold[s.point[i]] / 255.0) if own.is_empty() else own[s.point[i]]
 			c[i].a = rim[s.point[i]] / 255.0
 			c[i].r = light[s.point[i]] / 255.0
 			c[i].b = br[s.point[i]] if part == "head" else 0.0
@@ -505,11 +516,15 @@ func show_pose(p: RefCounted, root := Transform3D.IDENTITY) -> Dictionary:
 func show_moment(perf: RefCounted, t: float) -> Dictionary:
 	var e: Dictionary = perf.evaluate(t, fitted)
 	var s := Motion.solve(e.pose, fitted)
+	Motion.to_rest(s, e.pose, fitted)
+	Motion.to_touch(s, e.pose, fitted)
 	for g: Dictionary in e.reach:
 		var i := Motion.bone("LeftHand" if g.side == 0 else "RightHand")
 		var b := Basis.from_euler(g.euler * (PI / 180.0)) * Basis(s.g[i]) if g.euler != Vector3.ZERO else Basis(s.g[i])
 		Motion.reach(s, fitted, g.side, Transform3D(b, g.at), g.weight, g.euler != Vector3.ZERO)
+	Motion.to_lap(s, fitted)
 	Motion.keep_out(s, fitted)
+	Motion.to_head(s, fitted)
 	Motion.write(skeleton, s, fitted, _helper_cache, e.root)
 	look(e.eyes[0], e.eyes[1])
 	for k: String in recipe.expression:      # the resting face of the person stays below everything else

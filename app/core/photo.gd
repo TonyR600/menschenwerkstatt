@@ -90,9 +90,13 @@ static func look(paths: Array, note := Callable()) -> Dictionary:
 		var most := 0.0
 		for f: Dictionary in found:
 			most = maxf(most, f.box.size.x)
+		var taken := []
 		for f: Dictionary in found:
 			if f.box.size.x < most * 0.45:      # somebody in the background
 				continue
+			if taken.any(func(b: Rect2) -> bool: return b.grow(b.size.x * 0.25).intersects(f.box)):      # the same head once more, or a face seen in the hair
+				continue
+			taken.append(f.box)
 			var q := Net.points(p.image, f)
 			if q.score < 0.5:      # from the side the points fail; the outline is enough
 				q.at = f.box.get_center()
@@ -185,6 +189,8 @@ static func make(node: Node, recipe: RefCounted, faces: Array, note := Callable(
 ## Takes everything that came from pictures out of a person again.
 static func clear(r: RefCounted) -> void:
 	r.photo = {}
+	if r.hair.style == "photo":
+		r.hair.style = "crop"
 	r.expression = {}
 	r.skin.erase("shift")
 	r.skin.oil = 0.5
@@ -202,6 +208,7 @@ static func _side(f: Dictionary) -> float:
 	if f.has("outline"):
 		return 100.0
 	var p: PackedVector3Array = f.points
-	var a := p[33].distance_to(p[1])
-	var b := p[263].distance_to(p[1])
+	var across := Vector2(p[263].x - p[33].x, p[263].y - p[33].y).normalized()      # flat, as in the picture: depth would hide the turn
+	var a := absf(Vector2(p[1].x - p[33].x, p[1].y - p[33].y).dot(across))
+	var b := absf(Vector2(p[263].x - p[1].x, p[263].y - p[1].y).dot(across))
 	return absf(log(maxf(a, 1.0) / maxf(b, 1.0)))

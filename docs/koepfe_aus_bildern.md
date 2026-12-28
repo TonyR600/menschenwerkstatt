@@ -1,6 +1,6 @@
 # Köpfe aus Bildern
 
-Aus einem oder mehreren Bildern eines Gesichts baut das Programm Form und Haut des Kopfes nach. Das dauert etwa zehn Sekunden,
+Aus einem oder mehreren Bildern eines Gesichts baut das Programm Form, Haut und Frisur des Kopfes nach. Das dauert etwa zehn Sekunden,
 läuft ganz auf dem eigenen Rechner und braucht kein Internet.
 
 **Bitte nur** erfundene Personen, dich selbst oder Menschen, die zugestimmt haben. Die gespeicherte Person enthält ihre Gesichtshaut als Bild.
@@ -20,7 +20,7 @@ Mehr als sieben Ansichten bringen nichts. Ein einzelner Bogen mit mehreren Ansic
 - PNG, JPG oder WebP. Das Gesicht sollte mindestens 500 Punkte breit sein, besser 1000.
 - Gleichmäßiges, weiches Licht. Harte Schatten und Glanz landen sonst in der Haut.
 - Neutraler Ausdruck, Mund zu, Augen offen. Stirn und Ohren frei, keine Brille.
-- Einfarbiger Hintergrund. Die Profilbilder werden über den Umriss ausgewertet, dafür ist er nötig.
+- Einfarbiger Hintergrund, der sich von der Haarfarbe abhebt. Umriss, Profil und Frisur werden darüber ausgewertet, dafür ist er nötig.
 - Aus zwei Metern mit Zoom, nicht aus Armlänge: Nahaufnahmen verzerren die Nase.
 
 ## Bilder mit ChatGPT machen
@@ -63,7 +63,11 @@ menschen export karl.json --out karl.glb
 Geprüft an drei eigenen Figuren, deren wahre Form bekannt ist: Mittlerer Abstand der Gesichtsfläche **1,4 bis 2,3 mm mit einem Bild, 1,2 bis 1,7 mm mit fünf**.
 Ein Durchschnittskopf läge 1,7 bis 3,6 mm daneben. Größe und Neigung sind herausgerechnet, denn Bilder zeigen keine Maße.
 
-- **Haare** werden nicht nachgebaut. Das Programm erkennt, ob welche da sind, und übernimmt die Farbe und bei Männern die Geheimratsecken. Die Frisur kommt aus der Liste.
+- **Haare** wachsen nach den Bildern: Haaransatz, Umriss, Richtung und Helligkeit der Strähnen. Am besten klappt es bei kurzen und mittleren
+  Frisuren, die am Kopf anliegen, mit Bildern von vorn und beiden Seiten. Den Hinterkopf zeigt kein Bild, dort laufen die Haare wie üblich vom Wirbel weg.
+  Sehr kurze Haare und Glatzen erkennt das Programm und nimmt dafür die fertige Form.
+- **Lange Haare, Zöpfe, Locken und hohe Frisuren** (mehr als etwa 8 cm vom Kopf weg) kann es so nicht. Bei unruhigem Hintergrund oder wenn Haar und Haut fast
+  gleich aussehen, lässt es die Frisur ebenfalls weg. Dann auf der Seite „Haare“ eine aus der Liste wählen; dort lässt sich auch jederzeit wechseln.
 - **Bärte:** Stoppeln kommen mit der Haut. Ein voller Bart wird ausgelassen, dafür auf der Seite „Haare“ einen Bart wählen.
 - **Ohren und Hinterkopf** sind geschätzt. Der Hals bekommt die passende Farbe, aber keine Einzelheiten.
 - Ob alle Bilder dieselbe Person zeigen, merkt das Programm nur in groben Fällen. Bitte selbst hinsehen.

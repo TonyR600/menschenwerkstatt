@@ -4,6 +4,7 @@ extends RefCounted
 
 const BodyData := preload("body_data.gd")
 const Look := preload("look.gd")
+const HairMap := preload("hair_map.gd")
 const PATH := "res://data/hair.mwd"
 
 static var _head: Dictionary
@@ -25,7 +26,16 @@ static func styles() -> PackedStringArray:
 	return PackedStringArray(open().styles.keys())
 
 
-static func _block(r: Array) -> PackedByteArray:
+## The style of a person: drawn, or grown from the pictures of the person. Empty when the head is bald.
+static func style_of(r: RefCounted) -> Dictionary:
+	if r.hair.style == "photo":
+		return HairMap.open(r.photo.get("hair", {})).get("style", {})
+	return open().styles.get(r.hair.style, {})
+
+
+static func _block(r: Variant) -> PackedByteArray:
+	if r is PackedByteArray:
+		return r
 	if not _cache.has(r[0]):
 		var a := _start + int(r[0])
 		_cache[r[0]] = _file.slice(a, a + int(r[1])).decompress(int(r[2]), FileAccess.COMPRESSION_DEFLATE)
@@ -67,9 +77,10 @@ static func _look_up(l: Dictionary, p: Vector3) -> Vector3:
 ## Fig = figure.gd node. Returns arrays for one surface, or [] when the head is bald.
 static func strands(fig: Node3D, density := 1.0) -> Array:
 	var h: Dictionary = fig.recipe.hair
-	if not open().styles.has(h.style):
+	var st := style_of(fig.recipe)
+	if st.is_empty():
 		return []
-	var st: Dictionary = open().styles[h.style]
+	open()
 	var k0 := int(st.k)
 	# curls are drawn as round lines, not as kinks
 	var fine_steps := 2 if h.style in ["curls", "afro", "short_afro"] and density > 0.5 else 1
@@ -80,6 +91,7 @@ static func strands(fig: Node3D, density := 1.0) -> Array:
 	var root := _block(st.root)
 	var lock := _block(st.lock)
 	var bald := _block(st.bald)
+	var tint: PackedByteArray = st.get("tint", PackedByteArray())
 	var lat := _lattice(fig.points)
 	var b := BodyData.get_one()
 	var step: float = _head.step
@@ -131,7 +143,7 @@ static func strands(fig: Node3D, density := 1.0) -> Array:
 			var own := cut * lerpf(0.45, 1.0, near_edge) * (1.0 - 0.22 * fposmod(ic * 0.3819661, 1.0) * (1.0 if cp > 0 else 0.3))
 			var ri := root.decode_u16(i * 2)
 			# single thin hairs along the hairline
-			var fine := lerpf(0.42, 1.0, minf(stand[ri] / 200.0, 1.0)) * lerpf(0.45, 1.0, near_edge)
+			var fine := (lerpf(0.42, 1.0, minf(stand[ri] / 200.0, 1.0)) if tint.is_empty() else 1.0) * lerpf(0.45, 1.0, near_edge)
 			var fix: Vector3 = fpts[ri] - b.base[ri]
 			var e := i * k0 * 6
 			var p0 := Vector3(pos.decode_s16(e), pos.decode_s16(e + 2), pos.decode_s16(e + 4)) * step + org
@@ -160,7 +172,8 @@ static func strands(fig: Node3D, density := 1.0) -> Array:
 			for j in k:
 				var dir := (line[mini(j + 1, k - 1)] - line[maxi(j - 1, 0)]).normalized()
 				var s := j / float(k - 1)
-				var co := Color(minf(hei[i * k0 + mini(int(j * own / fine_steps), k0 - 1)] / 72.0, 1.0), rnd, lr, 1.0)
+				var jt := i * k0 + mini(int(j * own / fine_steps), k0 - 1)
+				var co := Color(minf(hei[jt] / 72.0, 1.0), rnd, lr, 1.0 if tint.is_empty() else tint[jt] / 255.0)
 				for side in 2:
 					v[o] = line[j]
 					nn[o] = dir
@@ -490,7 +503,7 @@ static func _beard(fig: Node3D) -> Array:
 
 ## Short hair for games: the skin below it several times over, a little higher each time, with a picture full of small dots.
 ## Colour alpha says how many hairs still reach that layer.
-const FUZZ := {buzz = 0.0042, crop = 0.0075, short_afro = 0.0095, side = 0.0045, back = 0.0045, messy = 0.006, curls = 0.007, afro = 0.008}
+const FUZZ := {photo = 0.0045, buzz = 0.0042, crop = 0.0075, short_afro = 0.0095, side = 0.0045, back = 0.0045, messy = 0.006, curls = 0.007, afro = 0.008}
 
 ## Frizzy hair is all layers up to its real height, locks would look like splinters.
 const FRIZZ := ["afro", "short_afro"]
@@ -571,9 +584,10 @@ static func fuzz(fig: Node3D, layers: int) -> Array:
 ## Broad cards for games.
 static func cards(fig: Node3D, share := 1.0, width := 0.0085) -> Array:
 	var h: Dictionary = fig.recipe.hair
-	if not open().styles.has(h.style) or not open().styles[h.style].has("cards"):
+	var st := style_of(fig.recipe)
+	if not st.has("cards"):
 		return []
-	var st: Dictionary = open().styles[h.style]
+	open()
 	var cd: Array = st.cards
 	var n := int(int(cd[0]) * clampf(share * minf(1.0, h.density * 1.15), 0.0, 1.0))
 	var k := int(cd[1])
@@ -597,7 +611,7 @@ static func cards(fig: Node3D, share := 1.0, width := 0.0085) -> Array:
 	var edge: float = 0.62 if h.style == "crop" else 0.3
 	for i in n:
 		var ri := root.decode_u16(i * 2)
-		if hold[ri] / 255.0 < recede or grown[ri] / 255.0 < edge:
+		if h.style != "photo" and (hold[ri] / 255.0 < recede or grown[ri] / 255.0 < edge):
 			continue
 		var e := i * k * 6
 		var p0 := Vector3(pos.decode_s16(e), pos.decode_s16(e + 2), pos.decode_s16(e + 4)) * step + org
@@ -655,6 +669,8 @@ static func cards(fig: Node3D, share := 1.0, width := 0.0085) -> Array:
 
 ## From 0 to 1, how far the hairline has moved: grown men lose the corners first.
 static func recession(r: RefCounted) -> float:
+	if r.hair.style == "photo" and r.hair.get("thin", 0.0) <= 0.0:
+		return 0.0      # the pictures say where the hair begins
 	return maxf(r.hair.get("thin", 0.0) * 0.8 + 0.2 if r.hair.get("thin", 0.0) > 0.0 else 0.0, r.sex * clampf((r.age - 15.0) / 14.0, 0.0, 1.0) * r.hair.get("corners", 0.15))
 
 

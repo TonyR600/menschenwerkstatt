@@ -39,7 +39,7 @@ func pieces() -> Array:
 	for i in m.clips.size():
 		var c: Dictionary = m.clips[i]
 		var layer: bool = c.get("part", "all") != "all"
-		o.append(["layers" if layer else "clips", Rect2(x_of(c.get("start", 0.0)), y.call(1 if layer else 0), Play.clip_length(c) * zoom, ROW - 4), "clips", i, Words.clip(c.clip) if not String(c.clip).begins_with("@") else "%s %s m/s" % [Words.clip(c.clip), String.num(c.get("speed", 1.35), 1)]])
+		o.append(["layers" if layer else "clips", Rect2(x_of(c.get("start", 0.0)), y.call(1 if layer else 0), Play.clip_length(c) * zoom, ROW - 4), "clips", i, Words.clip(c.clip) if c.clip != "@walk" else "%s %s m/s" % [Words.clip(c.clip), String.num(c.get("speed", 1.35), 1)]])
 	for i in m.moods.size():
 		o.append(["moods", Rect2(x_of(m.moods[i].start), y.call(2), m.moods[i].get("length", 3.0) * zoom, ROW - 4), "moods", i, Words.t(m.moods[i].get("mood", ""))])
 	for i in m.speech.size():

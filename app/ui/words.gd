@@ -55,6 +55,7 @@ const W := {
 	# motion
 	library = ["Bibliothek", "Library"], play_this = ["Abspielen", "Play"], append = ["Anhängen", "Append"], as_layer = ["Als Ebene", "As layer"], walker = ["Gang selbst gestalten", "Design a gait"], walker_add = ["Als Gang übernehmen", "Use this gait"],
 	idle = ["Stehen", "Standing"], talk = ["Reden und Gesten", "Talking, gestures"], walk = ["Gehen", "Walking"], run = ["Laufen", "Running"], sit = ["Sitzen", "Sitting"], ground = ["Am Boden", "On the ground"], fall = ["Fallen, Treffer", "Falling, hits"], grasp = ["Greifen, Arbeiten", "Grasping, working"], fight = ["Kampf", "Fighting"], other = ["Sonstiges", "Other"],
+	own_gait = ["passend zur Person", "suits the person"], energy = ["Lebhaftigkeit", "Energy"], take = ["Vorbild", "Speaker"], any_take = ["passt sich dem Text an", "fits the words"],
 	gait_set = ["Gangart", "Gait"], male = ["Mann", "Man"], female = ["Frau", "Woman"], box = ["mit Kiste", "carrying a box"], left = ["nach links", "to the left"], right = ["nach rechts", "to the right"], crouch = ["geduckt", "crouching"],
 	speed = ["Tempo (m/s)", "Speed (m/s)"], speed_to = ["Tempo am Ende", "Speed at the end"], turn = ["Kurve (°/s)", "Curve (°/s)"], arms_swing = ["Armschwung", "Arm swing"], stride = ["Schrittlänge", "Stride"], width = ["Spurbreite", "Step width"], lean = ["Vorlage (°)", "Lean (°)"], stoop = ["Rundrücken", "Stoop"], sway = ["Hüftschwung", "Sway"], bounce = ["Federn", "Bounce"], heavy = ["Schwere Last", "Heavy load"], limp = ["Hinken", "Limp"], head_down = ["Kopf gesenkt (°)", "Head down (°)"],
 	piece = ["Ausgewähltes Stück", "Selected piece"], nothing_selected = ["Unten in der Zeitleiste ein Stück anklicken", "Click a piece in the timeline below"], start = ["Beginn (s)", "Start (s)"], piece_length = ["Dauer (s)", "Length (s)"], from = ["Ab Stelle (s)", "From (s)"], rate = ["Geschwindigkeit", "Rate"], blend = ["Übergang (s)", "Blend (s)"], mirror = ["Gespiegelt", "Mirrored"], part = ["Wirkt auf", "Acts on"], weight_layer = ["Stärke", "Strength"], delete = ["Löschen", "Delete"],
@@ -104,12 +105,20 @@ const EXPRESSIONS := {
 	browDown = "Brauen runter", browInnerUp = "Brauen innen hoch", browOuterUp = "Brauen außen hoch", cheekPuff = "Wangen aufblasen", cheekRaiser = "Wangen anheben", cheekSquint = "Wangen hoch", eyeBlink = "Lid zu", eyeLookDown = "Lid: Blick runter", eyeLookIn = "Lid: Blick innen", eyeLookOut = "Lid: Blick außen", eyeLookUp = "Lid: Blick hoch", eyeSquint = "Augen zukneifen", eyeWide = "Augen aufreißen",
 	jawForward = "Kiefer vor", jawLeft = "Kiefer links", jawOpen = "Mund auf", jawRight = "Kiefer rechts", mouthClose = "Lippen schließen", mouthDimple = "Grübchen", mouthFrown = "Mundwinkel runter", mouthFunnel = "Lippen rund", mouthLeft = "Mund links", mouthLowerDown = "Unterlippe runter", mouthPress = "Lippen pressen", mouthPucker = "Kussmund", mouthRight = "Mund rechts", mouthRollLower = "Unterlippe einrollen", mouthRollUpper = "Oberlippe einrollen", mouthShrugLower = "Unterlippe hoch", mouthShrugUpper = "Oberlippe hoch", mouthSmile = "Lächeln", mouthStretch = "Mund breit", mouthUpperUp = "Oberlippe zeigen", noseSneer = "Nase rümpfen",
 }
+const PACES := {slow = ["langsam", "slow"], easy = ["gemütlich", "easy"], brisk = ["zügig", "brisk"]}
 const CLIPS := {
 	idle = "Stehen", idle_torch = "Stehen mit Lampe", crouch_idle = "Hocken", stand_up = "Aufstehen", pistol_idle = "Pistole bereit", sword_idle = "Schwert bereit", arms_folded = "Arme verschränkt", lean_rail = "Am Geländer lehnen", zombie_idle = "Zombie steht",
 	stand = "Stehen", sway = "Stehen, wiegt sich", look_around = "Umsehen", wait = "Warten", talk = "Reden", sit_talk = "Reden im Sitzen", phone = "Telefonieren", shake_head = "Kopfschütteln", nod = "Nicken", call_out = "Rufen", gestures = "Gesten",
+	stand2 = "Stehen 2", stand3 = "Stehen 3", breathe = "Ruhig atmen", look_around2 = "Umsehen 2", scratch_head = "Am Kopf kratzen", touch_face = "Ans Gesicht fassen", touch_hair = "Haare richten", stretch = "Arme strecken", roll_head = "Kopf kreisen",
+	talk2 = "Reden 2", talk3 = "Reden 3", talk4 = "Reden 4", talk5 = "Reden 5", talk_relaxed = "Reden, entspannt", talk_excited = "Reden, aufgeregt", talk_nervous = "Reden, nervös", talk_sad = "Reden, traurig", talk_angry = "Reden, wütend", speech = "Erzählen, frei",
+	listen = "Zuhören", listen2 = "Zuhören 2", listen_relaxed = "Zuhören, entspannt", agree = "Zustimmen", agree2 = "Zustimmen 2", disagree = "Ablehnen", disagree2 = "Ablehnen 2", shrug = "Schulterzucken", shrug2 = "Schulterzucken 2", think = "Nachdenken", laugh = "Laut lachen",
+	wave = "Winken", wave_high = "Winken mit hohem Arm", cheer = "Jubeln", clap = "Klatschen", present_left = "Nach links zeigen", present_right = "Nach rechts zeigen", moderate = "Moderieren", invite_sit = "Platz anbieten",
+	sit_relaxed = "Sitzen, entspannt", sit_wait = "Sitzen, wartet", sit_look_around = "Sitzen, sieht sich um", sit_shrug = "Sitzen, Schulterzucken", sit_think = "Sitzen, denkt nach",
+	turn_left_90 = "Links umdrehen, 90°", turn_right_90 = "Rechts umdrehen, 90°", turn_left_180 = "Links umdrehen, 180°", turn_right_180 = "Rechts umdrehen, 180°", turn_left_walk = "Links umdrehen, losgehen", turn_right_walk = "Rechts umdrehen, losgehen",
+	walk_curve_left = "Linkskurve gehen", walk_curve_right = "Rechtskurve gehen", walk_stand = "Losgehen und anhalten", run_fast = "Schnell laufen", start_sprint = "Lossprinten", stop_sprint = "Sprint stoppen",
 	walk = "Gehen", walk_easy = "Gehen, locker", walk_formal = "Gehen, förmlich", crouch_walk = "Geduckt gehen", walk_carry = "Gehen, trägt etwas", zombie_walk = "Zombie geht", walk_back = "Rückwärts gehen", step_left = "Schritt nach links", step_right = "Schritt nach rechts", start_walk = "Losgehen", stop_walk = "Anhalten", walk_turn_left = "Links abbiegen", walk_turn_right = "Rechts abbiegen", walk_turn_around = "Im Gehen umdrehen", walk_box = "Gehen mit Kiste", walk_to_run = "Vom Gehen ins Laufen",
 	jog = "Traben", sprint = "Sprinten", run = "Laufen", run_back = "Rückwärts laufen", skip = "Hopserlauf", run_stop = "Laufen und stoppen", start_run = "Loslaufen", stop_run = "Lauf stoppen", run_turn_left = "Laufen, links", run_turn_right = "Laufen, rechts", run_turn_around = "Laufen, umdrehen", run_jump = "Laufen und springen",
-	sit_down = "Hinsetzen", sit = "Sitzen", drive = "Fahren", kneel_work = "Kniend arbeiten", roll = "Rolle", get_up = "Aufrappeln", slide_start = "Rutschen, Anfang", slide = "Rutschen", slide_exit = "Rutschen, Ende", crouch = "In die Hocke", lie_down = "Hinlegen", rise = "Vom Boden aufstehen", crawl = "Kriechen", fall_dead = "Umfallen", hit_chest = "Treffer Brust", hit_head = "Treffer Kopf", knocked_back = "Zurückgeworfen",
+	sit_down = "Hinsetzen", sit_down2 = "Hinsetzen 2", sit = "Sitzen", drive = "Fahren", kneel_work = "Kniend arbeiten", roll = "Rolle", get_up = "Aufrappeln", slide_start = "Rutschen, Anfang", slide = "Rutschen", slide_exit = "Rutschen, Ende", crouch = "In die Hocke", lie_down = "Hinlegen", rise = "Vom Boden aufstehen", crawl = "Kriechen", fall_dead = "Umfallen", hit_chest = "Treffer Brust", hit_head = "Treffer Kopf", knocked_back = "Zurückgeworfen",
 	reach = "Greifen", pick_up_table = "Vom Tisch nehmen", push = "Schieben", eat = "Essen", open_chest = "Truhe öffnen", throw = "Werfen", harvest = "Ernten", plant = "Pflanzen", water_plants = "Gießen", chop = "Hacken", pick_up_box = "Kiste aufheben", lift_box = "Kiste heben",
 	pistol_aim = "Pistole zielen", pistol_aim_up = "Zielen, hoch", pistol_aim_down = "Zielen, tief", pistol_shoot = "Schießen", pistol_reload = "Nachladen", jab = "Schlag links", cross = "Schlag rechts", sword_swing = "Schwerthieb", hook = "Haken", zombie_scratch = "Zombie kratzt", ready = "Kampfbereit", kick_front = "Tritt vorn", kick_round = "Rundtritt", punch_jab = "Boxen links", punch_cross = "Boxen rechts", duck = "Ducken",
 	jump_start = "Absprung", jump_air = "In der Luft", jump_land = "Landung", dance = "Tanzen", swim = "Schwimmen", tread_water = "Wasser treten", climb_up = "Hochklettern", hop = "Hüpfen", swing_arms = "Arme schwingen", bow = "Verbeugen", victory = "Jubeln",
@@ -151,14 +160,26 @@ static func expression(n: String) -> String:
 
 static func clip(n: String) -> String:
 	if n.begins_with("@"):
+		if n == "@talk":
+			return "Reden, passt sich dem Text an" if lang == "de" else "Talking, fits the words"
+		if n == "@stand":
+			return "Stehen, wie es zur Person passt" if lang == "de" else "Standing in the person's own way"
+		if n == "@sit":
+			return "Sitzen, wie es zur Person passt" if lang == "de" else "Sitting in the person's own way"
 		return ("Gang" if lang == "de" else "Gait")
+	# name[_who][_pace]: who = m or w with a number for different people
 	var b := n
 	var tail := ""
-	for s: String in ["_w", "_m2", "_m"]:
-		if n.ends_with(s):
-			b = n.trim_suffix(s)
-			tail = {"_w": [" (Frau)", " (woman)"], "_m2": [" (Mann 2)", " (man 2)"], "_m": [" (Mann)", " (man)"]}[s][0 if lang == "de" else 1]
-			break
+	for k: String in PACES:
+		if b.ends_with("_" + k):
+			b = b.trim_suffix("_" + k)
+			tail = ", " + PACES[k][0 if lang == "de" else 1]
+	var at := b.rfind("_")
+	var who := b.substr(at + 1)
+	if at > 0 and who[0] in ["m", "w"] and (who.length() == 1 or who.substr(1).is_valid_int()):
+		b = b.left(at)
+		var word: String = [["Frau", "woman"], ["Mann", "man"]][1 if who[0] == "m" else 0][0 if lang == "de" else 1]
+		tail = " (%s%s%s)" % [word, " " + who.substr(1) if who.length() > 1 else "", tail]
 	return (CLIPS.get(b, b.capitalize()) if lang == "de" else b.capitalize()) + tail
 
 

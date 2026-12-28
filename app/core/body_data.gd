@@ -13,6 +13,8 @@ var base: PackedVector3Array
 var bones: PackedStringArray
 var bone_ids: PackedByteArray      ## 8 per point
 var bone_weights: PackedFloat32Array
+var part_ids: PackedByteArray      ## the same as the garments were cut with: tells arm from trunk
+var part_weights: PackedFloat32Array
 var surfaces: Array[Dictionary] = []   ## name, point, uv, lods
 var expressions: PackedStringArray
 var _calm: PackedFloat32Array    ## 0 where head and body meet, 1 three centimetres away: expressions must not open the seam
@@ -46,6 +48,15 @@ func load_file(path: String) -> void:
 	bone_weights.resize(count * 8)
 	for i in count * 8:
 		bone_weights[i] = w.decode_u16(i * 2) / 65535.0
+	part_ids = bone_ids
+	part_weights = bone_weights
+	if head.has("weights_mh"):
+		part_ids = _block(head.weights_mh[0])
+		w = _block(head.weights_mh[1])
+		part_weights = PackedFloat32Array()
+		part_weights.resize(count * 8)
+		for i in count * 8:
+			part_weights[i] = w.decode_u16(i * 2) / 65535.0
 	for s: Dictionary in head.surfaces:
 		var d := {name = s.name, point = _block(s.point).to_int32_array(), uv = _block(s.uv).to_vector2_array(), lods = []}
 		for l: Array in s.lods:

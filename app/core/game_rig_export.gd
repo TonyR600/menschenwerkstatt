@@ -23,7 +23,9 @@ static func _table() -> Dictionary:
 		var l := 14 + k * 4
 		var t := 22 + k
 		m[s + "Shoulder"] = [[a, 1.0]]
+		m[s + "ShoulderLow"] = [[a, 0.75], [a + 1, 0.25]]
 		m[s + "ShoulderHalf"] = [[a, 0.5], [a + 1, 0.5]]
+		m[s + "ShoulderTop"] = [[a, 0.25], [a + 1, 0.75]]
 		for q: String in ["UpperArm", "UpperArmRoll0", "UpperArmRoll1"]:
 			m[s + q] = [[a + 1, 1.0]]
 		m[s + "ElbowHalf"] = [[a + 1, 0.5], [a + 2, 0.5]]

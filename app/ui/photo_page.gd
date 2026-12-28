@@ -52,6 +52,8 @@ func photo(p: Control) -> void:
 	var o := [["bald", t("bald")]]
 	for s in Hair.styles():
 		o.append([s, t(s)])
+	if r.photo.has("hair"):
+		o.push_front(["photo", t("from_picture")])
 	p.add_child(Kit.choice(t("style"), o, func() -> Variant: return r.hair.style, func(v: Variant) -> void:
 		r.hair.style = v
 		desk.changed("shape")

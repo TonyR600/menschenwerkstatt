@@ -310,6 +310,23 @@ Daumen (Übersichtsarbeit): Sattelgelenk 49, Grundgelenk 61, Endgelenk 81.
 
 Der Mensch dreht sich also vor allem im Brustkorb und beugt sich in der Lende. Beim Kopfdrehen leisten allein die beiden obersten Halswirbel rund 36° je Seite. Werte je Wirbel stehen in der JSON-Datei.
 
+### 3.5 Was davon im Programm steckt
+
+| Regel | Wert | Quelle |
+|---|---|---|
+| Schulterhöhe | Oberkante auf 0,820 der Körperhöhe (M und F), Handgelenk 0,483 / 0,488, Hüfte 0,513 / 0,519 | ANSUR II, 4082 Männer und 1986 Frauen, selbst ausgewertet |
+| Schlüsselbein beim Armheben | 0,109° nach oben je Grad, dazu nach hinten beim Heben zur Seite und nach vorn beim Heben nach vorn | Robert-Lachaine u. a. 2013, dazu eigene Auswertung der Aufnahmen |
+| Schulterblatt beim Armheben | 0,337° Drehung je Grad | Robert-Lachaine u. a. 2013 |
+| Ellbogen und Knie | Scharniere. Was eine Aufnahme daneben zeigt, wird als Drehung des Oberarms oder Oberschenkels gelesen | Tabelle 3.1 |
+| Kniescheibe | schaut etwa 7° weiter nach innen als der Fuß | Startwert |
+| Rumpf | Drehen vor allem im Brustkorb, Lende höchstens 7° | Tabellen 3.1 und 3.4 |
+| Stand | Schwerpunkt 4 bis 6 cm vor den Knöcheln, Standbein fast gestreckt | [Di Giulio und Baltzopoulos 2019](https://doi.org/10.3389/fphys.2019.00625): 47 bis 58 mm |
+| Standbein | Wer das Gewicht auf einem Bein hat, steht auf dem gestreckten. Das Becken ist dort bis 22 mm höher | eigene Auswertung der besten Aufnahmen |
+| Erster Schritt | kürzer als die folgenden, das Becken sinkt höchstens 40 mm unter die Höhe im Stand | eigene Auswertung der Aufnahmen |
+| Schwerpunkt | Anteile der Körperteile: Rumpf 43,5 %, Kopf 6,9 %, je Oberschenkel 14,2 % und so weiter | de Leva 1996 |
+
+`pipeline/joint_check.py` misst alle Bewegungen an diesen Grenzen. Die Tests `hinges`, `shoulder_rhythm` und `standing_like_people` halten sie fest.
+
 ### Schluss für unser Programm
 
 - Grenzen als weiche Schranke bauen: Widerstand ab etwa 85 % des Werts, harte Grenze bei etwa 110 % (Startwert). Mittelwerte sind keine festen Anschläge.

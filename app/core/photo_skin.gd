@@ -5,6 +5,7 @@ extends Node
 const Fit := preload("photo_fit.gd")
 const Bake := preload("bake.gd")
 const Hair := preload("hair.gd")
+const HairMap := preload("hair_map.gd")
 const SIZE := 2048
 const INNER := [46, 276, 53, 283, 70, 63, 105, 66, 107, 336, 296, 334, 293, 300, 33, 133, 362, 263, 159, 145, 386, 374, 1, 2, 98, 327, 61, 291, 0, 17, 48, 278, 6]
 const LIDS := [33, 246, 161, 160, 159, 158, 157, 173, 133, 155, 154, 153, 145, 144, 163, 7, 263, 466, 388, 387, 386, 385, 384, 398, 362, 382, 381, 380, 374, 373, 390, 249]
@@ -95,6 +96,21 @@ func paint(o: Dictionary, views: Array, images: Array) -> void:
 	while not WorkerThreadPool.is_group_task_completed(t):
 		await get_tree().process_frame
 	WorkerThreadPool.wait_for_group_task_completion(t)
+	var th := Thread.new()
+	var cut := {}
+	th.start(func() -> Dictionary: return HairMap.read(o, views, images, got, cut))
+	while th.is_alive():
+		await get_tree().process_frame
+	o.recipe.photo.hair = th.wait_to_finish()
+	o.hair_read = cut
+	o.recipe.photo.cut = cut.get("style", "")
+	if o.recipe.photo.cut == "bald":
+		got[0].bald = true
+	if not o.recipe.photo.hair.is_empty():      # no hair painted on the skin: the hair grows there
+		var under := HairMap.ground(o.recipe.photo.hair, base.size(), true)
+		for g: Dictionary in got:
+			for i in n:
+				g.weight[i] *= 1.0 - under[surf.point[i]]
 	var target: Vector3 = _usual(got[0].tone)
 	var rim := _border()
 	var open := PackedFloat32Array()      # deep places are darker in every picture, and our light darkens them again
@@ -518,7 +534,7 @@ static func _one(o: Dictionary, v: Fit.View, im: Image, tri: PackedInt32Array, i
 	uv.resize(n)
 	for i in n:
 		uv[i] = pix[i] / v.size
-	return {uv = uv, weight = weight, shade = shade, tone = mean, bald = bald, hair = tuft, tufts = many, col = col, see = see, like = like}
+	return {uv = uv, weight = weight, shade = shade, tone = mean, bald = bald, bare = bare / seen if seen > 20.0 else 1.0, hair = tuft, tufts = many, col = col, see = see, like = like}
 
 
 ## Colours just above the head that are neither skin nor background: hair standing up. Empty if there is hardly any.
@@ -677,7 +693,13 @@ func _write(o: Dictionary, views: Array, images: Array, got: Array, target: Vect
 	if got[0].bald:
 		r.hair.style = "bald"
 	else:
-		if r.hair.style == "bald":
+		if not r.photo.hair.is_empty():
+			r.hair.style = "photo"
+			r.hair.length = 1.0
+			r.hair.density = 1.0
+		elif r.photo.cut != "":
+			r.hair.style = r.photo.cut
+		elif r.hair.style == "bald":
 			r.hair.style = "crop"
 		var most: Dictionary = got[0]      # the picture that shows most of the hair
 		for g: Dictionary in got:
@@ -686,8 +708,13 @@ func _write(o: Dictionary, views: Array, images: Array, got: Array, target: Vect
 		if most.hair != Vector3.ZERO:
 			var c: Vector3 = most.hair * target / most.tone
 			c *= 2.5 * pow(c.y, 0.117) * smoothstep(0.002, 0.008, c.y)      # hair shades itself: measured on six known colours
+			if r.hair.style == "photo":
+				c *= 1.12
 			r.hair.color = _hex(c.clamp(Vector3(0.004, 0.0035, 0.003), Vector3.ONE * 0.6))
 			r.hair.grey = 0.0
+	r.photo.erase("cut")
+	if r.photo.hair.is_empty():
+		r.photo.erase("hair")
 	r.hair.beard = ""
 	r.hair.lashes = minf(r.hair.lashes, lerpf(0.8, 0.45, r.sex))
 	r.hair.thin = 0.0

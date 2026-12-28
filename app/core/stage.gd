@@ -76,6 +76,7 @@ func set_mood(n: String) -> void:
 			sm.set_shader_parameter("grey", 1.0)
 			env.ambient_light_energy = 1.25
 			_sun(Vector3(-60, 30, 0), 0.7, Color(0.95, 0.97, 1.0))
+			lights[-1].light_angular_distance = 7.0      # clouds: no sharp shadows
 		"evening":
 			env.background_color = Color(0.03, 0.035, 0.05)
 			env.ambient_light_energy = 0.25

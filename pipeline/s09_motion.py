@@ -400,6 +400,7 @@ A_Y, T_Y = GPOS[IX["LeftFoot"]][1], GPOS[IX["LeftToes"]][1]
 
 def runs(m, least=3, gap=2):
     m = m.copy()
+    least, gap = least * (FPS // 30), gap * (FPS // 30)
     for val, l in ((False, gap), (True, least)):
         i = 0
         while i < len(m):
@@ -457,9 +458,22 @@ def unbias(r, b):
     return r
 
 
+def soft(x, k):
+    """Smoothing over about a sixth of a second at any frame rate (k: weights at 30 frames per second)."""
+    k = np.array(k, float)
+    m = max(1, FPS // 30)
+    if m > 1:
+        i = np.arange(-(len(k) // 2) * m, len(k) // 2 * m + 1) / m
+        k = np.interp(i, np.arange(len(k)) - len(k) // 2, k)
+    k /= k.sum()
+    h = len(k) // 2
+    p = np.concatenate([x[:1]] * h + [x] + [x[-1:]] * h)
+    return sum(k[j] * p[j:len(x) + j] for j in range(len(k)))
+
+
 def flatten(r, S, on):
     """A foot that carries weight lies flat: small tilts of foot and toes go, a real heel lift stays."""
-    w = np.convolve(np.r_[[on[0]] * 2, on, [on[-1]] * 2].astype(float), np.array([1, 2, 3, 2, 1]) / 9, "valid")
+    w = soft(on.astype(float), [1, 2, 3, 2, 1])
     for part, a0, a1 in (("Foot", 4, 20), ("Toes", 6, 30)):
         k = IX[S + part]
         g, _ = fk(r, np.zeros((len(r), 3)))
@@ -510,7 +524,7 @@ def feet(r, pos, vel=np.zeros(3), loop=False, ground=True):
                 lock[1] = y0
                 c = lock - q[a:b]
                 e = np.ones(b - a)
-                k = min(3, (b - a) // 2)
+                k = min(3 * (FPS // 30), (b - a) // 2)
                 if k and a > 0:
                     e[:k] = np.linspace(0.3, 1, k + 1)[:-1]
                 if k and b < n:
@@ -524,10 +538,8 @@ def feet(r, pos, vel=np.zeros(3), loop=False, ground=True):
             i = np.arange(n)
             c2 = np.stack([np.interp(i, full, cor[full, k]) for k in range(3)], 1)
             near = np.min(np.abs(i[:, None] - full[None]), 1)
-            cor = np.where(m[:, None], cor, c2 * np.exp(-(near / 4.0) ** 2)[:, None])
-            k = np.array([1, 2, 3, 2, 1]) / 9
-            cp = np.concatenate([cor[:1]] * 2 + [cor] + [cor[-1:]] * 2)
-            cor = sum(k[j] * cp[j:n + j] for j in range(5))
+            cor = np.where(m[:, None], cor, c2 * np.exp(-(near / FPS * 7.5) ** 2)[:, None])
+            cor = soft(cor, [1, 2, 3, 2, 1])
         a = p[:, IX[S + "Foot"]] + cor
         # the sole itself stands on the ground: turned foot and all, never below it
         y = a[:, 1] + sole(g, S)
@@ -537,13 +549,12 @@ def feet(r, pos, vel=np.zeros(3), loop=False, ground=True):
         if len(full):
             i = np.arange(n_)
             near = np.min(np.abs(i[:, None] - full[None]), 1)
-            c = np.where(on, c, np.interp(i, full, c[full]) * np.exp(-(near / 5.0) ** 2))
+            c = np.where(on, c, np.interp(i, full, c[full]) * np.exp(-(near / FPS * 6.0) ** 2))
             c = np.clip(c, -0.07, 0.07)
         else:
             c = np.zeros(n_)
         c += np.maximum(0, -(y + c))
-        k = np.array([1, 2, 1]) / 4
-        s_ = np.convolve(np.r_[c[:1], c, c[-1:]], k, "valid")
+        s_ = soft(c, [1, 2, 1])
         a[:, 1] += np.where(on, c, np.maximum(s_, -y))
         ank.append(a)
         con.append(np.clip(heel * 1 + toe * 2, 0, 3))
@@ -706,7 +717,8 @@ def close_loop(r, pos, k=12):
     return smooth_signs(R), X
 
 
-def main():
+def collect():
+    """Everything from Quaternius and ACCAD."""
     out = {}
     u1 = Ual(RAW + "/ual1/a.zip", "Animation Library[Standard]/Godot/AnimationLibrary_Godot_Standard.glb", True)
     u2 = Ual(RAW + "/ual2/a.zip", "Universal Animation Library 2 [Standard]/Unreal-Godot/UAL2_Standard.glb", False)
@@ -753,19 +765,53 @@ def main():
             out[name] = dict(r=r, pos=pos, ank=ank, con=con, vel=vel, loop=kind != "shot", src="ACCAD %s %s" % (who, src), lic="CC-BY-3.0")
             if note:
                 print(name, note)
+    return out
+
+
+def carried(con, loop, fps, ramp=0.1):
+    """Contact of a foot with how firmly it stands: 1 at the edges of a step, 255 a tenth of a second inside it."""
+    on = np.asarray(con) > 0
+    n = len(on)
+    o = np.zeros(on.shape, np.uint8)
+    for s in range(2):
+        q = np.concatenate([on[:-1, s]] * 3) if loop else np.pad(on[:, s], n, mode="edge")
+        t = np.arange(len(q))
+        off = np.flatnonzero(~q)
+        if len(off):
+            k = np.searchsorted(off, t)
+            d = np.minimum(t - np.concatenate([[-9999], off])[k], np.concatenate([off, [99999]])[k] - t) / (ramp * fps)
+        else:
+            d = np.full(len(q), 9.0)
+        d = np.clip(d, 0, 1)
+        m = n - 1 if loop else n
+        o[:, s] = np.where(q, np.maximum(np.round(255 * d * d * (3 - 2 * d)), 1), 0)[m:m + n]
+    return o
+
+
+def pack(out, gaits=None, alias=None):
+    """gaits: {name: {walk: clips by speed, run: clips by speed, ...}}"""
     w = Writer()
-    w.head.update(fps=FPS, bones=BONES, hip=HIP, ankle=A_Y, toe=T_Y)
+    w.head.update(fps=FPS, bones=BONES, hip=HIP, ankle=A_Y, toe=T_Y, ankle_z=float(GPOS[IX["LeftFoot"]][2]), ball=float(GPOS[IX["LeftToes"]][2]), heel=-0.052)
     clips = {}
     for n, c in out.items():
-        tag = next(t for t, keys in TAGS if any(k in n for k in keys))
-        q = np.round(smooth_signs(c["r"]) * 32767).astype("<i2")
+        tag = c.get("tag") or next(t for t, keys in TAGS if any(k in n for k in keys))
+        # turns in steps of 1/4096; every track on its own as differences, low bytes first, which packs four times better
+        q = np.round(smooth_signs(c["r"]) * 4096).astype("<i2").reshape(len(c["r"]), -1)
+        d = np.diff(q, axis=0, prepend=0 * q[:1]).astype("<i2").T.copy()
+        q_ = np.frombuffer(d.tobytes(), "u1").reshape(-1, 2).T
         clips[n] = {"frames": len(q), "loop": bool(c["loop"]), "speed": [round(float(x) / HIP, 4) for x in c["vel"]], "tag": tag, "source": c["src"], "licence": c["lic"],
-                    "rot": w.add(q), "hips": w.add((c["pos"] / HIP).astype("<f4")), "ankle": w.add((c["ank"] / HIP).astype("<f4")), "contact": w.add(c["con"].astype(np.uint8))}
+                    "turns": w.add(q_), "hips": w.add((c["pos"] / HIP).astype("<f4")), "ankle": w.add((c["ank"] / HIP).astype("<f4")), "contact": w.add(carried(c["con"], c["loop"], c.get("fps", FPS)))}
+        for k in ("fps", "strides", "strokes", "said", "high", "frozen", "away", "doubt", "again", "plain", "held"):
+            if k in c:
+                clips[n][k] = c[k]
     w.head["clips"] = clips
+    w.head["joint"] = [round(float(x), 5) for x in fk(REST[None], np.zeros((1, 3)))[1][0, IX["LeftUpperLeg"]]]      # hip joint, seen from the pelvis
+    w.head["gaits"] = gaits or {}
+    w.head["alias"] = alias or {}
     w.save(OUT + "/motion.mwd")
     np.savez(WORK + "/motion.npz", **{n + "__" + k: v for n, c in out.items() for k, v in c.items() if k in ("r", "pos", "ank", "con", "vel")})
-    print(len(clips), "clips", round(sum(c["frames"] for c in clips.values()) / FPS), "seconds")
+    print(len(clips), "clips", round(sum(c["frames"] / c.get("fps", FPS) for c in clips.values())), "seconds")
 
 
 if __name__ == "__main__":
-    main()
+    pack(collect())

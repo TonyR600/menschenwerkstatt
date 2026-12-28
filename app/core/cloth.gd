@@ -163,8 +163,8 @@ static func _trunk() -> PackedFloat32Array:
 			good[b.bones.find(n)] = true
 		for i in o.size():
 			for k in 8:
-				if good.has(b.bone_ids[i * 8 + k]):
-					o[i] += b.bone_weights[i * 8 + k]
+				if good.has(b.part_ids[i * 8 + k]):
+					o[i] += b.part_weights[i * 8 + k]
 			o[i] = smoothstep(0.45, 0.9, o[i])
 		for s: Dictionary in b.surfaces:
 			if s.name != "body":
@@ -537,7 +537,7 @@ static func _is_upper_arm(point: int) -> bool:
 		var b := BodyData.get_one()
 		_upper_arm.resize(b.base.size())
 		for i in _upper_arm.size():
-			var n: String = b.bones[b.bone_ids[i * 8]]
+			var n: String = b.bones[b.part_ids[i * 8]]
 			_upper_arm[i] = 1 if "UpperArm" in n or "ShoulderHalf" in n else 0
 	return _upper_arm[point] == 1
 
@@ -552,7 +552,7 @@ static func _is_trunk(point: int) -> bool:
 					arm[i] = true
 		_body_only.resize(b.base.size())
 		for i in _body_only.size():
-			_body_only[i] = 0 if arm.has(b.bone_ids[i * 8]) else 1
+			_body_only[i] = 0 if arm.has(b.part_ids[i * 8]) else 1
 	return _body_only[point] == 1
 
 
