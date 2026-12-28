@@ -1552,12 +1552,12 @@ func _hang(p: RefCounted, alive: float) -> void:
 		if hands.get(side.to_lower(), "") != "":
 			continue
 		var w := alive * walks * (1.0 - _up(p, k)) * (1.0 - maxf(maxf(p.touch[k], p.touch[2]), p.touch[3 + k])) * smoothstep(0.72, 0.9, p.hips.y)
-		if walks < 1.0:      # who runs opens the hands behind the body and closes them before it
+		if walks < 1.0:      # who runs loosens the hands a little behind the body and closes them before it
 			var arm: Vector3 = trunk * p.rot[Motion.bone(side + "Shoulder")] * p.rot[Motion.bone(side + "UpperArm")] * Vector3(0, 1, 0)
 			var s := clampf(rad_to_deg(atan2(arm.dot(front), -arm.y)) + 14.0, -34.0, 34.0) * alive * (1.0 - walks)
 			for f in 4:
-				Gait.turn(p, side + Hands.FINGERS[f] + "Proximal", Vector3(s * (0.34 + 0.05 * f), 0, 0))
-				Gait.turn(p, side + Hands.FINGERS[f] + "Intermediate", Vector3(s * (0.46 + 0.07 * f), 0, 0))
+				Gait.turn(p, side + Hands.FINGERS[f] + "Proximal", Vector3(s * (0.12 + 0.02 * f), 0, 0))
+				Gait.turn(p, side + Hands.FINGERS[f] + "Intermediate", Vector3(s * (0.16 + 0.03 * f), 0, 0))
 		if w <= 0.0:
 			continue
 		var i := Motion.bone(side + "UpperArm")
@@ -1583,13 +1583,15 @@ func _hang(p: RefCounted, alive: float) -> void:
 		var much := Vector2(palm.x, palm.z).length()
 		var turned := clampf(-0.42 - atan2(palm.dot(front), palm.dot(left) * -sg), -0.7, 0.0) * w * smoothstep(0.3, 0.7, much)
 		p.rot[hand] = (p.rot[hand] * Quaternion(Vector3.UP, -turned * sg * 0.9)).normalized()
-		# swinging to the front the fingers close a little, to the back they open, the little one the most
+		# nobody does anything with the fingers while the arms swing: they stay half closed the way they rest (24 to 32 degrees
+		# in the knuckles, 25 to 36 in the middle joints, more towards the little finger: Lee and Jung 2010), also behind the
+		# body, and only give a little with the swing
 		var loose := 11.0 * _trait(own, 38 + k) * w      # one keeps the hand open, another half closed
 		Gait.turn(p, side + "ThumbProximal", Vector3((loose * 0.6 + sin(_me + k) * 5.0) * w, 0, 0))
 		var swing := clampf(rad_to_deg(ahead), -22.0, 34.0) * w * smoothstep(0.3, 0.9, p.speed.length())
 		for f in 4:
-			Gait.turn(p, side + Hands.FINGERS[f] + "Proximal", Vector3(swing * (0.58 + 0.11 * f) + loose * (0.7 + 0.12 * f), 0, 0))
-			Gait.turn(p, side + Hands.FINGERS[f] + "Intermediate", Vector3(swing * (0.78 + 0.13 * f) + loose * (0.9 + 0.15 * f), 0, 0))
+			Gait.turn(p, side + Hands.FINGERS[f] + "Proximal", Vector3(swing * (0.09 + 0.02 * f) + loose * (0.7 + 0.12 * f), 0, 0))
+			Gait.turn(p, side + Hands.FINGERS[f] + "Intermediate", Vector3(swing * (0.12 + 0.03 * f) + loose * (0.9 + 0.15 * f), 0, 0))
 
 
 ## A beat: up a little before, down on the syllable, and slowly back.

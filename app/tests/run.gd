@@ -499,6 +499,82 @@ func test_standing_like_people() -> void:
 			check(high[20] > 0.770 and high[20] < 0.805, "%s: shoulders at %.3f of the height" % [n, high[20]])
 
 
+## How far a bone leans to the front (x) and to the side (y) against somebody standing straight, degrees.
+func _lean(s: Dictionary, bone: String) -> Vector2:
+	var hips: Quaternion = s.g[0]
+	var front := (hips * Vector3(0, 0, 1) * Vector3(1, 0, 1)).normalized()
+	var up: Vector3 = (s.g[Motion.bone(bone)] as Quaternion) * Quaternion(Rig.profile()[bone].global).inverse() * Vector3.UP
+	return Vector2(rad_to_deg(atan2(up.dot(front), up.y)), rad_to_deg(atan2(up.dot(Vector3.UP.cross(front)), up.y)))
+
+
+## Somebody waving moves the forearm: chest, pelvis and head hold still (measured: 2 degrees while the forearm swings by 40).
+func test_wave_body_still() -> void:
+	var f := person()
+	for n: String in ["wave_m", "wave_w"]:
+		var most := {}
+		var arm := []
+		var t := 0.0
+		while t < Motion.length(n) - 0.4:
+			var lo := {}
+			var hi := {}
+			var swing := Vector2(INF, -INF)
+			for i in 11:      # within one beat
+				var s := Motion.solve(Motion.sample(n, t + i * 0.04), f.fitted)
+				for b: String in ["Hips", "UpperChest", "Head"]:
+					var a := _lean(s, b)
+					lo[b] = (lo.get(b, a) as Vector2).min(a)
+					hi[b] = (hi.get(b, a) as Vector2).max(a)
+				var fore: Vector3 = s.x[Motion.bone("RightHand")] - s.x[Motion.bone("RightLowerArm")]
+				var a := rad_to_deg(atan2(-fore.x, fore.y))
+				swing = Vector2(minf(swing.x, a), maxf(swing.y, a))
+				if fore.normalized().y < 0.7:
+					swing = Vector2(-999, 999)
+			if swing.y - swing.x < 200.0:      # the hand is up all the time
+				arm.append(swing.y - swing.x)
+				for b: String in lo:
+					most[b] = maxf(most.get(b, 0.0), maxf(hi[b].x - lo[b].x, hi[b].y - lo[b].y))
+			t += 0.1
+		check(arm.size() > 5 and arm.max() > 24.0, "%s: the forearm swings by %.0f degrees" % [n, arm.max() if arm.size() else 0.0])
+		for b: String in most:
+			check(most[b] < 3.5, "%s: %s moves by %.1f degrees within a beat" % [n, b, most[b]])
+
+
+## Arms of someone walking: the elbow opens and closes and is never a stick, the fingers stay half closed also behind the body.
+func test_walking_arms() -> void:
+	var f := person()
+	for sex: float in [1.0, 0.0]:
+		var p: RefCounted = Play.of("@walk")
+		p.clips[0].length = 12.0
+		var elbow := {}
+		var finger := {}
+		for i in 80:
+			var s := Motion.solve(p.evaluate(2.0 + i * 0.03, f.fitted).pose, f.fitted)
+			for side: String in ["Left", "Right"]:
+				var x := func(b: String) -> Vector3: return s.x[Motion.bone(side + b)]
+				var a := rad_to_deg((x.call("LowerArm") - x.call("UpperArm")).angle_to(x.call("Hand") - x.call("LowerArm")))
+				var c := _joint(s, side + "MiddleIntermediate").x
+				elbow[side] = Vector2(minf((elbow.get(side, Vector2(a, a)) as Vector2).x, a), maxf((elbow.get(side, Vector2(a, a)) as Vector2).y, a))
+				finger[side] = Vector2(minf((finger.get(side, Vector2(c, c)) as Vector2).x, c), maxf((finger.get(side, Vector2(c, c)) as Vector2).y, c))
+		for side: String in elbow:
+			var e: Vector2 = elbow[side]
+			var g: Vector2 = finger[side]
+			check(e.x > 9.0 and e.y - e.x > 11.0 and e.y < 60.0, "walking, %s elbow bends %.0f to %.0f degrees" % [side, e.x, e.y])
+			check(g.x > 14.0 and g.y < 62.0 and g.y - g.x < 26.0, "walking, %s middle finger bent %.0f to %.0f degrees" % [side, g.x, g.y])
+
+
+## Whoever runs leans with the whole back: no hollow in the loins under ribs held upright.
+func test_running_back() -> void:
+	var f := person()
+	for n: String in ["jog_m", "jog_m2", "run_m", "run_m2", "run_fast_m", "sprint"]:
+		var loins := 0.0
+		var ribs := 0.0
+		for i in 40:
+			var s := Motion.solve(Motion.sample(n, Motion.length(n) * i / 40.0), f.fitted)
+			loins += _lean(s, "Spine").x / 40.0
+			ribs += _lean(s, "UpperChest").x / 40.0
+		check(ribs > loins and ribs - loins < 9.0 and ribs > 5.0 and ribs < 18.0, "%s: loins lean %.0f, ribs %.0f degrees" % [n, loins, ribs])
+
+
 func test_leg_key() -> void:
 	var f := person()
 	var p: RefCounted = Play.of("stand_m")

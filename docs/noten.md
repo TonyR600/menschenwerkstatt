@@ -48,20 +48,24 @@ Haare zählten nicht mit. Die Szenen blieben im Wesentlichen gleich. Vorher lag 
 | 17 | 7,9 / 7,9 | 8,2 / 7,9 | 7,5 / 7,5 | 7,2 / 7,3 | 7,5 / 7,8 | **7,6 / 7,7** |
 | 18 | 7,9 / 8,3 | 7,8 / 8,4 | 7,1 / 7,6 | 7,7 / 7,7 | 7,7 / 8,2 | **7,6 / 8,0** |
 | 19 | 7,8 / 8,2 | 7,8 / 8,2 | 7,5 / 7,9 | 7,6 / 8,2 | 7,6 / 8,0 | **7,7 / 8,1** |
+| 20 | 8,0 / 7,9 | 8,1 / 8,0 | 7,5 / 7,5 | 7,6 / 7,4 | 7,8 / 8,0 | **7,8 / 7,7** |
 
 Skala dieser Prüfungen: 7 = gutes modernes Spiel, 8 = Zwischenszenen und Fortbewegung im Spiel auf dem Stand großer Produktionen,
 9 = deren Filmszenen.
 
 **Auch hier ist das Ziel von 8,5 nicht erreicht.** Die Bewegung liegt bei rund 8 und bleibt dort: In den letzten vier Runden gab es Noten
 von 7,6 bis 8,1, im Mittel 7,8. Der gleiche Stand bekommt von zwei Prüfern bis zu einem halben Punkt Unterschied, einzelne Bereiche mehr.
-Gehen und Laufen sind am besten, Gesten beim Reden und das Drehen auf der Stelle am schwächsten. Die Prüfer sahen Bildfolgen, keinen
+Gehen und Laufen sind am besten, Gesten beim Reden und das Drehen auf der Stelle am schwächsten. Beide Prüfer der Runde 20 nennen außerdem,
+dass alle Figuren die gleiche Grundhaltung haben. Die Prüfer sahen Bildfolgen, keinen
 laufenden Film. Feines Zittern oder falsche Beschleunigung können ihnen entgangen sein.
 
 **Wie weit man diesen Noten trauen kann:** Ein Mensch sah nach Runde 17 im laufenden Film sofort, was keine Prüfung genannt hatte: Die
 Schultern hingen zu tief, hoben sich falsch mit dem Arm, und auch Oberkörper und Beine wirkten nicht echt. Danach wurden Schultergürtel, Ellbogen,
 Knie und Gleichgewicht nach der Anatomie neu gebaut (`docs/recherche/02_anatomie.md`, Abschnitt 3.5). Die Runden 18 und 19 zeigen den
-Stand danach. Nach Runde 19 kamen noch ein flacherer erster Schritt, ruhigere kleine Schritte im Stand und ein trägerer Oberkörper
-beim Reden dazu. Das ist nicht neu bewertet.
+Stand danach. Nach Runde 19 sah derselbe Mensch wieder drei Fehler, die keine Prüfung genannt hatte: Beim Winken schaukelte der ganze
+Körper, beim Gehen waren Arm und Hand steif, beim Laufen stand die Brust heraus. Alle drei sind nach Messwerten behoben (Abschnitte 3.6
+bis 3.8). Runde 20 zeigt den Stand danach, nur fanden beide Prüfer das Winken nun zu zaghaft. Seither schwingt der Unterarm so weit wie in
+der Aufnahme eines echten Menschen, 40 statt 30 Grad. Das ist nicht neu bewertet.
 
 ## Was das heißt
 

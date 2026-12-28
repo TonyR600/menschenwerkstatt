@@ -324,8 +324,58 @@ Der Mensch dreht sich also vor allem im Brustkorb und beugt sich in der Lende. B
 | Standbein | Wer das Gewicht auf einem Bein hat, steht auf dem gestreckten. Das Becken ist dort bis 22 mm höher | eigene Auswertung der besten Aufnahmen |
 | Erster Schritt | kürzer als die folgenden, das Becken sinkt höchstens 40 mm unter die Höhe im Stand | eigene Auswertung der Aufnahmen |
 | Schwerpunkt | Anteile der Körperteile: Rumpf 43,5 %, Kopf 6,9 %, je Oberschenkel 14,2 % und so weiter | de Leva 1996 |
+| Winken | Der Unterarm schwingt, der Rumpf hält still | Tabelle 3.6 |
+| Arm und Hand beim Gehen | Der Ellbogen öffnet und schließt sich, die Hand hängt locker nach, die Finger bleiben halb geschlossen | Tabelle 3.7 |
+| Rumpf beim Laufen | Der ganze Rücken neigt sich, die Lende macht kein Hohlkreuz | Tabelle 3.8 |
 
-`pipeline/joint_check.py` misst alle Bewegungen an diesen Grenzen. Die Tests `hinges`, `shoulder_rhythm` und `standing_like_people` halten sie fest.
+`pipeline/joint_check.py` misst alle Bewegungen an diesen Grenzen. Die Tests `hinges`, `shoulder_rhythm`, `standing_like_people`, `wave_body_still`, `walking_arms` und `running_back` halten sie fest.
+
+### 3.6 Winken
+
+Zum Winken gibt es kaum Messungen an Menschen. Die besten Zahlen kommen aus einer Aufnahme, die wir selbst ausgewertet haben (CMU 141_16, jemand grüßt im Vorbeigehen).
+
+| Größe | Wert | Quelle |
+|---|---|---|
+| Unterarm zur Seite | 40° von Ende zu Ende | eigene Auswertung |
+| Oberarm auf und ab | 10° | eigene Auswertung |
+| Brustkorb und Becken | je 2° oder weniger, obwohl die Person dabei geht | eigene Auswertung |
+| Tempo | 1,5 bis 3 Schläge je Sekunde | [Panteris u. a. 2020](https://arxiv.org/abs/2003.02348), 15 Vorführungen für einen Roboter |
+| Masse von Unterarm und Hand | rund 2,2 % des Körpers | de Leva 1996 |
+| Verschiebung des Schwerpunkts je Schlag | rund 1 mm | berechnet |
+
+**Folge:** Beim Heben des Arms lehnt sich der Körper einmal um 1 bis 2° dagegen und hält dann still. Vorher schwang der Rumpf bei jedem Schlag um mehrere Grad mit, der Kopf um 15°. Das war falsch. Jetzt schwingt der Unterarm um 38 bis 40° und der Oberarm um 8 bis 9°, also wie in der Aufnahme. Brustkorb und Becken bewegen sich dabei um weniger als 1°, denn hier steht die Person.
+
+### 3.7 Arm und Hand beim Gehen
+
+| Größe | Wert | Quelle |
+|---|---|---|
+| Schulter nach vorn / nach hinten | 16,7 ± 6,3° / 7,7 ± 4,2° bei 1,27 m/s | [Kahn u. a. 2019](https://doi.org/10.1186/s12984-019-0637-2), 36 Personen |
+| Ellbogen, Spanne je Doppelschritt | 28,1 ± 9,1° | Kahn u. a. 2019 |
+| | 29,7 ± 10,2° | [Kang u. a. 2023](https://doi.org/10.5397/cise.2023.00101) |
+| | 14,3 ± 6,7° bei 1,17 m/s | [Kim u. a. 2025](https://doi.org/10.3390/app15126593) |
+| Unterarm | 17,4 ± 13,7° einwärts gedreht, Spanne 12,9° | Kahn u. a. 2019 |
+| Handgelenk | 5,6 ± 6,4° gestreckt, Spanne 8,5 ± 3,2° | Kahn u. a. 2019 |
+| Finger in Ruhe, Grundgelenke | 22 bis 32° | [Lee und Jung 2010](https://doi.org/10.5143/JESK.2010.29.5.727), 40 Personen |
+| Finger in Ruhe, Mittelgelenke | 25 bis 36°, zum kleinen Finger hin mehr | Lee und Jung 2010 |
+| Finger in Ruhe, Endgelenke | 8 bis 12° | Lee und Jung 2010 |
+
+**Vorbehalt:** Die Finger wurden in drei Haltungen des Unterarms gemessen. Ob der Arm dabei hing, geht aus der Arbeit nicht sicher hervor. Der kurze Verzug der Hand (0,055 s) ist ein Startwert.
+
+**Folge:** Vorher öffnete sich die Hand hinter dem Körper ganz und stand flach da. Die Ellbogen bewegten sich um nur 6 bis 18°, das Handgelenk fast gar nicht.
+
+### 3.8 Rumpf beim Laufen
+
+| Größe | Wert | Quelle |
+|---|---|---|
+| Neigung des Rumpfs nach vorn | 7,3 ± 3,6° bei 3,4 m/s, frei gewählt | [Teng und Powers 2014](https://pubmed.ncbi.nlm.nih.gov/25155651/), 24 Personen, Zusammenfassung |
+| Dieselbe Neigung, absichtlich aufgerichtet | 4,0 ± 3,9° | Teng und Powers 2014, Zusammenfassung |
+| Unterschied zwischen Läufern | rund 20° | [Folland u. a. 2017](https://doi.org/10.1249/MSS.0000000000001245), 97 Personen |
+| Hohlkreuz | im Stehen am größten, beim Laufen kleiner, beim Gehen am kleinsten | [Levine u. a. 2007](https://pmc.ncbi.nlm.nih.gov/articles/PMC1896074), 20 Frauen |
+| Ellbogen | im Mittel 92° | [Yegian u. a. 2019](https://doi.org/10.1242/jeb.197228), 8 Personen |
+
+**Nicht gefunden:** gemessene Winkel zwischen Brustkorb und Becken beim Laufen.
+
+**Folge:** In allen sechs Laufaufnahmen lag die Neigung nur in der Lende (13 bis 18°), der Brustkorb stand mit 3 bis 7° fast senkrecht darüber. Das sah nach herausgestreckter Brust aus. Jetzt neigt sich der ganze Rücken gleichmäßig. Die Gesamtneigung und der Blick bleiben, wie sie waren.
 
 ### Schluss für unser Programm
 

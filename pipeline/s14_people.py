@@ -838,6 +838,109 @@ def drive_arms(r, more=1.58, front=-3.0, open_=10.0):
     return smooth_signs(r)
 
 
+def _pitch(G, name, front):
+    """How far a bone leans to the front against standing, degrees."""
+    v = qrot(qmul(G[:, IX[name]], np.broadcast_to(qinv(GREST[IX[name]]), (len(G), 4))), np.broadcast_to(E_(0, 1, 0), (len(G), 3)))
+    return np.degrees(np.arctan2((v * front).sum(1), v[:, 1]))
+
+
+def one_back(c, name="", round_=2.5, arms=6.0):
+    """Whoever runs leans as a whole, 7 degrees forwards (Teng and Powers 2014), and the back keeps the curves it has when
+    standing: no more hollow in the loins than there (Levine 2007). The marks of these runners put 13 to 18 degrees into the
+    loins and hold the ribs upright above them, which looks like a chest pushed out. Here the lean is shared by the
+    whole back, the ribs a little further than the loins; the base of the neck stays where it was, and so does the look."""
+    r, n, fps, loop = c["r"].copy(), len(c["r"]), c.get("fps", 30), bool(c["loop"])
+    G, X = M.fk(r, np.zeros((n, 3)))
+    front = qrot(yaw_of(qmul(G[:, 0], np.broadcast_to(qinv(GREST[0]), (n, 4)))), np.broadcast_to(E_(0, 0, 1), (n, 3)))
+    side = np.cross(np.broadcast_to(E_(0, 1, 0), (n, 3)), front)
+    tri = ("Spine", "Chest", "UpperChest")
+    slow = (lambda x: np.full(n, x[:-1].mean())) if loop else (lambda x: smooth(x[:, None], 0.8, fps)[:, 0])
+    p = {b: slow(_pitch(G, b, front)) for b in ("Hips",) + tri + ("Neck",)}
+    long = [np.linalg.norm(OFF[IX[b]]) for b in ("Chest", "UpperChest", "Neck")]      # what lies above the joint of each
+    lean = sum(p[b] * l for b, l in zip(tri, long)) / sum(long)
+    hollow = np.maximum(p["Spine"], p["Chest"]) - p["UpperChest"]
+    w = np.clip((hollow - 1.0) / 4.0, 0, 1)
+    w = w * w * (3 - 2 * w)
+    at = np.cumsum([0] + long[:-1]) + np.array(long) / 2      # height of the middle of each part
+    at = at - (at * long).sum() / sum(long)
+    at = at / (at[2] - at[0])
+    goal = {b: lean + round_ * 2 * k for b, k in zip(tri, at)}
+    goal["Hips"] = np.maximum(p["Hips"], np.minimum(0.75 * lean, p["Hips"] + 3.0))
+    goal["Neck"] = p["Neck"] + 0.55 * (goal["UpperChest"] - p["UpperChest"])
+    N = G.copy()
+    for b in goal:
+        N[:, IX[b]] = qmul(quat(side * np.radians((goal[b] - p[b]) * w)[:, None]), G[:, IX[b]])
+    for b in ("Hips",) + tri + ("Neck", "Head"):
+        j = IX[b]
+        r[:, j] = N[:, j] if j == 0 else qmul(qinv(N[:, PAR[j]]), N[:, j])
+    for S in ("Left", "Right"):      # the arms hang from the shoulder as before, and swing a little further to the front
+        j, s = IX[S + "UpperArm"], IX[S + "Shoulder"]
+        r[:, j] = qmul(qinv(qmul(N[:, IX["UpperChest"]], r[:, s])), qmul(quat(-side * np.radians(arms * w)[:, None]), G[:, j]))
+        j = IX[S + "UpperLeg"]
+        r[:, j] = qmul(qinv(r[:, 0]), G[:, j])
+    if w.max() > 0.05:
+        q = lambda P_, b: _pitch(P_, b, front)[:-1].mean()
+        G2 = M.fk(r, np.zeros((n, 3)))[0]
+        print("  %s back: pelvis %.0f loins %.0f chest %.0f ribs %.0f neck %.0f -> %.0f %.0f %.0f %.0f %.0f" % ((name,) + tuple(q(g, b) for g in (G, G2) for b in ("Hips",) + tri + ("Neck",))))
+    return dict(c, r=smooth_signs(r))
+
+
+def loose_arms(c, name="", elbow=35.0, late=0.055, least=14.0):
+    """The arm of someone walking is a chain of pendulums: the elbow opens by a good 25 degrees from front to back (28 +- 9 in
+    Kahn 2019, 30 +- 10 in Kang 2023, 14 +- 7 in Kim 2025), and the hand hangs loosely on the forearm and comes a moment later
+    (wrist: 8.5 degrees in a cycle). Of both hardly anything was left in the recordings, whose hands carried few marks. When and how unevenly an elbow
+    bends stays that of the person."""
+    r, n, fps = c["r"].copy(), len(c["r"]), c.get("fps", 30)
+    v = float(np.linalg.norm(c["vel"]))
+    ring = lambda x, s: np.fft.irfft(np.fft.rfft(x[:-1]) * np.exp(-0.5 * (2 * np.pi * np.fft.rfftfreq(n - 1, 1 / fps) * s) ** 2), n - 1)
+    close = lambda x: np.concatenate([x, x[:1]])
+    told = []
+    for S in ("Left", "Right"):
+        e = arm_angles(r, c["pos"], S)[1]
+        was = np.ptp(e)
+        want = max(was, 0.3 * was + 0.7 * elbow * float(np.clip(v / 1.3, 0.45, 1.3)))
+        k = min(want / max(was, 3.0), 3.0)
+        e2 = close(ring(e, 0.03))
+        mid = e2[:-1].mean()
+        to = mid + (e2 - mid) * k
+        to = to + max(least + 0.5 * np.ptp(to) + 0.5 - to[:-1].mean(), 0.0)      # never a stick, not even behind the body
+        to = least + np.log1p(np.exp((to - least) / 4.0)) * 4.0
+        j = IX[S + "LowerArm"]
+        x = np.radians(to - e)
+        r[:, j] = qmul(r[:, j], quat(np.stack([x, 0 * x, 0 * x], 1)))
+        # the middle of the swing of the hand stays where it was
+        a0, a1 = arm_angles(c["r"], c["pos"], S)[0][:-1].mean(), arm_angles(r, c["pos"], S)[0][:-1].mean()
+        r = swing(r, c["pos"], S, (a0 - a1) * 0.8)
+        told += [was, np.ptp(arm_angles(r, c["pos"], S)[1])]
+    r = trailing(dict(c, r=r), late)
+    print("  %s elbows open by %.0f and %.0f degrees, before %.0f and %.0f" % (name, told[1], told[3], told[0], told[2]))
+    return dict(c, r=smooth_signs(r))
+
+
+def trailing(c, late=0.055, most=9.0):
+    """The hand follows the forearm a moment later, about the axis both swing about."""
+    r, n, fps = c["r"].copy(), len(c["r"]), c.get("fps", 30)
+    G, X = M.fk(r, c["pos"])
+    front = qrot(yaw_of(qmul(G[:, 0], np.broadcast_to(qinv(GREST[0]), (n, 4)))), np.broadcast_to(E_(0, 0, 1), (n, 3)))
+    side = np.cross(np.broadcast_to(E_(0, 1, 0), (n, 3)), front)
+    for S in ("Left", "Right"):
+        f = X[:, IX[S + "Hand"]] - X[:, IX[S + "LowerArm"]]
+        a = np.degrees(np.unwrap(np.arctan2((f * front).sum(1), -f[:, 1])))      # to the front
+        t = np.arange(n)
+        if c["loop"]:
+            m = n - 1
+            before = np.interp((t - late * fps) % m, np.arange(m + 1), np.concatenate([a[:m], a[:1]]))
+            d = before - a
+            d = np.fft.irfft(np.fft.rfft(d[:m]) * np.exp(-0.5 * (2 * np.pi * np.fft.rfftfreq(m, 1 / fps) * 0.03) ** 2), m)
+            d = np.concatenate([d, d[:1]])
+        else:
+            d = smooth((np.interp(t - late * fps, t, a) - a)[:, None], 0.12, fps)[:, 0]
+        d = most * np.tanh(d / most)
+        j = IX[S + "Hand"]
+        r[:, j] = qmul(qinv(G[:, PAR[j]]), qmul(quat(-side * np.radians(d)[:, None]), G[:, j]))
+    return smooth_signs(r)
+
+
 def settle(r, fps):
     """A joint that jumps within one frame, while it moves calmly before and after, was solved the other way round there:
     the turn is spread over a sixth of a second."""
