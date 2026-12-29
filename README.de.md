@@ -10,7 +10,7 @@
 - **Menschen:** Alter, Geschlecht, Statur, Proportionen, Gesicht, Haut, Augen, Haare, Bart, Kleidung. Mit Reglern oder per Zufall, einzeln oder als Gruppe, in der keiner dem anderen gleicht.
 - **Köpfe aus Bildern:** Aus einem oder mehreren fotoähnlichen Bildern eines Gesichts, zum Beispiel erfundenen aus ChatGPT, werden Form, Haut und Frisur des Kopfes. [So geht es](docs/koepfe_aus_bildern.md)
 - **Mimik:** 55 Gesichtsformen, 17 Stimmungen, Lippenbewegung aus deutschem und englischem Text, Blinzeln, Blicke, Atmung.
-- **Bewegung:** 310 Clips, die meisten von echten Menschen aufgenommen, auch Reden mit allen Fingern. Jede Person geht, steht, sitzt und redet auf ihre eigene Art, vom Schlendern bis zum Laufen; Gesten fallen auf betonte Wörter. Dazu Ebenen für einzelne Körperteile, eigene Gelenkstellungen, Hände und Griffe. Füße bleiben stehen, wo sie auftreten.
+- **Bewegung:** 322 Clips, die meisten von echten Menschen aufgenommen, auch Reden mit allen Fingern. Jede Person geht, steht, wartet, sitzt und redet auf ihre eigene Art, vom Schlendern bis zum Laufen; Gesten fallen auf betonte Wörter. Dazu Ebenen für einzelne Körperteile, eigene Gelenkstellungen, Hände und Griffe. Füße bleiben stehen, wo sie auftreten.
 - **Ausgabe:** GLB, FBX, BVH und Godot-`.res`, mit bis zu vier Detailstufen, fertigen Bildern und Bewegungen.
 - **Stapelbetrieb** für alles, ohne störendes Fenster.
 

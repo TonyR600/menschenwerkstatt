@@ -415,6 +415,21 @@ Zum Winken gibt es kaum Messungen an Menschen. Die besten Zahlen kommen aus eine
 
 Beim Nachmessen fielen Fehler auf, die behoben sind: In drei Redeaufnahmen stand oder lag ein Fuß auf der Kante, weil der Sensor verrutscht war. Beim Losgehen und Anhalten drehte sich der Fuß erst nach dem Aufsetzen und rutschte dabei bis zu 3,6 cm, jetzt höchstens 1,5 cm. Beim Wechsel vom Anhalten ins Reden wurde ein Fuß manchmal über den Boden gezogen (bis zu 9 cm), jetzt macht er einen kleinen Schritt. Später kam ein vierter dazu, den keine Prüfung genannt hatte: Von 271 kleinen Schritten beim Reden und Warten schleiften 116 über den Boden. Jetzt hebt jeder Fuß dabei ein bis drei Zentimeter ab (Startwert nach Augenmaß).
 
+**Warten.** Wer wartet, steht nicht nur. Gemessen an sechs Aufnahmen der CMU-Sammlung (je 11 bis 51 s, die Leute sollten Warten vorspielen):
+
+| Aufnahme | Gewichtswechsel je Minute | Schritte je Minute |
+|---|---|---|
+| Auf den Bus warten (40_10, 40_11) | 45 und 47 | 43 und 47 |
+| Warten (137_28) | 35 | 43 |
+| Stehen (111_28, 113_21) | 11 und 26 | 4 und 0 |
+| Unsere Standclips bisher | 0 bis 21 | 0 bis 5 |
+
+Gezählt ist ein Wechsel, wenn das Becken um mehr als 18 % der Standbreite zur anderen Seite geht. Das ist strenger als „bleibend" bei Duarte und darum nicht mit den 199 s oben vergleichbar. Vorgespieltes Warten ist lebhafter als echtes. Darum laufen die Aufnahmen etwas langsamer, und dazwischen steht die Person ruhig. Wie oft Menschen an einer Haltestelle wirklich auf die Uhr sehen oder auf und ab gehen, habe ich in keiner Studie gefunden.
+
+**Folge:** `@wait` legt für jede Person eine eigene Reihe aus solchen Stücken an: Uhr, Ausschau, ein Schritt zur Seite, Hände in die Hüfte, ruhiges Stehen. Wie unruhig jemand ist, hängt von Person, Alter und `energy` ab.
+
+Das Auf-und-ab-Gehen der Aufnahmen ist weggelassen. Dort gingen die Leute in einer Studioecke mit gebeugten Knien, und bis zu 7 % der Zeit schwebten beide Sohlen über dem Boden (bis 5 cm). Zwei unabhängige Prüfer nannten das den schlimmsten Fehler. Außerdem hing der Rumpf in den Aufnahmen 40_10 und 40_11 im Mittel 4 bis 6° zur rechten Seite, vermutlich weil die Marker schief saßen. Das ist herausgedreht.
+
 ### 3.10 Hände, die gerade nichts tun
 
 | Größe | Wert | Quelle |

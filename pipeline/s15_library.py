@@ -1,5 +1,5 @@
 """Step 15: the library of motions from all sources.
-python s15_library.py base|walk0..3|run|rocket0..3|beat0..3|o3de     one part, kept in the work folder
+python s15_library.py base|walk0..3|run|wait|rocket0..3|beat0..3|o3de     one part, kept in the work folder
 python s15_library.py pack                                      app/data/motion.mwd
 """
 from common import *
@@ -25,6 +25,15 @@ WAYS = [("start_walk_m", "16_31", 0, None, "walk"), ("start_walk_m2", "16_32", 0
         ("walk_turn_left_m", "16_17", 0, None, "walk"), ("walk_turn_right_m", "16_19", 0, None, "walk"), ("walk_curve_left_m", "16_12", 0, None, "walk"), ("walk_curve_right_m", "16_14", 0, None, "walk"),
         ("start_run_m", "104_06", 0, None, "run"), ("stop_run_m", "104_09", 0, None, "run"), ("start_sprint_m", "104_53", 0, None, "run"), ("stop_sprint_m", "104_56", 0, None, "run"),
         ("run_turn_left_m", "16_41", 0, None, "run"), ("run_turn_right_m", "16_43", 0, None, "run"), ("walk_stand_m", "104_19", 0, None, "walk")]
+
+# ---- who waits. CMU: name, recording, from, to. They look out for the bus and at the watch, put the hands on the hips, fold the
+# arms, take a step. CARRIAGE: how far trunk and head are turned back and tipped to the left (marks sit differently on everybody)
+CARRIAGE = {"40_10": (11, -2, 4.5), "40_11": (12, -2, 4.5), "137_28": (4, -12), "111_28": (-5, -4), "113_21": (-3, -2)}
+WAITS = [("wait2_m", "40_10", 0.6, 4.9), ("wait3_m", "40_10", 18.7, 25.1), ("wait4_m", "40_10", 38.9, 44.1), ("wait5_m", "40_11", 0.6, 11.0),
+         ("wait6_m", "40_11", 20.2, 25.3), ("wait7_m", "40_11", 33.75, 38.0), ("wait8_m", "137_28", 0.4, 5.1), ("wait9_m", "137_28", 18.2, 23.55),
+         ("wait10_m", "137_28", 26.0, 30.9),
+         ("wait2_w", "111_28", 0.3, 9.8), ("wait3_w", "111_28", 8.6, 15.9), ("wait4_w", "113_21", 0.3, 11.2)]
+WAIT = {w[0] for w in WAITS}
 
 # recordings of the women that turn the head faster than anybody would who has a look around: stretched by so much
 LOOKS = ("look_around", "look_around2", "sit_look_around")
@@ -103,6 +112,44 @@ def runs():
     for n, rec, a, b, tag in WAYS:
         out[n] = dict(S.take(rec, a, b, lean=LEAN.get(rec.split("_")[0], (0, 0))), tag=tag)
     return out
+
+
+def waits():
+    """Pieces of the recordings of people who wait, in which they stand and take a step now and then. Where they pace up and down
+    they do so in a corner of the studio, with bent knees and hardly on the ground."""
+    M.FPS = 60
+    import s13_cmu as S
+    import s14_people as P
+    whole, out = {}, {}
+    for name, rec, a, b in WAITS:
+        if rec not in whole:
+            r, pos, _ = S.convert(rec, 9.0)
+            whole[rec] = M.straighten(S.flat_feet(r, pos), pos, "look")
+        r, pos = (x[int(a * M.FPS):int(b * M.FPS) + 1] for x in whole[rec])
+        r, pos = P.unhurried(S.poise(r, pos, *CARRIAGE[rec]), pos, M.FPS, 130.0)
+        r, pos, ank, con = S.plant(r, pos)
+        out[name] = no_flinging(dict(r=r, pos=pos, ank=ank, con=con, vel=np.zeros(3), loop=False, fps=M.FPS, src="CMU " + rec, lic="CMU", tag="idle"))
+        print("  %-9s %.1f s" % (name, (len(r) - 1) / M.FPS))
+    return out
+
+
+def no_flinging(c, top=230.0):
+    """They were asked to act it, and some drop an arm like a stone. Where an arm turns faster than somebody who merely waits
+    (degrees per second) its way is rounded off."""
+    import s14_people as P
+    r, fps = c["r"].copy(), c["fps"]
+    for S in ("Left", "Right"):
+        up, low = (M.IX[S + b] for b in ("UpperArm", "LowerArm"))
+        g = M.qmul(r[:, up], r[:, low])
+        v = np.append(np.degrees(2 * np.arccos(np.abs((g[1:] * g[:-1]).sum(1)).clip(0, 1))) * fps, 0.0)
+        w = P.smooth(P.smooth(np.clip(v / top - 0.6, 0, 1), 0.15, fps) > 0.02, 0.5, fps).clip(0, 1)[:, None]
+        for b in ("Shoulder", "UpperArm", "LowerArm", "Hand"):
+            q = M.smooth_signs(r[:, M.IX[S + b]][:, None])[:, 0]
+            s = P.smooth(q, 0.55, fps)
+            s = q * (1 - w) + s * w
+            r[:, M.IX[S + b]] = s / np.linalg.norm(s, axis=1, keepdims=True)
+    c["r"] = P.soft_hands(P.soft_wrists(M.smooth_signs(r), 14.0, 12.0), fps)      # nor do their hands stand off at the wrist
+    return c
 
 
 def rocket(k):
@@ -355,7 +402,7 @@ def pack():
     out = {}
     better = set(pickle.load(open(WORK + "/lib_o3de.pkl", "rb")))
     turns = {}
-    for p in ["base", "run", "o3de"] + ["%s%d" % (a, k) for a in ("walk", "rocket", "beat") for k in range(4)]:
+    for p in ["base", "run", "wait", "o3de"] + ["%s%d" % (a, k) for a in ("walk", "rocket", "beat") for k in range(4)]:
         new = pickle.load(open(WORK + "/lib_%s.pkl" % p, "rb"))
         out.update({k: c for k, c in new.items() if p == "o3de" or k not in better})
         turns.update({k: c for k, c in new.items() if p != "o3de" and k.startswith(("turn_left_90", "turn_right_90"))})
@@ -505,8 +552,10 @@ def pack():
             out[k] = P.carry(P.stand_firm(out[k]), c)
             if c["tag"] == "idle":
                 out[k] = P.within_reach(P.slow_shift(out[k]))
+        if k in WAIT:
+            out[k] = P.within_reach(P.stand_firm(P.soles_down(out[k], k)))
         if c.get("tag") in ("idle", "talk", "sit") and not k.startswith("clap"):
-            h = P.held(out[k])
+            h = P.held(out[k], k in WAIT)
             if h:
                 out[k]["held"] = h
                 print("  %s held" % k, h)
@@ -531,6 +580,8 @@ def pack():
                 c = P.no_lunge(c, k)
         elif k.startswith(("stop_", "stand_up")):
             c = P.ends_in_balance(c, k, first=False)
+        if k in WAIT:
+            c = P.on_the_ground(P.lift_feet(P.over_the_feet(c, k), k), k)
         if k.startswith(("sit_down", "stand_up")):      # the foot is set where it belongs with a small step, it does not slide there
             c = P.lift_feet(c, k)
         out[k] = P.human_joints(c, k)
@@ -555,8 +606,9 @@ def write_list():
         who[k] = who.get(k, 0) + 1
     o = ["# Bewegungen", "", "Diese Liste schreibt `pipeline/s15_library.py pack` aus `app/data/motion.mwd`: %d Clips, zusammen %d Minuten." % (len(clips), sum(c["frames"] / c.get("fps", head["fps"]) for c in clips.values()) / 60),
          "Was bei welcher Quelle zu nennen ist, steht in [SOURCES.md](../SOURCES.md).", "",
-         "`@walk`, `@talk`, `@stand` und `@sit` sind keine Clips, sondern eine Wahl: Der Mensch geht, redet, steht oder sitzt auf die eigene Art.",
+         "`@walk`, `@talk`, `@stand`, `@wait` und `@sit` sind keine Clips, sondern eine Wahl: Der Mensch geht, redet, steht, wartet oder sitzt auf die eigene Art.",
          "Bei `@stand` bleiben Fußstellung, tragendes Bein und Haltung einer Person in jeder Szene gleich. Manche falten dabei die Hände oder stützen eine auf die Hüfte.",
+         "Bei `@wait` schaut jemand auf die Uhr, hält Ausschau, stützt die Hände auf die Hüfte, macht einen Schritt und steht wieder still; `energy` sagt, wie ungeduldig (0 bis 1).",
          "`_m` und `_w` am Ende heißen: von einem Mann oder einer Frau aufgenommen. Beides passt auf jeden Körper.", "", "| Quelle | Lizenz | Clips |", "|---|---|---|"]
     o += ["| %s | %s | %d |" % (k[0], k[1], n) for k, n in sorted(who.items(), key=lambda q: -q[1])]
     for t, name in KIND.items():
@@ -577,7 +629,7 @@ if __name__ == "__main__":
     elif p == "list":
         write_list()
     else:
-        d = {"base": base, "run": runs, "o3de": o3de}.get(p) or (lambda: {"walk": walks, "rocket": rocket, "beat": beat}[p[:-1]](int(p[-1])))
+        d = {"base": base, "run": runs, "wait": waits, "o3de": o3de}.get(p) or (lambda: {"walk": walks, "rocket": rocket, "beat": beat}[p[:-1]](int(p[-1])))
         o = d()
         pickle.dump(o, open(WORK + "/lib_%s.pkl" % p, "wb"))
         print(p, len(o), "clips")

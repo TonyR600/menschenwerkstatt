@@ -238,8 +238,8 @@ def pitches(r, pos):
     return np.degrees(np.arctan2(d[:, 2], d[:, 1]).mean()) - 8.0, np.degrees(np.arcsin(h[:, 1]).mean())
 
 
-def poise(r, pos, trunk, head):
-    """Trunk turned back by so many degrees, head lifted by so many; the arms go along with the chest."""
+def poise(r, pos, trunk, head, left=0.0):
+    """Trunk turned back by so many degrees, head lifted by so many, trunk and head tipped to the left; the arms go along."""
     r = r.copy()
     g, _ = M.fk(r, pos)
     side = qrot(qmul(g[:, 0], np.broadcast_to(qinv(GREST[0]), (len(r), 4))), np.broadcast_to(E_(1, 0, 0), (len(r), 3)))
@@ -248,6 +248,12 @@ def poise(r, pos, trunk, head):
         g, _ = M.fk(r, pos)
         q = quat(side * -np.radians(w))
         r[:, i] = qmul(qinv(g[:, PAR[i]]), qmul(q, g[:, i]))
+    if left:
+        ahead = np.cross(side, np.broadcast_to(E_(0, 1, 0), side.shape))
+        for bone, w in (("Spine", 0.6), ("Chest", 0.4)):
+            i = IX[bone]
+            g, _ = M.fk(r, pos)
+            r[:, i] = qmul(qinv(g[:, PAR[i]]), qmul(quat(-ahead * np.radians(left * w)), g[:, i]))
     return r
 
 

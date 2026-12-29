@@ -2290,6 +2290,68 @@ def carry(c, was):
     return within_reach(dict(c, pos=pos))
 
 
+def over_the_feet(c, name=""):
+    """For somebody who stands now and then and takes steps in between: whenever both feet stand the centre of gravity comes to
+    4.5 cm in front of the ankles (they were recorded 7 to 13 cm in front, hanging in the knees) and between the feet, and the leg
+    that carries gets straighter. In between it goes over slowly."""
+    pos, ank, fps, n = c["pos"].copy(), c["ank"], c.get("fps", 30), len(c["pos"])
+    flat = lambda v: v * [1, 0, 1]
+    on = (c["con"].reshape(n, 2) > 0).all(1) & (np.linalg.norm(np.gradient(smooth(flat(pos), 0.2, fps), axis=0), axis=1) * fps < 0.25)
+    first = pos.copy()
+    for _ in range(2):
+        G, X = M.fk(c["r"], pos)
+        t = sum(qrot(qmul(G[:, IX[S + "Foot"]], np.broadcast_to(qinv(GREST[IX[S + "Foot"]]), (n, 4))), np.broadcast_to(E_(0, 0, 1), (n, 3))) for S in ("Left", "Right"))
+        t = smooth(flat(t), 0.5, fps)
+        t /= np.maximum(np.linalg.norm(t, axis=1, keepdims=True), 1e-9)
+        for s, S in enumerate(("Left", "Right")):
+            X[:, IX[S + "Foot"]] = ank[:, s]
+            X[:, IX[S + "LowerLeg"]] = (X[:, IX[S + "UpperLeg"]] + ank[:, s]) / 2
+        m = mass(X)[0]
+        e = flat(ank[:, 0] - ank[:, 1])
+        load = np.clip(0.5 + ((m - ank.mean(1)) * e).sum(1) / np.maximum((e ** 2).sum(1), 1e-4), 0.15, 0.85)[:, None]
+        d = ((m - ank[:, 0] * load - ank[:, 1] * (1 - load)) * t).sum(1) - 0.045
+        few = 0.02
+        off = (smooth((d * on)[:, None], 1.4, fps)[:, 0] + few * np.median(d[on])) / (smooth(on.astype(float)[:, None], 1.4, fps)[:, 0] + few)
+        off = smooth(off[:, None], 0.8, fps)[:, 0]
+        pos = pos - t * (off * 0.9)[:, None]
+        # nor does it hang outside the foot that carries: they leant so far that they would have fallen over
+        l = 0.5 + ((m - ank.mean(1)) * e).sum(1) / np.maximum((e ** 2).sum(1), 1e-4)
+        side = (0.5 + 0.43 * np.tanh((l - 0.5) / 0.45) - l) * on
+        side = np.clip(side, -0.5, 0.5)[:, None] * e
+        pos = pos + smooth(smooth(side, 0.7, fps) / (smooth(on.astype(float)[:, None], 0.7, fps) + 0.15), 0.3, fps)
+    X = M.fk(c["r"], pos)[1]
+    top = np.full(n, np.inf)
+    for s, S in enumerate(("Left", "Right")):
+        la, lb = np.linalg.norm(OFF[IX[S + "LowerLeg"]]), np.linalg.norm(OFF[IX[S + "Foot"]])
+        L = np.sqrt(la * la + lb * lb + 2 * la * lb * np.cos(np.radians(6.0)))
+        h = X[:, IX[S + "UpperLeg"]] - ank[:, s]
+        top = np.minimum(top, np.sqrt(np.maximum(L * L - (h[:, [0, 2]] ** 2).sum(1), 0.2)) - h[:, 1])
+    from scipy.ndimage import minimum_filter1d
+    pos[:, 1] += np.clip(smooth(minimum_filter1d(top, max(int(0.7 * fps), 3), mode="nearest")[:, None], 0.4, fps)[:, 0], 0, 0.06) * 0.9
+    way = pos - first
+    print("  %-18s over the feet: pelvis %.0f mm back, %.0f mm up" % (name, 1000 * np.median(-(way * t).sum(1)), 1000 * np.median(way[:, 1])))
+    c = within_reach(dict(c, pos=pos))
+    return dict(c, r=smooth_signs(legs_to(c["r"], c["pos"], ank)))
+
+
+def on_the_ground(c, name=""):
+    """Nobody who waits has both feet in the air: where the two soles are above the ground they go down until one of them stands."""
+    ank, n = c["ank"].copy(), len(c["r"])
+    G, _ = M.fk(c["r"], c["pos"])
+    low = np.zeros((n, 2))
+    for s, S in enumerate(("Left", "Right")):
+        j = IX[S + "Foot"]
+        sole = qmul(G[:, j], np.broadcast_to(qinv(GREST[j]), (n, 4)))
+        low[:, s] = np.minimum(*[(qrot(sole, np.broadcast_to(E_(0, -0.066, z), (n, 3))) + ank[:, s])[:, 1] for z in (0.143, -0.055)])
+    gap = np.maximum(low.min(1), 0)
+    if gap.max() < 0.003:
+        return c
+    down = np.maximum(smooth(gap[:, None], 0.10, c.get("fps", 30))[:, 0], gap)
+    ank[:, :, 1] -= np.minimum(down[:, None], np.maximum(low, 0))
+    print("  %-18s both feet were off the ground for %.0f %% of the time, up to %.1f cm" % (name, 100 * (gap > 0.004).mean(), 100 * gap.max()))
+    return dict(c, r=smooth_signs(legs_to(c["r"], c["pos"], ank)), ank=ank)
+
+
 def within_reach(c, most=0.994, sink=0.025):
     """A foot that comes down far away takes the pelvis along in time: no leg has to be longer than it is, and the pelvis does
     not drop at the last moment."""
@@ -2441,9 +2503,9 @@ def steady_trunk(c, keep=0.45, seconds=0.9):
     return dict(c, r=smooth_signs(r))
 
 
-def held(c):
+def held(c, near=False):
     """Times in which a hand is on the hip or the hands hold each other -> [[what, from, to]], what: hipL, hipR, clasp. On another
-    build they would hang in the air just beside it: the program lays them on."""
+    build they would hang in the air just beside it: the program lays them on. near: also hands that are only close to it."""
     from scipy.ndimage import uniform_filter1d
     r, pos, fps, n = c["r"], c["pos"], c.get("fps", 30), len(c["r"])
     G, X = M.fk(r, pos)
@@ -2455,6 +2517,8 @@ def held(c):
     for S, sg in (("Left", 1), ("Right", -1)):
         p, e = palm[S], at(S + "LowerArm")
         is_["hip" + S[0]] = (p[:, 0] * sg > 0.09) & (p[:, 0] * sg < 0.27) & (p[:, 1] > 0.02) & (p[:, 1] < 0.26) & (np.abs(p[:, 2]) < 0.17) & (e[:, 0] * sg > p[:, 0] * sg + 0.05) & (e[:, 1] < p[:, 1] + 0.30) & (e[:, 2] < p[:, 2] + 0.03) & (v[S] < 0.28)
+        if near:
+            is_["hip" + S[0]] |= (p[:, 0] * sg > 0.05) & (p[:, 0] * sg < 0.33) & (p[:, 1] > -0.02) & (p[:, 1] < 0.38) & (np.abs(p[:, 2]) < 0.22) & (e[:, 0] * sg > p[:, 0] * sg + 0.04) & (e[:, 0] * sg > 0.27) & (v[S] < 0.40)
     d = np.linalg.norm(palm["Left"] - palm["Right"], axis=1)
     m = (palm["Left"] + palm["Right"]) / 2
     is_["clasp"] = (d < 0.135) & (np.abs(np.gradient(smooth(d[:, None], 0.15, fps)[:, 0])) * fps < 0.22) & (m[:, 2] > 0.06) & (m[:, 1] < 0.42) & (np.abs(m[:, 0]) < 0.16)

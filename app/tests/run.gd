@@ -435,7 +435,7 @@ func _joint(s: Dictionary, bone: String) -> Vector3:
 ## Elbows and knees are hinges, a knee never opens to the front, the trunk turns no further than trunks do.
 func test_hinges() -> void:
 	var f := person()
-	for n: String in ["@walk", "@stand", "@talk", "run_m", "wave_m", "speech_w4", "speech_m8"]:
+	for n: String in ["@walk", "@stand", "@wait", "@talk", "run_m", "wave_m", "speech_w4", "speech_m8"]:
 		var p: RefCounted = Play.new()
 		p.clips = [{clip = n, start = 0.0, length = 9.0}]
 		var worst := {elbow = 0.0, knee = 0.0, open = 99.0}
@@ -703,6 +703,83 @@ func test_own_stance() -> void:
 	check(spread.call(wide) > 22.0, "distance of the feet differs by %.0f mm between people" % spread.call(wide))
 	check(spread.call(ahead) > 35.0 and ahead.min() < -25.0 and ahead.max() > 25.0, "one foot in front: %.0f to %.0f mm" % [ahead.min(), ahead.max()])
 	check(load.min() < 0.38 and load.max() > 0.62, "carrying leg: %.0f to %.0f %% on the left one" % [load.min() * 100.0, load.max() * 100.0])
+
+
+## Who waits is no post: the weight goes from leg to leg, the feet take steps and do not slide, hands and eyes find something to do.
+## Two who wait side by side do not do the same.
+func test_waiting() -> void:
+	var rows := {}
+	for n: int in [900, 903, 908, 909]:
+		var f: Node3D = Figure.new()
+		f.with_shapes = false
+		root.add_child(f)
+		f.build(People.random(n, {sex = float(n % 2)}))
+		var p: RefCounted = Play.of("@wait")
+		p.clips[0].length = 24.0
+		var toe: float = f.joints.LeftToes.z - f.joints.LeftFoot.z
+		var rest := Quaternion(Rig.profile()["LeftFoot"].global).inverse()
+		var from := [null, null]
+		var was := [true, true]
+		var far := 0.0
+		var steps := 0
+		var over := 0
+		var way := 0
+		var mark := 0.5
+		var away := 0.0
+		var floats := 0.0
+		for i in 23 * 12:
+			var e: Dictionary = p.evaluate(0.3 + i / 12.0, f.fitted)
+			var s := Motion.solve(e.pose, f.fitted)
+			var low := INF
+			for k in 2:
+				var foot := Motion.bone("LeftFoot" if k == 0 else "RightFoot")
+				for z: float in [toe, -0.04]:
+					low = minf(low, (s.x[foot] + s.g[foot] * rest * Vector3(0, -f.fitted.ankle[k], z)).y)
+				var x: Vector3 = e.root * (s.x[foot] + s.g[foot] * rest * Vector3(0, -f.fitted.ankle[k], toe * 0.5))      # the middle of the foot: it may turn a little under who steps
+				if e.pose.contact[k] < 0.95 or x.y > 0.007:
+					from[k] = null
+				elif from[k] == null:
+					from[k] = x
+				else:
+					far = maxf(far, Vector2(x.x - from[k].x, x.z - from[k].z).length())
+				steps += int(was[k] and e.pose.contact[k] <= 0.5)
+				was[k] = e.pose.contact[k] > 0.5
+			var right: Vector3 = s.x[Motion.bone("RightFoot")]
+			var side: Vector3 = (s.x[Motion.bone("LeftFoot")] - right) * Vector3(1, 0, 1)
+			var load: float = (s.x[0] - right).dot(side) / maxf(side.length_squared(), 0.0025)
+			if absf(load - mark) > 0.18 and int(signf(load - mark)) != way:      # over to the other leg
+				way = int(signf(load - mark))
+				over += 1
+				mark = load
+			elif way != 0:
+				mark = maxf(mark, load) if way > 0 else minf(mark, load)
+			away = maxf(away, Vector2((e.root * s.x[0]).x, (e.root * s.x[0]).z).length())
+			floats = maxf(floats, low)
+		rows[n] = p._main.map(func(c: Dictionary) -> String: return "%s %.1f %s" % [c.clip, c.get("from", 0.0), c.get("mirror", false)])
+		check(over >= 4 and steps >= 2, "person %d waits: weight goes over %d times, %d steps" % [n, over, steps])
+		check(far < 0.03, "person %d slides %.1f cm while waiting" % [n, far * 100.0])
+		check(away < 1.0, "person %d goes %.2f m away while waiting" % [n, away])
+		check(floats < 0.012, "person %d is %.1f cm above the ground while waiting" % [n, floats * 100.0])
+		f.free()
+	for a: int in rows:
+		for b: int in rows:
+			check(a >= b or rows[a] != rows[b], "persons %d and %d wait in the same way" % [a, b])
+	var busy := func(energy: float) -> float:      # how far pelvis and hands go in a minute
+		var p: RefCounted = Play.of("@wait")
+		p.clips[0].merge({length = 60.0, energy = energy}, true)
+		var old := []
+		var way := 0.0
+		for i in 240:
+			var e: Dictionary = p.evaluate(i / 4.0, person().fitted)
+			var s := Motion.solve(e.pose, person().fitted)
+			var x := ["Hips", "LeftHand", "RightHand"].map(func(n: String) -> Vector3: return e.root * s.x[Motion.bone(n)])
+			for k in old.size():
+				way += (x[k] as Vector3).distance_to(old[k])
+			old = x
+		return way
+	var most: float = busy.call(1.0)
+	var least: float = busy.call(0.0)
+	check(most > least * 1.3, "hands and pelvis of the restless one go %.1f m in a minute, of the patient one %.1f m" % [most, least])
 
 
 ## Hands folded in front stay together before a belly of any size and do not go into it.

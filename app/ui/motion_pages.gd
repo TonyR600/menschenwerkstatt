@@ -47,10 +47,10 @@ func _library(b: Control) -> void:
 	var fill := func(find := "") -> void:
 		list.clear()
 		names.clear()
-		var own: String = {talk = "@talk", idle = "@stand", sit = "@sit"}.get(tag, "")
-		if own != "" and find == "":
-			names.append(own)
-			list.add_item(Words.clip(own))
+		if find == "":
+			for own: String in {talk = ["@talk"], idle = ["@stand", "@wait"], sit = ["@sit"]}.get(tag, []):
+				names.append(own)
+				list.add_item(Words.clip(own))
 		for n: String in Motion.names("" if find != "" else tag):
 			var w := Words.clip(n)
 			if find == "" or w.containsn(find) or n.containsn(find):

@@ -1,10 +1,11 @@
 # Bewegungen
 
-Diese Liste schreibt `pipeline/s15_library.py pack` aus `app/data/motion.mwd`: 310 Clips, zusammen 72 Minuten.
+Diese Liste schreibt `pipeline/s15_library.py pack` aus `app/data/motion.mwd`: 322 Clips, zusammen 73 Minuten.
 Was bei welcher Quelle zu nennen ist, steht in [SOURCES.md](../SOURCES.md).
 
-`@walk`, `@talk`, `@stand` und `@sit` sind keine Clips, sondern eine Wahl: Der Mensch geht, redet, steht oder sitzt auf die eigene Art.
+`@walk`, `@talk`, `@stand`, `@wait` und `@sit` sind keine Clips, sondern eine Wahl: Der Mensch geht, redet, steht, wartet oder sitzt auf die eigene Art.
 Bei `@stand` bleiben Fußstellung, tragendes Bein und Haltung einer Person in jeder Szene gleich. Manche falten dabei die Hände oder stützen eine auf die Hüfte.
+Bei `@wait` schaut jemand auf die Uhr, hält Ausschau, stützt die Hände auf die Hüfte, macht einen Schritt und steht wieder still; `energy` sagt, wie ungeduldig (0 bis 1).
 `_m` und `_w` am Ende heißen: von einem Mann oder einer Frau aufgenommen. Beides passt auf jeden Körper.
 
 | Quelle | Lizenz | Clips |
@@ -13,8 +14,8 @@ Bei `@stand` bleiben Fußstellung, tragendes Bein und Haltung einer Person in je
 | Schreiber | CC-BY-4.0 | 56 |
 | Quaternius | CC0-1.0 | 49 |
 | ACCAD | CC-BY-3.0 | 37 |
+| CMU | CMU | 31 |
 | BEAT | Apache-2.0 | 27 |
-| CMU | CMU | 19 |
 | O3DE | Apache-2.0 or MIT | 11 |
 | Rocketbox | MIT, Apache-2.0 | 2 |
 | CMU | CMU, MIT | 2 |
@@ -51,6 +52,18 @@ Bei `@stand` bleiben Fußstellung, tragendes Bein und Haltung einer Person in je
 | `touch_face_w` | 5,6 s |  | Rocketbox f_idle_touch_face_01 | MIT |
 | `touch_hair_m` | 5,3 s |  | Rocketbox m_idle_touch_hair_01 | MIT |
 | `touch_hair_w` | 5,2 s |  | Rocketbox f_idle_touch_hair_01 | MIT |
+| `wait10_m` | 4,9 s |  | CMU 137_28 | CMU |
+| `wait2_m` | 4,9 s |  | CMU 40_10 | CMU |
+| `wait2_w` | 9,5 s |  | CMU 111_28 | CMU |
+| `wait3_m` | 7,0 s |  | CMU 40_10 | CMU |
+| `wait3_w` | 7,3 s |  | CMU 111_28 | CMU |
+| `wait4_m` | 5,8 s |  | CMU 40_10 | CMU |
+| `wait4_w` | 10,9 s |  | CMU 113_21 | CMU |
+| `wait5_m` | 11,9 s |  | CMU 40_11 | CMU |
+| `wait6_m` | 6,3 s |  | CMU 40_11 | CMU |
+| `wait7_m` | 5,1 s |  | CMU 40_11 | CMU |
+| `wait8_m` | 4,8 s |  | CMU 137_28 | CMU |
+| `wait9_m` | 5,6 s |  | CMU 137_28 | CMU |
 | `wait_m` | 46,5 s | ja | Rocketbox m_idle_waiting_01 | MIT |
 | `wait_w` | 47,0 s | ja | Rocketbox f_idle_waiting_01 | MIT |
 | `zombie_idle` | 1,4 s | ja | Quaternius UAL2 Zombie_Idle_Loop | CC0-1.0 |

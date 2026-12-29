@@ -164,6 +164,8 @@ static func clip(n: String) -> String:
 			return "Reden, passt sich dem Text an" if lang == "de" else "Talking, fits the words"
 		if n == "@stand":
 			return "Stehen, wie es zur Person passt" if lang == "de" else "Standing in the person's own way"
+		if n == "@wait":
+			return "Warten, wie es zur Person passt" if lang == "de" else "Waiting in the person's own way"
 		if n == "@sit":
 			return "Sitzen, wie es zur Person passt" if lang == "de" else "Sitting in the person's own way"
 		return ("Gang" if lang == "de" else "Gait")

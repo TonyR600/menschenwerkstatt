@@ -10,7 +10,7 @@
 - **People:** age, sex, build, proportions, face, skin, eyes, hair, beard, clothes. By slider or by chance, one or a whole crowd in which nobody looks like the next.
 - **Heads from pictures:** one or more photo-like pictures of a face, for example invented ones from ChatGPT, become shape, skin and hairstyle of the head. [How to](docs/koepfe_aus_bildern.md)
 - **Expression:** 55 face shapes, 17 moods, lip movement from text in English and German, blinking, glances, breathing.
-- **Motion:** 310 clips, most of them recorded from real people, talking with all fingers included. Everybody walks, stands, sits and talks in an own way, from strolling to running; gestures fall on stressed words. Layers for parts of the body, your own joint keys, hands and grips. Feet stay where they step.
+- **Motion:** 322 clips, most of them recorded from real people, talking with all fingers included. Everybody walks, stands, waits, sits and talks in an own way, from strolling to running; gestures fall on stressed words. Layers for parts of the body, your own joint keys, hands and grips. Feet stay where they step.
 - **Export:** GLB, FBX, BVH and Godot `.res`, with up to four detail levels, baked textures and motions.
 - **Batch mode** for everything, without a window in the way.
 

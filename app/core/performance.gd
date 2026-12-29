@@ -8,11 +8,12 @@ const Gait := preload("gait.gd")
 const Hands := preload("hands.gd")
 const Face := preload("face_motion.gd")
 const Talk := preload("talk.gd")
+const Waiting := preload("waiting.gd")
 
 var name := "Motion"
 ## {clip, start, length, from, rate, blend, mirror, part, weight}; clip "@walk" = gait with speed, speed_to, set, style, turn
 ## (set "own": the walk that suits the person); clip "@talk" = talking with the hands on the stressed words, with energy;
-## clips "@stand" and "@sit" = the way this person stands and sits
+## clips "@stand" and "@sit" = the way this person stands and sits; "@wait" = waiting, with energy (0 patient, 1 restless)
 var clips: Array = [{clip = "idle", start = 0.0, length = 4.0}]
 var keys := {}          ## bone -> [[t, x, y, z] degrees], added to the motion
 var hips_keys: Array = []   ## [[t, x, y, z] metres]
@@ -37,6 +38,8 @@ const PARTS := {
 }
 
 ## recorded ways into and out of walking and running: clip, from (seconds), to (left foot touches down, or standing still)
+const OWN_LENGTH := {"@talk": 10.0, "@wait": 20.0}      ## seconds, when nothing is said; the others 3
+const LOOSE := [[15.0, 21.0, 9.0], [20.0, 25.0, 11.0], [24.0, 28.0, 12.0], [26.0, 28.0, 12.0]]      ## how far the fingers of a hanging hand are bent at least
 const FLAT := 0.18      ## so long after it touched down a foot lies flat, seconds
 const JOINS := {
 	walk_start = ["start_walk_m", 0.2, 1.9], walk_start_w = ["start_walk_w", 0.62, 2.3], walk_stop = ["stop_walk_m", 0.6, 2.35],
@@ -113,7 +116,7 @@ static func load_file(path: String) -> RefCounted:
 static func of(clip: String) -> RefCounted:
 	var p: RefCounted = new()
 	p.name = clip
-	p.clips = [{clip = clip, start = 0.0, length = Motion.length(clip) if not clip.begins_with("@") else (10.0 if clip == "@talk" else 3.0)}]
+	p.clips = [{clip = clip, start = 0.0, length = Motion.length(clip) if not clip.begins_with("@") else OWN_LENGTH.get(clip, 3.0)}]
 	return p
 
 
@@ -135,7 +138,7 @@ func loops() -> bool:
 static func clip_length(c: Dictionary) -> float:
 	if c.has("length") and float(c.length) > 0.0:
 		return c.length
-	return Motion.length(c.clip) / maxf(c.get("rate", 1.0), 0.05) if not String(c.clip).begins_with("@") else (10.0 if c.clip == "@talk" else 3.0)
+	return Motion.length(c.clip) / maxf(c.get("rate", 1.0), 0.05) if not String(c.clip).begins_with("@") else float(OWN_LENGTH.get(c.clip, 3.0))
 
 
 func main_clips() -> Array:
@@ -179,6 +182,8 @@ func _prepare(m: Dictionary) -> void:
 	for c: Dictionary in _joined(main_clips().map(_own_way), m.hip):
 		if c.clip == "@talk":
 			_main.append_array(Talk.plan(_calmer(c), said, _who.male, own % 9973 + seed, _own_way({clip = "@stand"})))
+		elif c.clip == "@wait":
+			_main.append_array(Waiting.plan(c, _who.male, float(_who.get("age", 30.0)), own % 9973 + seed, _own_way({clip = "@stand"})))
 		else:
 			_main.append(c)
 	_live_on()
@@ -612,7 +617,9 @@ func _habit(p: RefCounted, c: Dictionary, t: float) -> void:
 	if u <= 0.0:
 		return
 	u = fposmod(u, on + off)
-	var w := func(late: float) -> float: return _ease((u - late) / 1.05) * (1.0 - _ease((u - on - late) / 1.0))
+	# they let go slowly and not both at once, and before something else begins, not in the middle of it
+	var ends := clip_length(c) - 0.9 if float(c.get("start", 0.0)) + clip_length(c) < length() - 0.2 else INF
+	var w := func(late: float, off_: float) -> float: return _ease((u - late) / 1.05) * (1.0 - _ease((u - on - late - off_) / 1.35)) * (1.0 - _ease((t - ends - late - off_) / 1.35))
 	var from := {clasp = ["stand3_m", 8.9, 10.2], hipL = ["listen2_m", 25.4, 27.2] if _who.male else ["stand2_w", 11.5, 14.0], hipR = ["listen2_m", 25.4, 27.2] if _who.male else ["stand2_w", 11.5, 14.0]}
 	var q: RefCounted
 	if what == "clasp":
@@ -632,9 +639,9 @@ func _habit(p: RefCounted, c: Dictionary, t: float) -> void:
 			if not b.begins_with(side) or b.contains("Leg") or b.contains("Foot") or b.contains("Toes") or b.contains("Eye"):
 				continue
 			# the elbow leads, the hand comes after it
-			var x: float = w.call(0.0 if b.contains("Arm") or b.contains("Shoulder") else 0.10)
+			var x: float = w.call(0.0 if b.contains("Arm") or b.contains("Shoulder") else 0.10, 0.22 if k == o % 2 else 0.0)
 			p.rot[i] = p.rot[i].slerp(q.rot[i], x).normalized()
-	var lies: float = smoothstep(0.75, 1.0, w.call(0.1))
+	var lies: float = smoothstep(0.75, 1.0, w.call(0.1, 0.0))
 	if what == "clasp":
 		p.touch[2] = maxf(p.touch[2], lies)
 	else:
@@ -728,7 +735,8 @@ func _plan_steps() -> void:
 		if i > 0 and not _planted(_main[i - 1]):
 			last = s
 		while true:
-			var t := maxf(last + 8.0 + 3.0 * _trait(h + 1, 40 + n), s + float(c.get("blend", 0.3)) + 1.0)
+			var often := Vector2(6.6, 1.8) if Motion.info(c.clip).get("tag", "") == "idle" else Vector2(8.0, 3.0)      # who has nothing to do moves sooner
+			var t := maxf(last + often.x + often.y * _trait(h + 1, 40 + n), s + float(c.get("blend", 0.3)) + 1.0)
 			var len := 0.42 + 0.05 * _trait(h + 1, 60 + n)
 			var hit := true
 			while hit:      # not while the recording moves a foot itself
@@ -1257,6 +1265,7 @@ func _stay(i: int, a: RefCounted, ra: Transform3D, b: RefCounted, r: Transform3D
 			var way := off[step] - move
 			if a.contact[step] < 0.5:      # in the air: it comes down there
 				up[step] = Vector2(0.0, maxf(bl * 0.7, 0.3))
+				own[step] = way.length() > 0.05      # and stays up on the way there
 				step = -1
 			elif up[step].x < 0.2 and way.length() > 0.03:      # the recording has it in the air already: it needs a step of its own
 				up[step] = Vector2(0.02, maxf(up[step].y, 0.02 + clampf(0.34 + way.length() * 0.5, 0.36, 0.5)))
@@ -1274,6 +1283,8 @@ func _stay(i: int, a: RefCounted, ra: Transform3D, b: RefCounted, r: Transform3D
 				step = -1
 			else:
 				var len := clampf(0.32 + way.length() * 0.5, 0.34, 0.5)
+				if bl > 0.75:      # there is time for it, unless the recording lifts the other foot
+					len = maxf(minf(clampf(0.42 + way.length() * 0.6, 0.46, 0.65), up[stay].x - 0.08), 0.30)
 				var from := minf(0.34, up[stay].x - len - 0.05)
 				up[step] = Vector2(maxf(from, 0.02), maxf(from, 0.02) + len)
 				own[step] = true
@@ -1322,11 +1333,11 @@ func evaluate(t: float, m: Dictionary) -> Dictionary:
 		if pose == null:
 			pose = e[0]
 			root = r
-			idle = 0.5 if c.has("warp") else 1.0
+			idle = _shifts(c)
 			continue
 		var bl := maxf(float(c.get("blend", 0.3)), 0.001)
 		var w := smoothstep(0.0, 1.0, clampf((t - s) / bl, 0.0, 1.0))
-		idle = lerpf(idle, 0.5 if c.has("warp") else 1.0, w)
+		idle = lerpf(idle, _shifts(c), w)
 		# the old pose seen from the new ground
 		var to_new := r.affine_inverse() * root
 		pose = _moved(pose, to_new)
@@ -1510,7 +1521,12 @@ static func _upright(top: RefCounted, base: RefCounted) -> void:
 
 
 static func _stands(c: Dictionary) -> bool:
-	return c.clip == "@talk" or c.get("still", false) or not String(c.clip).begins_with("@") and Motion.info(c.clip).get("tag", "") in ["idle", "talk"]
+	return c.clip in ["@talk", "@wait"] or c.get("still", false) or not String(c.clip).begins_with("@") and Motion.info(c.clip).get("tag", "") in ["idle", "talk"]
+
+
+## How much of the shifting of the weight is left to the program: who was recorded waiting does it all, who talked some of it.
+static func _shifts(c: Dictionary) -> float:
+	return 0.12 if c.get("waits", false) else 0.5 if c.has("warp") else 1.0
 
 
 ## Turn of a foot in space.
@@ -1779,6 +1795,12 @@ func _hang(p: RefCounted, alive: float) -> void:
 				Gait.turn(p, side + Hands.FINGERS[f] + "Intermediate", Vector3(s * (0.16 + 0.03 * f), 0, 0))
 		if w <= 0.0:
 			continue
+		for f in 4:      # the fingers of a hand that hangs are bent, more and more towards the little one
+			for j in 3:
+				var b: String = side + Hands.FINGERS[f] + ["Proximal", "Intermediate", "Distal"][j]
+				var bent: Quaternion = Quaternion(Motion.Rig.profile()[b].local).inverse() * p.rot[Motion.bone(b)]
+				var less: float = LOOSE[f][j] - wrapf(rad_to_deg(2.0 * atan2(bent.x, bent.w)), -180.0, 180.0)
+				Gait.turn(p, b, Vector3(minf(log(1.0 + exp(clampf(less, -60.0, 60.0) / 4.0)) * 4.0, 30.0) * w, 0, 0))
 		var i := Motion.bone(side + "UpperArm")
 		var g: Quaternion = trunk * p.rot[Motion.bone(side + "Shoulder")]
 		var q: Quaternion = g * p.rot[i]

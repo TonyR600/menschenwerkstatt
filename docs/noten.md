@@ -88,6 +88,18 @@ Beide Prüfer zogen in beiden Paaren das neue Winken vor, bei der Frau war sich 
 Zögern vor dem ersten Schlag, weniger Handdrehung beim Mann, ein Nachschwingen des Arms unten. Außerdem rutscht beim Hinsetzen kein Fuß mehr
 bis zu 11 cm über den Boden, er wird mit einem kleinen Schritt gesetzt.
 
+Zuletzt die Wartenden, wieder je zwei Filme desselben Menschen (14 s), zwei Prüfer, Reihenfolge vertauscht. Der erste Anlauf fiel durch: Beim Auf-und-ab-Gehen
+schwebten die Füße, und Hände in der Hüfte lagen nicht auf. Danach wurden die Aufnahmen neu geschnitten und zwei neue Prüfer gefragt.
+
+| Nur das Warten | alt | erster Anlauf | alt, neue Prüfer | zweiter Anlauf |
+|---|---|---|---|---|
+| Mann | 7,0 / 7,3 | 7,1 / 6,2 | 6,3 / 6,6 | 7,0 / 7,4 |
+| Frau | 7,5 / 7,6 | 6,0 / 5,3 | 6,5 / 6,9 | 7,0 / 7,1 |
+
+Beim zweiten Anlauf zogen beide Prüfer in beiden Paaren das neue Warten vor, beim Mann zu 75 % sicher, bei der Frau nur zu 60 und 62 %. Beide nannten
+denselben Fehler, einen Ausfallschritt nach dem Blick auf die Uhr. Er ist danach herausgeschnitten, das ist nicht neu bewertet. Offen bleibt: Gefaltete Hände
+gehen zu schnell und beide zugleich auf und zu, und das ruhige Stehen dazwischen wirkt zu gleichmäßig.
+
 ## Was das heißt
 
 **Das Ziel von 8,5 ist nicht erreicht.** Im Gesamtbild sind die Figuren für Nebenfiguren in mittlerer Entfernung brauchbar. Für lange Nahaufnahmen und
