@@ -524,7 +524,7 @@ func show_moment(perf: RefCounted, t: float) -> Dictionary:
 		Motion.reach(s, fitted, g.side, Transform3D(b, g.at), g.weight, g.euler != Vector3.ZERO)
 		e.pose.touch[2] *= 1.0 - float(g.weight)      # a hand that is wanted elsewhere lets go of the other one
 	Motion.to_lap(s, fitted)
-	Motion.keep_out(s, fitted)
+	Motion.keep_out(s, fitted, e.pose)
 	Motion.clasp(s, e.pose, fitted)
 	Motion.to_head(s, fitted)
 	Motion.write(skeleton, s, fitted, _helper_cache, e.root)

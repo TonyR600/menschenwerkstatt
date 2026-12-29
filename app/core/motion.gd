@@ -761,8 +761,9 @@ static func _above(s: Dictionary, m: Dictionary, p: Vector3, r: float) -> Array:
 	return o
 
 
-## Hands stay outside of thighs and trunk, whatever build the person has.
-static func keep_out(s: Dictionary, m: Dictionary) -> void:
+## Hands stay outside of thighs and trunk, whatever build the person has. p: hands that lie somewhere (rest) stay there when
+## the elbow has to make room.
+static func keep_out(s: Dictionary, m: Dictionary, p: Pose = null) -> void:
 	if not m.has("thigh"):
 		return
 	for side in 2:
@@ -776,7 +777,10 @@ static func keep_out(s: Dictionary, m: Dictionary) -> void:
 		var top: Vector3 = x[l[0]]
 		var out := _soft(_out_of(s, m, x[l[1]], 0.03 + SOFT))
 		if out.length() > 0.001:
+			var was := Transform3D(Basis(s.g[hand]), x[hand])
 			_swing(s, m, l[0], x[l[1]] - top, x[l[1]] + out - top)
+			if p != null and p.rest[side] != null:
+				reach(s, m, side, was, p.rest[side][1], true, false)
 			x = s.x
 			knuckle = x[_index[name + "MiddleProximal"]]
 			tip = x[_index[name + "MiddleDistal"]]
@@ -918,7 +922,7 @@ static func apply(sk: Skeleton3D, p: Pose, m: Dictionary, cache: Dictionary, roo
 		to_rest(s, p, m)
 		to_touch(s, p, m)
 		to_lap(s, m)
-		keep_out(s, m)
+		keep_out(s, m, p)
 		clasp(s, p, m)
 		to_head(s, m)
 	write(sk, s, m, cache, root)

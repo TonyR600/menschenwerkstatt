@@ -521,7 +521,7 @@ def pack():
         out["sit_talk_" + s] = dict(upper({**sit, **{k: sit[k][:n] for k in ("r", "pos", "ank", "con")}}, say["r"][a:a + n]), src="%s, %s" % (sit["src"], say["src"]), lic="MIT, Apache-2.0", tag="talk")
     for s, up, down, slow in (("m", (0.15, 0.8), (1.6, 2.4), 1.65), ("w", (0.6, 1.3), (2.0, 2.9), 1.55)):
         out["wave_high_" + s] = out["wave_" + s]
-        out["wave_" + s] = greeting(out["wave_" + s], up, down, slow=slow, sinks=1.12, stand=out["stand_" + s], tempo=dict(m=1.95, w=2.15)[s], way=WAVES[s])
+        out["wave_" + s] = greeting(out["wave_" + s], up, down, slow=slow, sinks=1.7, stand=out["stand_" + s], tempo=dict(m=1.95, w=2.15)[s], way=WAVES[s])
     for s in "mw":
         out["cheer_" + s] = out.pop("wave2_" + s)
     out["sit_down2_w"], out["sit_down_w"] = out["sit_down_w"], dict(out["sit_down_m"])
@@ -553,7 +553,7 @@ def pack():
             if c["tag"] == "idle":
                 out[k] = P.within_reach(P.slow_shift(out[k]))
         if k in WAIT:
-            out[k] = P.within_reach(P.stand_firm(P.soles_down(out[k], k)))
+            out[k] = P.lands(P.within_reach(P.stand_firm(P.toes_down(P.soles_down(out[k], k), k))), 0.70, 1.2, 0.45)      # nobody is in a hurry to put the arm down
         if c.get("tag") in ("idle", "talk", "sit") and not k.startswith("clap"):
             h = P.held(out[k], k in WAIT)
             if h:

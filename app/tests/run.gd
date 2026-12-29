@@ -796,19 +796,116 @@ func test_folded_hands() -> void:
 			p.clips[0].length = 7.0
 			p.evaluate(0.0, f.fitted)
 			p._stand.hands = "clasp"
+			p._plan_hands()
 			var far := 0.0
 			var deep := 0.0
 			for i in 12:
 				var pose: RefCounted = p.evaluate(0.5 + i * 0.3, f.fitted).pose
 				var s := Motion.solve(pose, f.fitted)
+				Motion.to_rest(s, pose, f.fitted)
 				Motion.to_touch(s, pose, f.fitted)
-				Motion.keep_out(s, f.fitted)
+				Motion.keep_out(s, f.fitted, pose)
 				Motion.clasp(s, pose, f.fitted)
 				far = maxf(far, Motion._palm(s, f.fitted, 0).distance_to(Motion._palm(s, f.fitted, 1)))
 				for side in 2:
 					deep = maxf(deep, Motion._out_of(s, f.fitted, Motion._palm(s, f.fitted, side), 0.02).length())
 			check(far < 0.075 and deep < 0.02, "folded hands %.0f mm apart, %.0f mm in the belly (weight %.1f)" % [far * 1000.0, deep * 1000.0, heavy])
 			f.free()
+
+
+## Hands find each other and part calmly, one after the other, and the hand that waves goes up straight from where it lay.
+func test_folding() -> void:
+	for n in 4:
+		var f := person_of(n)
+		var p: RefCounted = Play.new()
+		p.clips = [{clip = "@stand", start = 0.0, length = 24.0}]
+		p.life.glance = 0.0
+		p.evaluate(0.0, f.fitted)
+		p._stand.hands = "clasp"
+		p._plan_hands()
+		var folds: Dictionary = p._main[0].habits[1]
+		var most := 0.0
+		var pull := 0.0
+		var arrive := [INF, INF]
+		var leave := [INF, INF]
+		for part: Array in [[folds.on - 0.2, arrive], [p._main[0].habits[0].off[0] - 0.2, leave]]:
+			var old := [Vector3.ZERO, Vector3.ZERO]
+			var first := [Vector3.ZERO, Vector3.ZERO]
+			for i in 50:
+				var t: float = part[0] + i / 20.0
+				var s := hands_at(p, t, f)
+				for k in 2:
+					var x: Vector3 = s.x[f.fitted.arms[k][2]] - s.x[0]
+					if i == 0:
+						first[k] = x
+					else:
+						most = maxf(most, x.distance_to(old[k]) * 20.0)
+					if part[1][k] == INF and x.distance_to(first[k]) > 0.12:
+						part[1][k] = t
+					old[k] = x
+				pull = maxf(pull, s.pull)
+		check(most < 1.15 and pull < 0.015, "folding: %.2f m/s, at the end the hands are pulled %.0f mm" % [most, pull * 1000.0])
+		check(absf(arrive[0] - arrive[1]) > 0.12 and absf(leave[0] - leave[1]) > 0.12, "folding: one hand %.2f s before the other, parting %.2f s" % [absf(arrive[0] - arrive[1]), absf(leave[0] - leave[1])])
+		f.free()
+	var f := person_of(1)
+	var p: RefCounted = Play.new()
+	p.clips = [{clip = "@stand", start = 0.0, length = 6.0}, {clip = "wave_m", start = 6.0, length = 4.0, blend = 0.5}]
+	p.evaluate(0.0, f.fitted)
+	p._stand.hands = "clasp"
+	p._plan_hands()
+	var up: Array = p._main[1].takes[0].quick if p._main[1].has("takes") else [false, false]
+	check(up[0] != up[1], "one hand waves out of folded hands: %s" % [up])
+	var k := 0 if up[0] else 1
+	var low := INF
+	var from := 0.0
+	for i in 24:
+		var s := hands_at(p, 5.0 + i * 0.1, f)
+		var y: float = (s.x[f.fitted.arms[k][2]] - s.x[0]).y
+		from = y if i == 0 else from
+		low = minf(low, y)
+	check(from - low < 0.10, "the hand that waves drops by %.0f mm first" % ((from - low) * 1000.0))
+	f.free()
+
+
+func person_of(n: int) -> Node3D:
+	var f: Node3D = Figure.new()
+	f.with_shapes = false
+	root.add_child(f)
+	f.build(People.random(300 + n, {sex = float(n % 2)}))
+	return f
+
+
+## The hands as the figure shows them, and how far the last step pulled them together.
+func hands_at(p: RefCounted, t: float, f: Node3D) -> Dictionary:
+	var e: Dictionary = p.evaluate(t, f.fitted)
+	var s := Motion.solve(e.pose, f.fitted)
+	Motion.to_rest(s, e.pose, f.fitted)
+	Motion.to_touch(s, e.pose, f.fitted)
+	Motion.keep_out(s, f.fitted, e.pose)
+	var was := [Motion._palm(s, f.fitted, 0), Motion._palm(s, f.fitted, 1)]
+	Motion.clasp(s, e.pose, f.fitted)
+	s.pull = maxf(Motion._palm(s, f.fitted, 0).distance_to(was[0]), Motion._palm(s, f.fitted, 1).distance_to(was[1])) if e.pose.touch[2] > 0.99 else 0.0
+	return s
+
+
+## Somebody who stands is still for a while and stirs again: as in recordings, not wavering all the time.
+func test_stillness() -> void:
+	var still := 0
+	var all := 0
+	for n in 3:
+		var f := person_of(20 + n)
+		var p: RefCounted = Play.of("@stand")
+		p.clips[0].length = 16.0
+		p.life.glance = 0.4
+		var old := Vector3.INF
+		for i in 150:
+			var x: Vector3 = Motion.solve(p.evaluate(i / 10.0, f.fitted).pose, f.fitted).x[Motion.bone("Head")]
+			if old != Vector3.INF:
+				all += 1
+				still += int(x.distance_to(old) < 0.002)
+			old = x
+		f.free()
+	check(still > all * 0.15 and still < all * 0.7, "the head is still %.0f %% of the time" % (still * 100.0 / all))
 
 
 ## While one hand talks the other one joins in or rests: it does not wait half raised for nothing.
@@ -873,7 +970,7 @@ func test_letting_go() -> void:
 		var s := Motion.solve(e.pose, f.fitted)
 		Motion.to_rest(s, e.pose, f.fitted)
 		Motion.to_touch(s, e.pose, f.fitted)
-		Motion.keep_out(s, f.fitted)
+		Motion.keep_out(s, f.fitted, e.pose)
 		Motion.clasp(s, e.pose, f.fitted)
 		x.append(s.x[hand])
 	var most := 0.0
@@ -908,6 +1005,37 @@ func test_steps_are_lifted() -> void:
 				last = x
 				most = maxf(most, drag)
 		check(steps > 0 and most < 0.035, "%s: a foot slides %.1f cm in one of %d steps" % [n, most * 100.0, steps])
+
+
+## Whoever stands has the feet side by side or one before the other, never on one line, whatever came before; and a small step on
+## the spot is no marching: the ankle rises by a few centimetres.
+func test_feet_apart() -> void:
+	for n: int in [30, 60, 66, 35]:
+		var f: Node3D = Figure.new()
+		f.with_shapes = false
+		root.add_child(f)
+		f.build(People.random(n, {sex = float(n % 2), age_from = 25, age_to = 45}))
+		for kind: String in ["wave", "@wait"]:
+			var p := Play.new()
+			p.clips = [{clip = "@stand", start = 0.0, length = 6.0}, {clip = "wave_m" if n % 2 else "wave_w", start = 6.0}, {clip = "@stand", start = 10.0, length = 14.0}] if kind == "wave" else [{clip = "@wait", start = 0.0, length = 24.0}]
+			var narrow := 0
+			var all := 0
+			var low := INF
+			var high := 0.0
+			for i in 160:
+				var q: RefCounted = p.evaluate(i * 0.15, f.fitted).pose
+				var y: float = (Play._heading(Play._sole(q, 0)) + Play._heading(Play._sole(q, 1))) * 0.5
+				var apart: float = (Quaternion(Vector3.UP, -y) * ((q.ankle[0] as Vector3) - q.ankle[1])).x * f.fitted.hip
+				var up: float = maxf(q.ankle[0].y, q.ankle[1].y) * f.fitted.hip
+				low = minf(low, up)
+				high = maxf(high, up)
+				if up < 0.085 * f.fitted.hip:
+					all += 1
+					narrow += 1 if apart < 0.09 else 0
+			check(all > 60 and narrow < 0.05 * all, "person %d, %s: feet nearly on a line in %d of %d pictures" % [n, kind, narrow, all])
+			if kind == "wave":
+				check(high - low < 0.052 and high - low > 0.015, "person %d: a small step lifts the ankle by %.1f cm" % [n, (high - low) * 100.0])
+		f.free()
 
 
 func test_leg_key() -> void:

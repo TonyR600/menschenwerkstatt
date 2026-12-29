@@ -1636,9 +1636,9 @@ def again(c, near=0.62):
     return o
 
 
-def lands(c, most=1.45, much=1.0):
+def lands(c, most=1.45, much=1.0, least=0.9):
     """No arm drops like a stone: where a hand falls faster than most (metres a second) this arm alone takes longer, catches up
-    while it hangs, and swings past the place where it comes to rest."""
+    while it hangs, and swings past the place where it comes to rest. least: slower falls end without a swing."""
     r, pos, fps, n = smooth_signs(c["r"].copy()), c["pos"], c.get("fps", 30), len(c["r"])
     G, X = M.fk(r, pos)
     o = r.copy()
@@ -1676,7 +1676,7 @@ def lands(c, most=1.45, much=1.0):
             if w[i] < 0.45 <= w[i - 1] and up[i] < 0.15 and i - last > 0.6 * fps:
                 a = max(i - int(0.45 * fps), 0)
                 peak = w[a:i].max()
-                if peak > 0.9 and g[i, 1] < g[a, 1] - 0.10:
+                if peak > least and g[i, 1] < g[a, 1] - 0.10:
                     s = (np.arange(n) - i) / fps
                     way = -1.0 if ahead[a] > ahead[i] - 0.03 else 1.0      # on in the direction it came
                     swing_ += way * min(peak, 1.8) * 5.0 * np.where(s > 0, np.exp(-np.maximum(s, 0) / 0.42) * np.sin(np.maximum(s, 0) * 5.6), 0)
@@ -2901,6 +2901,47 @@ def legs_to(r, pos, ank):
         r[:, jl] = qmul(qinv(gu), gl)
         r[:, jf] = qmul(qinv(gl), G[:, jf])
     return r
+
+
+def toes_down(c, name=""):
+    """Nobody who waits stands on the heels with the toes in the air for long: it looks as if the foot carried nothing. The heel
+    stays where it is, the toes come down; for landing and lifting off it stays as recorded."""
+    r, ank, fps = c["r"].copy(), c["ank"].copy(), c.get("fps", 30)
+    n = len(r)
+    G, _ = M.fk(r, c["pos"])
+    axis = lambda *v: np.broadcast_to(E_(*v), (n, 3))
+    long_ = 0.0
+    for s, S in enumerate(("Left", "Right")):
+        j = IX[S + "Foot"]
+        sole = qmul(G[:, j], np.broadcast_to(qinv(GREST[j]), (n, 4)))
+        f = qrot(sole, axis(0, 0, 1))
+        up = np.arctan2(f[:, 1], np.linalg.norm(f[:, [0, 2]], axis=1))
+        on = (c["con"][:, s] > 0) & (up > np.radians(5.0))
+        i = 0
+        while i < n:      # what is over within a third of a second is a step
+            e = i
+            while e < n and on[e] == on[i]:
+                e += 1
+            if on[i] and (e - i) / fps < 0.30:
+                on[i:e] = False
+            elif on[i]:
+                long_ = max(long_, (e - i) / fps)
+            i = e
+        if not on.any():
+            continue
+        w = np.clip(smooth(on.astype(float)[:, None], 0.12, fps)[:, 0], 0, 1)
+        less = w * np.maximum(up - np.radians(3.0) * np.tanh(up / np.radians(3.0)), 0)
+        new = qmul(sole, quat(np.stack([less, 0 * less, 0 * less], 1)))
+        heel, ball = axis(0, -0.066, -0.055), axis(0, -0.066, 0.143)
+        low = lambda q: np.minimum(qrot(q, heel)[:, 1], qrot(q, ball)[:, 1])
+        ank[:, s] += (qrot(sole, heel) - qrot(new, heel)) * [1, 0, 1]
+        ank[:, s, 1] += low(sole) - low(new)
+        r[:, j] = qmul(qinv(G[:, PAR[j]]), qmul(new, np.broadcast_to(GREST[j], (n, 4))))
+    if long_ == 0.0:
+        return c
+    print("  %-18s toes down: they were in the air for up to %.1f s" % (name, long_))
+    r = smooth_signs(r)
+    return dict(c, r=smooth_signs(legs_to(r, c["pos"], ank)), ank=ank)
 
 
 def soles_down(c, name=""):

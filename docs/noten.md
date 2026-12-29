@@ -97,8 +97,28 @@ schwebten die Füße, und Hände in der Hüfte lagen nicht auf. Danach wurden di
 | Frau | 7,5 / 7,6 | 6,0 / 5,3 | 6,5 / 6,9 | 7,0 / 7,1 |
 
 Beim zweiten Anlauf zogen beide Prüfer in beiden Paaren das neue Warten vor, beim Mann zu 75 % sicher, bei der Frau nur zu 60 und 62 %. Beide nannten
-denselben Fehler, einen Ausfallschritt nach dem Blick auf die Uhr. Er ist danach herausgeschnitten, das ist nicht neu bewertet. Offen bleibt: Gefaltete Hände
-gehen zu schnell und beide zugleich auf und zu, und das ruhige Stehen dazwischen wirkt zu gleichmäßig.
+denselben Fehler, einen Ausfallschritt nach dem Blick auf die Uhr. Er ist danach herausgeschnitten, das ist nicht neu bewertet. Offen blieb: Gefaltete Hände
+gingen zu schnell und beide zugleich auf und zu, und das ruhige Stehen dazwischen wirkte zu gleichmäßig.
+
+Daran ging es als Nächstes: Eine Hand führt, die andere folgt. Wer winkt, hebt den Arm direkt aus den gefalteten Händen. Niemand steht mehr mit den
+Füßen auf einer Linie. Wieder je zwei Filme desselben Menschen (14 s, das Gehen 10 s), je zwei neue Prüfer pro Anlauf. Sie sahen Einzelbilder mit 15 Bildern
+je Sekunde, keinen laufenden Film. Beim ersten Anlauf kam die neue Fassung bei einem Prüfer immer als zweite, beim anderen immer als erste. Beim zweiten war die Reihenfolge
+gemischt und zwischen den Prüfern vertauscht.
+
+| Alt gegen neu | alt | erster Anlauf | alt, neue Prüfer | zweiter Anlauf |
+|---|---|---|---|---|
+| Mann winkt aus gefalteten Händen | 6,0 / 5,9 | 6,3 / 6,2 | 6,1 / 5,9 | 7,2 / 7,2 |
+| Frau steht, faltet und löst die Hände | 5,9 / 5,7 | 6,7 / 6,3 | 6,2 / 6,4 | 7,3 / 7,3 |
+| Mann steht, faltet und löst die Hände | 5,4 / 6,4 | 6,6 / 6,2 | 6,1 / 6,2 | 7,3 / 7,2 |
+| Frau wartet und sieht auf die Uhr | 6,1 / 6,0 | 6,8 / 6,4 | 5,9 / 6,3 | 6,8 / 7,0 |
+| Mann geht erst langsam, dann schneller | – | – | 7,3 / 7,0 | 7,1 / 6,7 |
+
+Beim zweiten Anlauf zogen beide Prüfer in allen vier Paaren ohne Gehen die neue Fassung vor, zu 70 bis 88 % sicher. Beim Gehen gefiel beiden der alte Armschwung
+etwas besser (60 und 62 %), obwohl der neue näher an den Messwerten für langsames Gehen lag. Er ist darum nur noch halb so stark gebremst.
+
+Danach folgten Änderungen, die nicht neu bewertet sind: der halbierte Armschwung, Fußspitzen, die beim Warten nicht mehr in der Luft stehen, ein tragender Fuß, der beim
+Übergang zwischen zwei Aufnahmen auf dem Boden bleibt, ein langsamer sinkender Arm nach dem Winken und etwas mehr Regung in den gefalteten Händen. Offen bleibt: Wer die Hände gefaltet hält, wirkt über Sekunden noch steif, die Schultern stehen dabei etwas
+hoch, und bei kleinen Schritten geht das Becken zu wenig mit.
 
 ## Was das heißt
 

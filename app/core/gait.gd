@@ -95,7 +95,7 @@ static func pose(u: float, phase: float, set_name := "male", style := {}) -> Ref
 	for e: Array in m.parts:
 		var c := Motion.clip(e[0])
 		var p := Motion.at_frame(c, Motion.phase_frame(c, ph))
-		_style(p, e[0], st)
+		_style(p, e[0], st, 0.55 * clampf(1.0 + (1.4 - u) * 1.8, 0.0, 1.7))
 		sum += e[1]
 		if out == null:
 			out = p
@@ -165,12 +165,14 @@ static func _flatter(p: RefCounted, i: int, much: float) -> void:
 	p.rot[f] = (up.inverse() * n).normalized()
 
 
-static func _style(p: RefCounted, name: String, st: Dictionary) -> void:
+## calm: whoever is recorded walking on a stage swings the arms further than people on the street. Measured there: the forearm
+## goes through 22 degrees at 0.7 m/s, 53 at 1.3 and 87 at 1.8 (Mainka 2023), the upper arm through 25 at 1.3 (Kahn 2019).
+static func _style(p: RefCounted, name: String, st: Dictionary, calm := 0.0) -> void:
 	var mean := mean_of(name)
 	for side: String in ["Left", "Right"]:
-		var k: float = st.arms * st[side.to_lower()]
-		if k != 1.0:
-			for b: String in ["UpperArm", "LowerArm", "Shoulder"]:
+		for b: String in ["UpperArm", "LowerArm", "Shoulder"]:
+			var k: float = st.arms * st[side.to_lower()] * (1.0 - (0.10 if b == "LowerArm" else 0.24) * calm)
+			if k != 1.0:
 				var i := Motion.bone(side + b)
 				p.rot[i] = _amplify(p.rot[i], mean.rot[i], k)
 	if st.sway != 1.0:

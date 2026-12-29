@@ -1,6 +1,6 @@
 # Bewegungen
 
-Diese Liste schreibt `pipeline/s15_library.py pack` aus `app/data/motion.mwd`: 322 Clips, zusammen 73 Minuten.
+Diese Liste schreibt `pipeline/s15_library.py pack` aus `app/data/motion.mwd`: 322 Clips, zusammen 74 Minuten.
 Was bei welcher Quelle zu nennen ist, steht in [SOURCES.md](../SOURCES.md).
 
 `@walk`, `@talk`, `@stand`, `@wait` und `@sit` sind keine Clips, sondern eine Wahl: Der Mensch geht, redet, steht, wartet oder sitzt auf die eigene Art.
@@ -160,8 +160,8 @@ Bei `@wait` schaut jemand auf die Uhr, hält Ausschau, stützt die Hände auf di
 | `think_w` | 9,5 s |  | Rocketbox f_gestic_thoughtful_01 | MIT |
 | `wave_high_m` | 2,9 s |  | Rocketbox m_wave_01 | MIT |
 | `wave_high_w` | 5,6 s |  | Rocketbox f_wave_01 | MIT |
-| `wave_m` | 4,3 s |  | CMU 141_16, Rocketbox m_wave_01 | CMU, MIT |
-| `wave_w` | 6,9 s |  | CMU 141_16, Rocketbox f_wave_01 | CMU, MIT |
+| `wave_m` | 4,8 s |  | CMU 141_16, Rocketbox m_wave_01 | CMU, MIT |
+| `wave_w` | 7,4 s |  | CMU 141_16, Rocketbox f_wave_01 | CMU, MIT |
 
 ## Sitzen
 

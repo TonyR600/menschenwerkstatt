@@ -40,7 +40,7 @@ static func plan(wait: Dictionary, male: bool, age: float, own: int, quiet: Dict
 		if rest or l.is_empty():
 			e = quiet.duplicate()
 			len = lerpf(8.0, 3.2, lively) * (0.7 + 0.6 * _luck(own, 20 + n))
-			e.from = _open(e.clip, float(e.get("from", 0.0)) + n * 2.3)
+			e.from = fposmod(float(e.get("from", 0.0)) + n * 2.3, Motion.length(e.clip))
 		else:
 			var best := ""
 			var worth := INF
@@ -61,8 +61,9 @@ static func plan(wait: Dictionary, male: bool, age: float, own: int, quiet: Dict
 			# they were asked to act it: most people do it more slowly
 			var rate := lerpf(0.86, 1.0, lively) - 0.08 * old
 			e = {clip = best, from = 0.0, rate = rate, mirror = turned, waits = true}
-			len = (Motion.length(best) - TAIL) / rate
-			var end := Motion.sample(best, Motion.length(best) - TAIL)
+			var till := _end(best)
+			len = till / rate
+			var end := Motion.sample(best, till)
 			stops = minf(end.contact[0], end.contact[1]) > 0.5
 		if to - now - len < 2.4 and (rest or to - now < len):      # no short piece at the end
 			len = to - now
@@ -74,13 +75,19 @@ static func plan(wait: Dictionary, male: bool, age: float, own: int, quiet: Dict
 	return out
 
 
-## A time in quiet standing at which the hands are not in each other: they would have to get there in no time.
-static func _open(clip: String, at: float) -> float:
-	at = fposmod(at, Motion.length(clip))
-	for h: Array in Motion.info(clip).get("held", []):
-		if at > float(h[1]) - 1.5 and at < float(h[2]) + 0.4:
-			at = fposmod(float(h[2]) + 0.4, Motion.length(clip))
-	return at
+## When a piece is left: not while a foot is just coming up, that step would begin and be begun anew.
+static func _end(clip: String) -> float:
+	var end := Motion.length(clip) - TAIL
+	var low := [INF, INF]
+	for i in 40:
+		var p := Motion.sample(clip, end * i / 39.0)
+		for k in 2:
+			low[k] = minf(low[k], p.ankle[k].y)
+	for i in 14:
+		var p := Motion.sample(clip, end - i * 0.06)
+		if p.ankle[0].y < low[0] + 0.006 and p.ankle[1].y < low[1] + 0.006:
+			return end - i * 0.06
+	return end
 
 
 ## How far a piece leads away from where it began, in hip heights.

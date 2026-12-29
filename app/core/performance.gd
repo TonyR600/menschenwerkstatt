@@ -64,7 +64,7 @@ var _me := 1.0         ## a number of this person: nobody wavers in step with so
 var _pace := 1.0       ## how quickly this person's habits come and go
 var _body := {}        ## measures of the figure
 var _stand := {}       ## how this person stands when nobody asks, see _manner
-var _folded: RefCounted = null      ## the arms when the hands are folded
+var _folded := {}      ## the arms when the hands are folded, see _fold
 static var _still := {}   ## where the hips of a recording are on average
 var _places := {}      ## where on the hip the hands of a recording lie on this body
 var _room := {}        ## how far the arms are held off the body, for every way of walking
@@ -175,7 +175,7 @@ func _prepare(m: Dictionary) -> void:
 	_pace = 1.0 + 0.26 * _trait(own, 9)
 	_aged = _age_style()
 	_stand = _manner()
-	_folded = null
+	_folded = {}
 	var said := speech.map(func(s: Dictionary) -> Dictionary:
 		var x := _said(s)
 		return {start = float(s.get("start", 0.0)), length = x.length, stress = x.stress})
@@ -187,6 +187,7 @@ func _prepare(m: Dictionary) -> void:
 		else:
 			_main.append(c)
 	_live_on()
+	_plan_hands()
 	_arrive()
 	for i in range(1, _main.size()):      # who sat down keeps the feet where they are
 		var c: Dictionary = _main[i]
@@ -430,7 +431,7 @@ func _entry(c: Dictionary, t: float, hip: float) -> Array:
 		for k in 2:      # no swing of an arm is like the one before
 			var o := t * _pace + _me * 2.9 + k * 7.7
 			var side := "left" if k == 0 else "right"
-			g.style[side] = float(g.style.get(side, 1.0)) + (0.15 * sin(o * (0.71 + 0.11 * k)) + 0.10 * sin(o * 1.63 + 1.0)) * ends * (1.7 if float(g.u) > 2.4 else 1.0)
+			g.style[side] = float(g.style.get(side, 1.0)) + (0.11 * sin(o * (0.71 + 0.11 * k)) + 0.07 * sin(o * 1.63 + 1.0)) * ends * (2.3 if float(g.u) > 2.4 else 1.0)
 		p = Gait.pose(g.u, g.phase, g.set, g.style)
 		var alive: float = clampf(float(life.get("breath", 0.5)) * 2.0, 0.0, 1.0) * walks
 		if alive > 0.0:
@@ -445,6 +446,13 @@ func _entry(c: Dictionary, t: float, hip: float) -> Array:
 	else:
 		var tt := _time(c, t)
 		p = Motion.sample(c.clip, tt)
+		if c.get("own", false):      # hands that somebody folded in passing: everybody does it in an own way and time, see _habit
+			var at := fposmod(tt, Motion.length(c.clip))
+			for h: Array in _lets_be(c.clip):
+				if at > h[2] and at < h[3]:
+					var q := Motion.sample(c.clip, h[2])
+					q.blend(Motion.sample(c.clip, h[3]), smoothstep(h[2], h[3], at))
+					p.blend(q, 1.0, mask("arms"), false)
 		go.origin = p.speed * tt
 		p.speed *= float(c.get("rate", 1.0))
 		var stands := smoothstep(0.7, 0.9, p.hips.y)
@@ -471,6 +479,8 @@ func _entry(c: Dictionary, t: float, hip: float) -> Array:
 		_stance(p, c)
 		if c.get("own", false):
 			_habit(p, c, t)
+	if c.has("takes") and t < 3.2 and float(life.get("breath", 0.5)) > 0.0:      # hands that were folded stay so until they are wanted
+		_folds(p, clip_length(c.takes[1]) + t, c.takes[0], c.takes[1])
 	if c.has("moves"):
 		_moves(p, c.moves, t)
 	if c.has("warp") and _old > 0.0:      # with the years the hands do not go as far any more, and the trunk takes its time
@@ -505,7 +515,8 @@ func _held(p: RefCounted, c: Dictionary, at: float) -> void:
 		if w <= 0.0:
 			continue
 		if h[0] == "clasp":
-			p.touch[2] = maxf(p.touch[2], w)
+			if not c.get("own", false):
+				p.touch[2] = maxf(p.touch[2], w)
 			continue
 		var side := 0 if h[0] == "hipL" else 1
 		var key := "%s %s %s" % [c.clip, h[0], h[1]]
@@ -536,11 +547,12 @@ func _manner() -> Dictionary:
 		d.out[1 - free] = 5.0 + 4.0 * _trait(o, 64)
 		d.bias = side * ((0.78 if _who.male else 1.0) + 0.12 * _trait(o, 66)) * (1.0 - 0.35 * _old)
 	elif kind == "stride":
-		d.broad = maxf(d.broad - 0.030, 0.13)
-		d.ahead = -side * (0.140 + 0.035 * _trait(o, 63))
+		d.broad = maxf(d.broad - 0.020, 0.165)      # side by side or one behind the other, but never on a line
+		d.ahead = -side * (0.120 + 0.030 * _trait(o, 63))
 		d.out[1 - free] = 13.0 + 6.0 * _trait(o, 65)
 		d.out[free] = 4.0 + 4.0 * _trait(o, 64)
 		d.bias = side * 0.5
+	d.broad = maxf(d.broad, 0.15)
 	var h: float = luck.call(67)      # most let the arms hang, second come folded hands (Hladek and Seeber 2025)
 	var hips := 0.08 if _who.male else 0.14
 	d.hands = "clasp" if h < 0.22 + 0.14 * _old else "hipL" if h > 1.0 - hips * 0.5 else "hipR" if h > 1.0 - hips else ""
@@ -604,73 +616,209 @@ func _stance(p: RefCounted, c: Dictionary) -> void:
 
 
 ## What the hands of this person do while nothing is to be done: some fold them before the body, some put one on the hip, for a
-## while, then they hang again. t: time in the clip.
-func _habit(p: RefCounted, c: Dictionary, t: float) -> void:
-	var what: String = _stand.get("hands", "")
-	if what == "" or loops() or float(life.get("breath", 0.5)) <= 0.0:
-		return
+## while, then they hang again. The others do what was recorded: once in a while they fold the hands as well. Worked out for
+## every clip of quiet standing: [{what, on, off = [left, right]}], seconds in the clip.
+func _plan_hands() -> void:
 	var o := absi(int(_who.get("own", 0)))
-	var first := t if float(c.get("start", 0.0)) <= 0.0 else t - 1.3 - 0.5 * _trait(o, 70)
-	var on := 9.0 + 3.0 * _trait(o, 71)
-	var off := 6.0 + 2.0 * _trait(o, 72)
-	var u := first + 1.0 if float(c.get("start", 0.0)) <= 0.0 else first
-	if u <= 0.0:
-		return
-	u = fposmod(u, on + off)
-	# they let go slowly and not both at once, and before something else begins, not in the middle of it
-	var ends := clip_length(c) - 0.9 if float(c.get("start", 0.0)) + clip_length(c) < length() - 0.2 else INF
-	var w := func(late: float, off_: float) -> float: return _ease((u - late) / 1.05) * (1.0 - _ease((u - on - late - off_) / 1.35)) * (1.0 - _ease((t - ends - late - off_) / 1.35))
-	var from := {clasp = ["stand3_m", 8.9, 10.2], hipL = ["listen2_m", 25.4, 27.2] if _who.male else ["stand2_w", 11.5, 14.0], hipR = ["listen2_m", 25.4, 27.2] if _who.male else ["stand2_w", 11.5, 14.0]}
-	var q: RefCounted
-	if what == "clasp":
-		if _folded == null:
-			_folded = _fold(from.clasp[0], from.clasp[1])
-		q = _folded
-	else:
-		q = Motion.sample(from[what][0], lerpf(from[what][1], from[what][2], 0.5 + 0.5 * sin(t * 0.7 + _me)))
-		if what == "hipR":
-			q = q.mirrored(Motion.pairs())
-	for k in 2:
-		if what == "hipL" and k == 1 or what == "hipR" and k == 0:
+	var what: String = "" if loops() else _stand.get("hands", "")
+	var hold := 9.5 + 3.0 * _trait(o, 71)
+	for i in _main.size():
+		var c: Dictionary = _main[i]
+		c.erase("takes")
+	for i in _main.size():
+		var c: Dictionary = _main[i]
+		if not c.get("own", false):
 			continue
+		var long := clip_length(c)
+		var last: bool = i + 1 == _main.size() or float(c.get("start", 0.0)) + long > length() - 0.2
+		var first := float(c.get("start", 0.0)) <= 0.0
+		var l := []
+		if what != "":
+			var on := -2.2 if first else 1.3 + 0.5 * _trait(o, 70)
+			while on < long:
+				l.append({what = what, on = on, off = on + hold})
+				on += hold + 6.5 + 2.0 * _trait(o, 72)
+		else:
+			var rate := maxf(float(c.get("rate", 1.0)), 0.05)
+			for h: Array in _lets_be(c.clip):
+				var on: float = (h[0] - float(c.get("from", 0.0))) / rate
+				while on < long:
+					if on > 0.6 or loops() and on > -7.0:
+						l.append({what = "clasp", on = on, off = on + 5.5 + 1.5 * _trait(o, 71)})
+					on += Motion.length(c.clip) / rate
+		c.habits = []
+		for e: Dictionary in l:
+			var off: float = e.off
+			e.off = [off, off]
+			if not last:
+				# before something else begins they let go, not in the middle of it; only a hand that is wanted there goes straight on
+				if e.on > long - 4.5:
+					continue
+				var up := _wanted(_main[i + 1]) if off > long - 2.0 else [-1.0, -1.0]
+				var at := maxf(up[0], up[1])
+				if up[0] >= 0.0 and up[1] >= 0.0:
+					at = minf(up[0], up[1])
+				for k in 2:
+					e.off[k] = minf(off, long - 1.2) if at < 0.0 else long + (up[k] - 0.50 if up[k] >= 0.0 else at - 0.42)
+				if at >= 0.0:
+					e.quick = [up[0] >= 0.0, up[1] >= 0.0]
+					if e.what == "clasp":
+						_main[i + 1].takes = [e, c]
+			c.habits.append(e)
+
+
+func _habit(p: RefCounted, c: Dictionary, t: float) -> void:
+	if float(life.get("breath", 0.5)) <= 0.0:
+		return
+	for e: Dictionary in c.get("habits", []):
+		if t < e.on or t > maxf(e.off[0], e.off[1]) + 5.0:
+			continue
+		if e.what == "clasp":
+			_folds(p, t, e, c)
+			continue
+		var k := 0 if e.what == "hipL" else 1
+		var from: Array = ["listen2_m", 25.4, 27.2] if _who.male else ["stand2_w", 11.5, 14.0]
+		var q: RefCounted = Motion.sample(from[0], lerpf(from[1], from[2], 0.5 + 0.5 * sin(t * 0.7 + _me)))
+		if k == 1:
+			q = q.mirrored(Motion.pairs())
+		var w := _ease((t - e.on) / 1.2) * (1.0 - _ease((t - e.off[k]) / 1.35))
+		_arm_to(p, q, k, w, _ease((t - e.on - 0.4) / 0.9) * (1.0 - _ease((t - e.off[k]) / 0.9)))
+		if not _places.has(e.what):
+			_places[e.what] = Motion.hip_place(Motion.solve(q, _body), _body, k) if _body.has("trunk") else Vector2(0, 0.2)
+		p.touch[k] = w
+		p.place[k] = _places[e.what]
+
+
+## Arm k of a pose on its way to that of another one. w: shoulder to wrist, fingers: the fingers, 0..1.
+static func _arm_to(p: RefCounted, q: RefCounted, k: int, w: float, fingers: float) -> void:
+	var side := "Left" if k == 0 else "Right"
+	for i in p.rot.size():
+		var b: String = Motion.bones()[i]
+		if b.begins_with(side) and not (b.contains("Leg") or b.contains("Foot") or b.contains("Toes") or b.contains("Eye")):
+			p.rot[i] = p.rot[i].slerp(q.rot[i], w if b.contains("Arm") or b.contains("Shoulder") or b.ends_with("Hand") else fingers).normalized()
+
+
+## The hands find each other before the body and let go of each other again, seldom both at once: one comes first and lies down,
+## the other one lays itself over it and only then its fingers close. When they part the fingers open first, the hand on top
+## leaves, the other one follows, and an arm that falls swings out. on: when it begins, off: when each hand lets go.
+func _folds(p: RefCounted, t: float, e: Dictionary, c: Dictionary) -> void:
+	var o := absi(int(_who.get("own", 0)))
+	if _folded.is_empty():
+		_folded = _fold("stand3_m", 8.9, c)
+	var under: int = _folded.under
+	var much := [0.0, 0.0]
+	var closed := [0.0, 0.0]
+	for k in 2:
 		var side := "Left" if k == 0 else "Right"
-		for i in p.rot.size():
-			var b: String = Motion.bones()[i]
-			if not b.begins_with(side) or b.contains("Leg") or b.contains("Foot") or b.contains("Toes") or b.contains("Eye"):
-				continue
-			# the elbow leads, the hand comes after it
-			var x: float = w.call(0.0 if b.contains("Arm") or b.contains("Shoulder") else 0.10, 0.22 if k == o % 2 else 0.0)
-			p.rot[i] = p.rot[i].slerp(q.rot[i], x).normalized()
-	var lies: float = smoothstep(0.75, 1.0, w.call(0.1, 0.0))
-	if what == "clasp":
-		p.touch[2] = maxf(p.touch[2], lies)
-	else:
-		var k := 0 if what == "hipL" else 1
-		if not _places.has(what):
-			_places[what] = Motion.hip_place(Motion.solve(q, _body), _body, k) if _body.has("trunk") else Vector2(0, 0.2)
-		p.touch[k] = lies
-		p.place[k] = _places[what]
+		var quick: bool = e.has("quick") and e.quick[k]      # a hand that is wanted elsewhere
+		var come: float = t - e.on - (0.0 if k == under else 0.34 + 0.12 * _trait(o, 77))
+		var go: float = t - e.off[k] - (0.40 + 0.14 * _trait(o, 78) if k == under and not e.has("quick") else 0.0)
+		var long := 1.20 + 0.18 * _trait(o, 79)
+		much[k] = _ease(come / long) * (1.0 - _ease((go - 0.10) / (0.75 if quick else long + 0.15)))
+		closed[k] = _ease((come - 0.62 * long) / 0.55) * (1.0 - _ease(go / 0.5))
+		_arm_to(p, _folded.pose, k, much[k], closed[k])
+		var wide := sin(PI * clampf((come - 0.15) / long, 0.0, 1.0)) if go < 0.0 else sin(PI * clampf(go / 0.9, 0.0, 1.0))      # an open hand arrives, an open hand leaves
+		var out := go - 0.8 * long
+		var swing := 4.5 * smoothstep(0.0, 0.4, out) * exp(-maxf(out, 0.0) / 0.5) * sin(out * TAU / 1.25) * (0.0 if quick else 1.0)
+		Gait.turn(p, side + "UpperArm", Vector3(swing, 0, 0))
+		Gait.turn(p, side + "LowerArm", Vector3(swing * 0.6, 0, 0))
+		for f: String in Hands.FINGERS:
+			Gait.turn(p, side + f + "Proximal", Vector3(-9.0 * wide, 0, 0))
+			Gait.turn(p, side + f + "Intermediate", Vector3(-7.0 * wide, 0, 0))
+	for k in 2:
+		_lies(p, k, much[k], much[1 - k], t)
+	# hands in each other are never quite still: the upper one takes hold anew, rubs along the other one for a moment, the thumbs move
+	var held := minf(closed[0], closed[1])
+	if held > 0.0:
+		var top := "Right" if under == 0 else "Left"
+		var anew := _rests(t, 94, 2.4, 0.9).y * held
+		for f in 4:
+			var late: float = _rests(t - 0.06 * f, 94, 2.4, 0.9).y * held
+			Gait.turn(p, top + Hands.FINGERS[f] + "Proximal", Vector3(-24.0 * late, 0, 0))
+			Gait.turn(p, top + Hands.FINGERS[f] + "Intermediate", Vector3(-16.0 * late, 0, 0))
+		for k in 2:
+			var side := "Left" if k == 0 else "Right"
+			var x: float = _rests(t, 95 + k, 1.7, 0.5).x * 13.0 + sin(t * 6.3 + k) * 7.0 * _rubs(t) + anew * 6.0
+			Gait.turn(p, side + "ThumbProximal", Vector3(x * held, 0, 0))
+			Gait.turn(p, side + "ThumbDistal", Vector3(x * 0.8 * held, 0, 0))
+	p.touch[2] = maxf(p.touch[2], smoothstep(0.75, 1.0, minf(much[0], much[1])))
+
+
+## When the folded hands rub along each other: 0..1, for a second or two, some people often, some hardly ever.
+func _rubs(t: float) -> float:
+	return smoothstep(0.1, 0.7, _rests(t, 93, 4.6, 2.2).y) * smoothstep(-0.5, 0.4, _trait(absi(int(_who.get("own", 0))), 80))
+
+
+## Hand k where it lies when both are folded: it comes in a bow around the belly, and there it does not lie still for ever.
+## other: how much the other hand is there; alone it lies on the belly, palm to the body.
+func _lies(p: RefCounted, k: int, w: float, other: float, t: float) -> void:
+	if w <= 0.0 or not _folded.has("rest"):
+		return
+	var at: Transform3D = _folded.rest[k]
+	var ax: Basis = _folded.axes      # to the left of the body, up, to the front
+	var q := at.basis.get_rotation_quaternion()
+	var move := Vector3(0.013 * _rests(t, 91, 3.6, 1.2).x, 0.018 * _rests(t, 92, 4.4, 1.3).x + 0.004 * _breath(t, 1.0), 0.05 * (1.0 - w))
+	at.origin += ax * move
+	if k != _folded.under:
+		var rub := _rubs(t)
+		at.origin += q * Vector3(0, 1, 0) * 0.013 * sin(t * 6.6) * rub + (ax.z * 0.007 + q * Vector3(0, -0.018, 0)) * _rests(t, 94, 2.4, 0.9).y      # off, a little back and on again
+		q = q * Quaternion(Vector3(0, 0, 1), 0.07 * sin(t * 6.6 + 0.6) * rub)
+	var palm := q * Vector3(0, 0, 1)
+	var alone := 0.75 * smoothstep(0.15, 0.95, 1.0 - other)
+	if alone > 0.0 and palm.dot(ax.z) < 0.98:
+		q = Quaternion.IDENTITY.slerp(Quaternion(palm, -ax.z), alone) * q
+	p.rest[k] = [Transform3D(Basis(q.normalized()), at.origin), w]
+
+
+## When the left and the right hand are raised in a clip, seconds; -1 = not soon: until then they need not hang first.
+static func _wanted(c: Dictionary) -> Array:
+	var o := [-1.0, -1.0]
+	if String(c.clip).begins_with("@"):
+		return o
+	for i in 16:
+		var p := Motion.sample(c.clip, _time(c, i * 0.1))
+		if c.get("mirror", false):
+			p = p.mirrored(Motion.pairs())
+		for k in 2:
+			if o[k] < 0.0 and _up(p, k) > 0.45:
+				o[k] = i * 0.1
+	return o
+
+
+## When the hands are folded in a recording of somebody who stands: [begin, end, from, to]; between from and to its arms are not used.
+static func _lets_be(clip: String) -> Array:
+	return Motion.info(clip).get("held", []).filter(func(h: Array) -> bool: return h[0] == "clasp").map(func(h: Array) -> Array: return [float(h[1]) - 1.1, float(h[2]), float(h[1]) - 1.3, float(h[2]) + 1.3])
 
 
 ## The arms of this person with the hands folded: one holds them before the belly, another lets them hang down before the belt,
-## near the middle and close to the body, whatever build it has.
-func _fold(clip: String, at: float) -> RefCounted:
+## near the middle and close to the body, whatever build it has. c: how this person stands. -> {pose, under: the hand that lies below, rest: where both
+## are, seen from the hips}
+func _fold(clip: String, at: float, c: Dictionary) -> Dictionary:
 	var o := absi(int(_who.get("own", 0)))
-	var q := Motion.sample(clip, at)
+	var arms := Motion.sample(clip, at)
 	if _trait(o, 73) > 0.0:
-		q = q.mirrored(Motion.pairs())
+		arms = arms.mirrored(Motion.pairs())
+	var own := Motion.sample(c.clip, 1.0)
+	if c.get("mirror", false):
+		own = own.mirrored(Motion.pairs())
+	_carriage(own, 1.0)
+	var hang: RefCounted = own.copy()
+	own.blend(arms, 1.0, mask("arms"), false)
+	for side: String in ["Left", "Right"]:      # the shoulders stay down and back: they were drawn up for something else in that recording
+		var i := Motion.bone(side + "Shoulder")
+		own.rot[i] = own.rot[i].slerp(hang.rot[i], 0.9)
+	var q: RefCounted = own.copy()
 	if not _body.has("trunk"):
-		return q
+		return {pose = q, under = o % 2}
+	var s: Dictionary
 	# as high as the elbows of this person are bent: arms that are stretched for it look stiff, whoever they belong to
 	var bent := 45.0 + 15.0 * _trait(o, 74)
 	for n in 14:
-		q = Motion.sample(clip, at)
-		if _trait(o, 73) > 0.0:
-			q = q.mirrored(Motion.pairs())
+		q = own.copy()
 		for side: String in ["Left", "Right"]:
 			Gait.turn(q, side + "LowerArm", Vector3(-22, 0, 0))
 			Gait.turn(q, side + "UpperArm", Vector3(-3, 0, 0))
-		var s := Motion.solve(q, _body)
+		s = Motion.solve(q, _body)
 		q.touch[2] = 1.0
 		Motion.clasp(s, q, _body, Vector3(0.025 * _trait(o, 75), 0.06 + 0.035 * n, 0.04))      # between hip joints and shoulders
 		for turn in 3:
@@ -685,7 +833,27 @@ func _fold(clip: String, at: float) -> RefCounted:
 			least = minf(least, rad_to_deg(((s.x[arm[1]] as Vector3) - s.x[arm[0]]).angle_to((s.x[arm[2]] as Vector3) - s.x[arm[1]])))
 		if least > bent:
 			break
-	return q
+	q.touch[2] = 1.0      # as the hands lie on this body, with the fingers around each other
+	for k in 2:
+		for f in 4:
+			for j in 3:
+				var b: String = ("Left" if k == 0 else "Right") + Hands.FINGERS[f] + ["Proximal", "Intermediate", "Distal"][j]
+				q.rot[Motion.bone(b)] = Quaternion(Motion.Rig.profile()[b].local) * Quaternion(Vector3.RIGHT, deg_to_rad([34.0, 48.0, 28.0][j] * (0.85 + 0.1 * f)))
+	var rest := []
+	var axes: Basis
+	for n in 3:
+		s = Motion.solve(q, _body)
+		Motion.to_rest(s, q, _body)
+		Motion.keep_out(s, _body, q)
+		Motion.clasp(s, q, _body)
+		var back := (s.g[0] as Quaternion).inverse()
+		var trunk := Motion._trunk(s, _body)
+		axes = Basis(back * (trunk.side as Vector3), back * ((trunk.up as Vector3).normalized()), back * (trunk.front as Vector3))
+		rest = [0, 1].map(func(k: int) -> Transform3D:
+			var hand: int = _body.arms[k][2]
+			return Transform3D(Basis((back * s.g[hand] as Quaternion).normalized()), back * ((s.x[hand] as Vector3) - s.x[0])))
+		q.rest = rest.map(func(at: Transform3D) -> Array: return [at, 1.0])
+	return {pose = q, rest = rest, axes = axes, under = 0 if rest[0].origin.dot(axes.z) < rest[1].origin.dot(axes.z) else 1}
 
 
 ## The carriage: how the pelvis is tipped, the back bent and the head held, one shoulder lower than the other one.
@@ -718,15 +886,11 @@ func _plan_steps() -> void:
 	var last := 0.0      # when a foot came down last
 	var side := h % 2
 	var n := 0
-	var at := [Vector3.ZERO, Vector3.ZERO]
-	var to_yaw := [0.0, 0.0]
 	for i in _main.size():
 		var c: Dictionary = _main[i]
 		var s: float = c.get("start", 0.0)
 		var end := s + clip_length(c)
 		c.erase("moves")
-		at = [Vector3.ZERO, Vector3.ZERO]
-		to_yaw = [0.0, 0.0]
 		if not _planted(c) or not _stands(c) or Motion.info(c.clip).get("tag", "") not in ["idle", "talk"]:
 			last = end
 			continue
@@ -749,21 +913,7 @@ func _plan_steps() -> void:
 				break
 			if absf(_stand.get("bias", 0.0)) > 0.4 and n % 4 != 3:      # who stands on one leg moves the other foot
 				side = 1 if _stand.side > 0.0 else 0
-			var out := 1.0 if side == 0 else -1.0
-			# to where this person puts it, never twice at the same place
-			var q := Motion.sample(c.clip, _time(c, t - s))
-			if c.get("mirror", false):
-				q = q.mirrored(Motion.pairs())
-			var face := _facing(q)
-			var now: Vector3 = face.inverse() * ((q.ankle[side] as Vector3) + at[side] - q.ankle[1 - side] - at[1 - side])
-			var ahead: float = float(_stand.get("ahead", 0.0)) * out + 0.050 * _trait(h + 1, 120 + n)
-			if absf(ahead - now.z) < 0.035:      # a step that is worth it
-				ahead = now.z + (0.055 if ahead > now.z else -0.055)
-			var goal := Vector3(clampf(out * (float(_stand.get("broad", 0.235)) + 0.030 * _trait(h + 1, 100 + n)) - now.x, -0.11, 0.11), 0, clampf(ahead - now.z, -0.14, 0.14))
-			var yaw: float = out * deg_to_rad(clampf(5.0 * _trait(h + 1, 160 + n) + float((_stand.get("out", [9.0, 9.0]) as Array)[side]) - rad_to_deg(_heading(face.inverse() * _sole(q, side)) * out), -16.0, 16.0))
-			l.append({side = side, from = t - s, to = t - s + len, d = face * goal, yaw = yaw - to_yaw[side]})
-			at[side] += face * goal
-			to_yaw[side] = yaw
+			l.append({side = side, from = t - s, to = t - s + len, d = Vector3.ZERO, yaw = 0.0, n = n})
 			last = t + len
 			side = 1 - side
 			n += 1
@@ -771,6 +921,42 @@ func _plan_steps() -> void:
 			last = maxf(last, (air[-1] as Vector2).y)
 		if not l.is_empty():
 			c.moves = l
+
+
+## Where the small steps of main clip i go: to where this person puts that foot, never twice at the same place, seen from where
+## both feet really are by then, which is not where the recording has them. So nobody ends up with the feet on one line.
+func _aim(i: int) -> void:
+	var c: Dictionary = _main[i]
+	var f: Dictionary = _feet[i]
+	var h := absi(int(_who.get("own", 0))) + seed * 7 + 1
+	var at := [Vector3.ZERO, Vector3.ZERO]
+	var to_yaw := [0.0, 0.0]
+	for m: Dictionary in c.get("moves", []):
+		var side: int = m.side
+		var out := 1.0 if side == 0 else -1.0
+		var q := Motion.sample(c.clip, _time(c, m.from))
+		if c.get("mirror", false):
+			q = q.mirrored(Motion.pairs())
+		if c.get("own", false) or c.has("warp"):
+			_stance(q, c)
+		var turned := 0.0
+		if f.has("d"):
+			for k in 2:
+				if m.from < f.till[k].y:
+					q.ankle[k] += f.d[k]
+					turned += f.yaw[k] if k == side else 0.0
+		var face := _facing(q)
+		var now: Vector3 = face.inverse() * ((q.ankle[side] as Vector3) + at[side] - q.ankle[1 - side] - at[1 - side])
+		var ahead: float = float(_stand.get("ahead", 0.0)) * out + 0.050 * _trait(h, 120 + m.n)
+		if absf(ahead - now.z) < 0.035:      # a step that is worth it
+			ahead = now.z + (0.055 if ahead > now.z else -0.055)
+		var broad := maxf(float(_stand.get("broad", 0.235)) + 0.030 * _trait(h, 100 + m.n), 0.14)
+		var goal := Vector3(out * clampf(broad - now.x * out, -0.11, 0.17), 0, clampf(ahead - now.z, -0.14, 0.14))
+		var yaw: float = out * deg_to_rad(clampf(5.0 * _trait(h, 160 + m.n) + float((_stand.get("out", [9.0, 9.0]) as Array)[side]) - rad_to_deg((_heading(face.inverse() * _sole(q, side)) + turned) * out), -16.0, 16.0))
+		m.d = face * goal
+		m.yaw = yaw - to_yaw[side]
+		at[side] += face * goal
+		to_yaw[side] = yaw
 
 
 ## The steps of _plan_steps: where the feet are at a moment, and how the body goes along.
@@ -1039,10 +1225,11 @@ static func _step(p: RefCounted, k: int, at: Vector2, far: float, t: float) -> v
 	var side := "Left" if k == 0 else "Right"
 	var bent := absf(rad_to_deg((p.rot[Motion.bone(side + "LowerLeg")] as Quaternion).get_angle()))
 	var little := lerpf(1.0, lerpf(0.9, 0.45, smoothstep(0.55, 0.75, p.hips.y)), smoothstep(12.0, 38.0, bent))      # on a chair one sees it
-	var a := deg_to_rad(lerpf(15.0, 25.0, much)) * peel * little
+	var less := 1.0 - smoothstep(0.078, 0.105, p.ankle[k].y)      # the recording has it up already: not again on top of that
+	var a := deg_to_rad(lerpf(11.0, 23.0, much)) * peel * little * less
 	var ball := Quaternion(Vector3.UP, y) * Vector3(0, -0.075, 0.145)
 	var q := Quaternion((Quaternion(Vector3.UP, y) * Vector3(1, 0, 0)).normalized(), a)
-	p.ankle[k] += ball - q * ball + Vector3(0, air * (0.022 + 0.018 * much) * lerpf(little, 1.0, 0.5), 0)
+	p.ankle[k] += ball - q * ball + Vector3(0, air * (0.012 + 0.022 * much) * lerpf(little, 1.0, 0.5) * less, 0)
 	_set_sole(p, k, q * sole)
 	var toe := Motion.bone("LeftToes" if k == 0 else "RightToes")      # they stay flat as long as they are on the ground
 	var flat_: Quaternion = (_sole(p, k).inverse() * sole * p.rot[toe]).normalized()
@@ -1147,6 +1334,7 @@ func _starts(hip: float) -> void:
 				_feet[i - 1].land.append({side = 0, d = Vector3.ZERO, yaw = clampf(yaw, -0.6, 0.6), from = over - 0.36, to = over - 0.03, path = []})
 			if _planted(l[i - 1]) and _planted(l[i]):
 				r = _stay(i, before[0], _roots[i - 1] * before[1], now[0], r, now[1])
+		_aim(i)
 		_roots.append(r)
 	_off_ground()
 
@@ -1299,6 +1487,7 @@ func _change(i: int, p: RefCounted, o: RefCounted, u: float, r: Transform3D) -> 
 	var f: Dictionary = _feet[i]
 	var w := smoothstep(0.0, 1.0, u)
 	var back := r.affine_inverse()
+	var was := [[p.contact[0], p.contact[1]], [p.load[0], p.load[1]]]
 	p.blend(o, w)
 	for k in 2:
 		var x := smoothstep(0.0, 0.5, u)      # both stand on the same places already
@@ -1308,6 +1497,20 @@ func _change(i: int, p: RefCounted, o: RefCounted, u: float, r: Transform3D) -> 
 		var sole: Quaternion = back.basis.get_rotation_quaternion() * (f.old[k][1] as Quaternion)
 		p.ankle[k] = from.lerp(o.ankle[k], x)
 		_set_sole(p, k, sole.slerp(_sole(o, k), x))
+		# and which of them carries says the new recording too: the one that is over may be lifting a foot by now
+		var soon := smoothstep(0.0, 0.12, u)
+		p.contact[k] = lerpf(was[0][k], o.contact[k], soon)
+		p.load[k] = lerpf(was[1][k], o.load[k], soon)
+	# one of them always stands: where both would be in the air they go down until one of them does
+	if p.hips.y > 0.75:
+		var low := INF
+		for k in 2:
+			var foot := _sole(p, k) * Quaternion(Motion.Rig.profile()["LeftFoot" if k == 0 else "RightFoot"].global).inverse()
+			for z: float in [0.145, -0.055]:
+				low = minf(low, p.ankle[k].y + (foot * Vector3(0, -0.071, z)).y)
+		if low > 0.0:
+			for k in 2:
+				p.ankle[k].y -= low
 
 
 ## Moment t. m: measures of the figure (Motion.fit). -> {pose, root (metres), expression, eyes (degrees), hands goals}
@@ -1542,7 +1745,7 @@ func _fingers(p: RefCounted, t: float) -> void:
 		if hands.get(side.to_lower(), "") != "":
 			continue
 		for k in 4:
-			var u := t - k * 0.09 + s * 5.3 + _me * 1.9
+			var u := _clock(t - k * 0.09, 4 + s) + s * 5.3 + _me * 1.9
 			var a := sin(u * 0.83) * 1.7 + sin(u * 1.9 + k) * 0.8 + sin(u * 0.31 + 1.0) * 2.0
 			a += (sin(u * 1.37 + 0.4) * 4.0 + sin(u * 0.59 + 2.0 + s) * 5.0) * smoothstep(0.3, 2.2, p.speed.length())      # who walks or runs opens and closes the hands
 			var f: String = side + Hands.FINGERS[k]
@@ -1612,19 +1815,38 @@ func append(c: Dictionary) -> int:
 	return clips.size() - 1
 
 
-func _breathe(p: RefCounted, t: float, seam: float) -> void:
-	var b: float = life.get("breath", 0.5) * seam
-	if b <= 0.0:
-		return
+## Somebody who stands is still for a while and then stirs again, never always the same amount: recordings of people who stand
+## are still for a fifth to a third of the time. The clock of everything that wavers runs unevenly therefore, number k its own.
+func _clock(t: float, k: int) -> float:
+	var a := 0.71 + 0.07 * k
+	var b := 1.17 - 0.05 * k
+	return t - 0.56 / a * cos(t * a + _me * 5.1 + k * 2.3) - 0.40 / b * cos(t * b + _me * 3.3 + k * 4.1)
+
+
+## The breath: 0 = rest between two, up to 1.5 with the ribs lifted, 3 when somebody pants. No breath is as deep as the one
+## before, and once in a while there is a sigh.
+func _breath(t: float, seam: float) -> float:
 	var ex: float = life.get("exertion", 0.0)
-	var f := lerpf(0.24, 0.62, ex)
-	var x := fposmod(t * f * (1.0 + 0.4 * (_pace - 1.0)) + _me * 0.37, 1.0)
+	var all := t * lerpf(0.24, 0.62, ex) * (1.0 + 0.4 * (_pace - 1.0)) + _me * 0.37
+	var x := fposmod(all, 1.0)
+	var n := int(floor(all))
+	var deep := 0.72 + 0.5 * fposmod(sin(n * 12.9898 + _me * 7.1) * 43758.5453, 1.0)
+	if ex < 0.2 and posmod(n + int(_me * 13.0), 7) == 3:
+		deep = 1.9
 	# in faster than out, short rest at the end
-	var v := smoothstep(0.0, 0.4, x) * (1.0 - smoothstep(0.42, 0.9, x))
-	v = (v - 0.4) * 3.2 * b * (1.0 + 1.0 * ex)
-	Gait.turn(p, "Chest", Vector3(-2.7 * v, 0, 0))
-	Gait.turn(p, "UpperChest", Vector3(-3.3 * v, 0, 0))
-	Gait.turn(p, "Neck", Vector3(4.1 * v, 0, 0))
+	var v := smoothstep(0.0, 0.4, x) * (1.0 - smoothstep(0.42, 0.9, x)) * lerpf(deep, 1.0, clampf(ex * 1.5, 0.0, 1.0) if seam >= 1.0 else 1.0)
+	return (v - 0.4) * 3.2 * float(life.get("breath", 0.5)) * seam * (1.0 + 1.0 * ex)
+
+
+func _breathe(p: RefCounted, t: float, seam: float) -> void:
+	var ex: float = life.get("exertion", 0.0)
+	var v := _breath(t, seam)
+	if float(life.get("breath", 0.5)) * seam <= 0.0:
+		return
+	var back := v * lerpf(0.30, 1.0, clampf(ex * 1.5, 0.0, 1.0))      # quiet breath lifts the ribs, it hardly bends the back: a degree or two
+	Gait.turn(p, "Chest", Vector3(-2.7 * back, 0, 0))
+	Gait.turn(p, "UpperChest", Vector3(-3.3 * back, 0, 0))
+	Gait.turn(p, "Neck", Vector3(4.1 * back, 0, 0))
 	for s: String in ["Left", "Right"]:
 		var i := Motion.bone(s + "Shoulder")
 		var q := Motion.Rig.profile()[s + "Shoulder"].local as Basis
@@ -1660,19 +1882,19 @@ func _sway(p: RefCounted, t: float, alive: float) -> void:
 	var w: float = smoothstep(0.9, 0.96, p.hips.y) * _firm(t) * alive
 	if w <= 0.0:
 		return
-	var u := t * _pace + _me * 3.7
+	var u := _clock(t, 0) * _pace + _me * 3.7
 	var way := func(at: float) -> float:      # nobody stands in the middle: always more on one leg
 		var s: float = _rests(at, 1, 7.0 * (1.0 + 0.6 * _old), 1.6).x      # measured: a small shift every 50 seconds, a lasting one every three minutes
 		var own: float = _stand.get("bias", 0.0)      # most come back to the leg they like
 		s = clampf(s * (1.0 - 0.62 * absf(own)) + own * 0.8, -1.1, 1.1)
 		for a: Vector2 in _arrivals:
 			s = clampf(s + a.y * (smoothstep(0.0, 1.3, at - a.x) - smoothstep(2.3, 4.0, at - a.x)), -1.1, 1.1)
-		var v := at * _pace + _me * 3.7
-		return s * (1.35 - 0.35 * absf(s)) * 0.058 + sin(v * 0.97) * 0.012 + sin(v * 0.41 + 1.0) * 0.012
+		var v := _clock(at, 0) * _pace + _me * 3.7
+		return s * (1.35 - 0.35 * absf(s)) * 0.058 + sin(v * 0.97) * 0.006 + sin(v * 0.41 + 1.0) * 0.010
 	var x: float = way.call(t)
 	var late: float = way.call(t - 0.20)
 	_drag = (x - late) * w
-	var z := sin(u * 0.63 + 2.0) * 0.017 + sin(u * 1.23) * 0.008
+	var z := sin(u * 0.63 + 2.0) * 0.011 + sin(u * 1.23) * 0.004
 	# never further out than the foot that carries
 	var face := _facing(p)
 	var to_left := face * Vector3(1, 0, 0)
@@ -1700,11 +1922,11 @@ func _drift(p: RefCounted, t: float, alive: float) -> void:
 	var w := alive * (1.0 - smoothstep(0.3, 0.9, p.speed.length()))
 	if w <= 0.0:
 		return
-	var u := t * _pace + _me * 2.3
+	var u := _clock(t, 3) * _pace + _me * 2.3
 	for k in 2:
 		var side := "Left" if k == 0 else "Right"
-		var o := u + k * 4.1
-		var held := w * (1.35 + 0.95 * _up(p, k))      # a hand that is held up wanders more than one that hangs
+		var o := _clock(t, 1 + k) * _pace + _me * 2.3 + k * 4.1
+		var held := w * (0.65 + 1.65 * _up(p, k))      # a hand that is held up wanders more than one that hangs
 		var a := _rests(t, 50 + k, 2.8, 0.8).x * smoothstep(0.7, 0.9, p.hips.y)      # an arm that hangs is held in another way now and then
 		Gait.turn(p, side + "UpperArm", Vector3(a * 4.0, 0, 0) * w)
 		Gait.turn(p, side + "LowerArm", Vector3(maxf(a, -0.4) * 10.0, a * 8.0, 0) * w)
@@ -1786,7 +2008,7 @@ func _hang(p: RefCounted, alive: float) -> void:
 		var sg := 1.0 if k == 0 else -1.0
 		if hands.get(side.to_lower(), "") != "":
 			continue
-		var w := alive * walks * (1.0 - _up(p, k)) * (1.0 - maxf(maxf(p.touch[k], p.touch[2]), p.touch[3 + k])) * smoothstep(0.72, 0.9, p.hips.y)
+		var w := alive * walks * (1.0 - _up(p, k)) * (1.0 - maxf(maxf(p.touch[k], p.touch[2]), maxf(p.touch[3 + k], p.rest[k][1] if p.rest[k] != null else 0.0))) * smoothstep(0.72, 0.9, p.hips.y)
 		if walks < 1.0:      # who runs loosens the hands a little behind the body and closes them before it
 			var arm: Vector3 = trunk * p.rot[Motion.bone(side + "Shoulder")] * p.rot[Motion.bone(side + "UpperArm")] * Vector3(0, 1, 0)
 			var s := clampf(rad_to_deg(atan2(arm.dot(front), -arm.y)) + 14.0, -34.0, 34.0) * alive * (1.0 - walks)

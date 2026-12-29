@@ -56,6 +56,11 @@ func lay(o: RefCounted, left: float, right: float, both: float) -> void:
 			place[i] = (place[i] * a + o.place[i] * b) / (a + b)
 		touch[i] = a + b
 		touch[3 + i] = lerpf(touch[3 + i], o.touch[3 + i], k)
+		if rest[i] != null or o.rest[i] != null:
+			var x: Array = rest[i] if rest[i] != null else [o.rest[i][0], 0.0]
+			var y: Array = o.rest[i] if o.rest[i] != null else [x[0], 0.0]
+			var all: float = x[1] * (1.0 - k) + y[1] * k
+			rest[i] = [(x[0] as Transform3D).interpolate_with(y[0], y[1] * k / all), all] if all > 0.0 else null
 	touch[2] = lerpf(touch[2], o.touch[2], both)
 
 
@@ -72,4 +77,11 @@ func mirrored(pairs: PackedInt32Array) -> RefCounted:
 	p.speed.x = -speed.x
 	p.touch = PackedFloat32Array([touch[1], touch[0], touch[2], touch[4], touch[3]])
 	p.place = PackedVector2Array([place[1], place[0]])
+	for i in 2:
+		if rest[1 - i] != null:
+			var at: Transform3D = rest[1 - i][0]
+			var q := at.basis.get_rotation_quaternion()
+			p.rest[i] = [Transform3D(Basis(Quaternion(q.x, -q.y, -q.z, q.w)), at.origin * Vector3(-1, 1, 1)), rest[1 - i][1]]
+		else:
+			p.rest[i] = null
 	return p

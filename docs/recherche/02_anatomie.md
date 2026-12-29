@@ -378,6 +378,8 @@ Zum Winken gibt es kaum Messungen an Menschen. Die besten Zahlen kommen aus eine
 
 **Vorbehalt:** Die Finger wurden in drei Haltungen des Unterarms gemessen. Ob der Arm dabei hing, geht aus der Arbeit nicht sicher hervor. Der kurze Verzug der Hand (0,055 s) ist ein Startwert.
 
+**Tempo:** Der Unterarm schwingt langsam viel weniger als schnell, bei 0,7 / 1,3 / 1,8 m/s um rund 22 / 53 / 87° (Mainka u. a. 2023, siehe `05_echte_bewegung.md`). Im Programm waren es 41 / 63 / 80°. Ein Versuch mit 28 / 55 / 83° lag näher daran, gefiel zwei Prüfern im Film aber etwas weniger. Jetzt sind es 34 / 58 / 80°, gemessen an zwölf Personen.
+
 **Folge:** Vorher öffnete sich die Hand hinter dem Körper ganz und stand flach da. Die Ellbogen bewegten sich um nur 6 bis 18°, das Handgelenk fast gar nicht.
 
 ### 3.8 Rumpf beim Laufen
@@ -415,6 +417,8 @@ Zum Winken gibt es kaum Messungen an Menschen. Die besten Zahlen kommen aus eine
 
 Beim Nachmessen fielen Fehler auf, die behoben sind: In drei Redeaufnahmen stand oder lag ein Fuß auf der Kante, weil der Sensor verrutscht war. Beim Losgehen und Anhalten drehte sich der Fuß erst nach dem Aufsetzen und rutschte dabei bis zu 3,6 cm, jetzt höchstens 1,5 cm. Beim Wechsel vom Anhalten ins Reden wurde ein Fuß manchmal über den Boden gezogen (bis zu 9 cm), jetzt macht er einen kleinen Schritt. Später kam ein vierter dazu, den keine Prüfung genannt hatte: Von 271 kleinen Schritten beim Reden und Warten schleiften 116 über den Boden. Jetzt hebt jeder Fuß dabei ein bis drei Zentimeter ab (Startwert nach Augenmaß).
 
+Die Ziele der kleinen Schritte waren aus der Aufnahme gerechnet und nicht daraus, wo die Person wirklich steht. Nach einem Winken oder beim Warten standen manche darum minutenlang mit den Knöcheln nur 4 bis 8 cm auseinander, fast auf einer Linie. Jetzt rechnet jeder Schritt von den echten Füßen aus. Bei 16 Personen in drei Szenen (Stehen, Winken, Warten) blieb niemand mehr so stehen, nur im Vorbeigehen kreuzen sich die Füße noch. War der Fuß in der Aufnahme schon in der Luft, hob ihn das Programm noch einmal zusätzlich an, zusammen bis zu 8 cm. Das sah aus wie Marschieren. Jetzt hebt sich der Knöchel bei kleinen Schritten um rund 3 bis 5 cm.
+
 **Warten.** Wer wartet, steht nicht nur. Gemessen an sechs Aufnahmen der CMU-Sammlung (je 11 bis 51 s, die Leute sollten Warten vorspielen):
 
 | Aufnahme | Gewichtswechsel je Minute | Schritte je Minute |
@@ -446,6 +450,8 @@ Das Auf-und-ab-Gehen der Aufnahmen ist weggelassen. Dort gingen die Leute in ein
 **Folge:** Eine Hand bleibt nur oben, wenn sie selbst einen Schlag macht oder die andere Hand, die Hüfte oder den Kopf berührt. Sonst hängt sie. Vorher schwebte sie in 5,5 % der Redezeit halb erhoben, während die andere sprach, jetzt in 1,8 %. Von den Gesten sind 61 % einhändig, vorher waren es 42 %. Manche Personen falten im Stehen die Hände oder stützen eine auf die Hüfte. Wie oft das vorkommt, ist geschätzt.
 
 Zwei Prüfer bemängelten danach noch Hände, die lange seitlich am Handgelenk abgeknickt stehen. Mit dem Schlag darf eine Hand weiter abknicken. Was länger dauert, geht zurück in Richtung Unterarm: Mehr als 25° über 0,7 s kommen noch in 0,4 % der Redezeit vor, vorher in 4,3 %. Außerdem läuft eine ruhende Hand jetzt früher und weicher in die nächste Geste, statt in einer Viertelsekunde hochzuschnellen.
+
+**Gefaltete Hände** kamen früher beide zugleich vor den Bauch, das letzte Stück in 0,15 s mit bis zu 1,6 m/s. Jetzt kommt erst die untere Hand, rund 0,3 s später die obere, jede in etwa 1,2 s und mit höchstens rund 1,1 m/s. Beim Lösen geht eine nach der anderen, und die Arme schwingen kurz aus. Wer winken will, löst nur die Hände, statt erst beide Arme fallen zu lassen. Diese Zeiten sind Startwerte nach den eigenen Aufnahmen, eine Studie dazu habe ich nicht gefunden.
 
 ### Schluss für unser Programm
 
