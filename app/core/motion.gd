@@ -605,17 +605,71 @@ static func to_touch(s: Dictionary, p: Pose, m: Dictionary) -> void:
 			var i := mini(int(u), 1)
 			var to := (ax.normalized() - across * (0.42 if side == 0 else 0.26)).normalized()
 			_lay(s, m, side, a + ax * t + up * (lerpf(m.thigh[i], m.thigh[i + 1], u - i) + 0.028), up, to, w)
+	clasp(s, p, m)
+
+
+## Hands that hold each other do so before a belly of any size: both together come as far forward as the fingers need, or each
+## of them would be pushed aside for itself and they would part. to: where they are to lie instead of where the pose has them,
+## x = beside the middle (metres), y = height between hip joints and shoulders, z = how far off the belly.
+static func clasp(s: Dictionary, p: Pose, m: Dictionary, to: Variant = null) -> void:
 	var w: float = p.touch[2]
-	if w > 0.001:
-		var l := _palm(s, m, 0)
-		var r := _palm(s, m, 1)
-		var d := r - l
-		if d.length() > 0.02:
-			var mid := (l + r) * 0.5
-			var way := d.normalized() * minf(d.length(), 0.058) * 0.5
-			for side in 2:
-				var out := d.normalized() * (1.0 if side == 0 else -1.0)      # to the other hand: that is where the palm looks
-				_lay(s, m, side, mid - way * (1.0 if side == 0 else -1.0), -out, Vector3.ZERO, w, 0.45)
+	if w <= 0.001 or not m.has("trunk") or not m.has("thigh"):
+		return
+	var f := _trunk(s, m)
+	var front: Vector3 = f.front
+	var goal := Vector3.ZERO
+	if to != null:
+		var h: float = clampf(to.y, 0.0, 0.8) * 8.0
+		goal = f.low + f.up * to.y + f.side * to.x + front * (lerpf(m.trunk[int(h)][1], m.trunk[int(h) + 1][1], fposmod(h, 1.0)) + to.z)
+	var l := _palm(s, m, 0)
+	var r := _palm(s, m, 1)
+	var d := r - l
+	if d.length() < 0.001:
+		return
+	var turn := 0.45 * smoothstep(0.015, 0.055, d.length())      # palms that lie in each other: from one to the other is no direction any more
+	var mid := goal if to != null else (l + r) * 0.5
+	var way := d.normalized() * minf(d.length(), 0.058) * 0.5
+	for side in 2:
+		var sg := 1.0 if side == 0 else -1.0      # to the other hand: that is where the palm looks
+		_lay(s, m, side, mid - way * sg, -d.normalized() * sg, Vector3.ZERO, w, turn)
+	# then both together: forward until nothing is in the body, and up until no elbow is stretched, which looks stiff. Drawn
+	# together once only, else they would jump when this sets in
+	for again in 3:
+		var ahead := 0.0
+		var far := 0.0
+		var up := Vector3.ZERO
+		for side in 2:
+			var arm: Array = m.arms[side]
+			var v: Vector3 = (s.x[arm[0]] as Vector3) - s.x[arm[2]]
+			far = maxf(far, v.length() - 0.95 * (arm[3] + arm[4]))      # 35 degrees
+			up += v.normalized() * 0.5
+		for side in 2:
+			var name: String = "Left" if side == 0 else "Right"
+			for q: Array in [[_palm(s, m, side), 0.026], [s.x[_index[name + "MiddleProximal"]], 0.024], [s.x[_index[name + "MiddleDistal"]], 0.014]]:
+				ahead = maxf(ahead, _soft(_out_of(s, m, q[0], q[1] + SOFT)).length())
+		if ahead < 0.0001 and far <= 0.0:
+			return
+		for side in 2:
+			var hand: int = m.arms[side][2]
+			reach(s, m, side, Transform3D(Basis(s.g[hand] as Quaternion), (s.x[hand] as Vector3) + (front * ahead + up * far) * w), 1.0, true, false)
+
+
+## Hands that lie together hang on from the forearms with loose wrists, instead of pointing ahead.
+static func let_hang(s: Dictionary, m: Dictionary) -> void:
+	var l := _palm(s, m, 0)
+	var r := _palm(s, m, 1)
+	var d := (r - l).normalized()
+	if (r - l).length() < 0.01:
+		return
+	var a := 0.0
+	for side in 2:
+		var arm: Array = m.arms[side]
+		var to := ((s.g[arm[1]] as Quaternion) * Vector3.UP + Vector3(0, -0.12, 0)).slide(d).normalized()
+		a += (s.g[arm[2]] as Quaternion * Vector3.UP).slide(d).normalized().signed_angle_to(to, d) * 0.5
+	var q := Quaternion(d, a)      # around the line through both palms: they stay together
+	for side in 2:
+		var hand: int = m.arms[side][2]
+		reach(s, m, side, Transform3D(Basis((q * s.g[hand] as Quaternion).normalized()), l + q * (s.x[hand] - l)), 1.0, true, false)
 
 
 ## Puts a palm onto a place with this outside. to: where the fingers point (nothing = as they do), turn: how much the hand follows.
@@ -623,7 +677,8 @@ static func _lay(s: Dictionary, m: Dictionary, side: int, at: Vector3, out: Vect
 	var hand: int = m.arms[side][2]
 	var g: Quaternion = s.g[hand]
 	var palm := g * Vector3(0, 0, 1)
-	var q := (Quaternion.IDENTITY.slerp(Quaternion(palm, -out), turn) if palm.dot(-out) > -0.99 else Quaternion.IDENTITY) * g
+	turn *= smoothstep(-0.98, -0.5, palm.dot(-out))      # a palm that faces away: there both ways round are as long and it would jump
+	var q := (Quaternion.IDENTITY.slerp(Quaternion(palm, -out), turn) if turn > 0.0 else Quaternion.IDENTITY) * g
 	if to != Vector3.ZERO:
 		var y := (to - out * to.dot(out)).normalized()
 		q = Basis(y.cross(-out), y, -out).get_rotation_quaternion()
@@ -864,6 +919,7 @@ static func apply(sk: Skeleton3D, p: Pose, m: Dictionary, cache: Dictionary, roo
 		to_touch(s, p, m)
 		to_lap(s, m)
 		keep_out(s, m)
+		clasp(s, p, m)
 		to_head(s, m)
 	write(sk, s, m, cache, root)
 	return s

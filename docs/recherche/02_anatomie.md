@@ -377,6 +377,44 @@ Zum Winken gibt es kaum Messungen an Menschen. Die besten Zahlen kommen aus eine
 
 **Folge:** In allen sechs Laufaufnahmen lag die Neigung nur in der Lende (13 bis 18°), der Brustkorb stand mit 3 bis 7° fast senkrecht darüber. Das sah nach herausgestreckter Brust aus. Jetzt neigt sich der ganze Rücken gleichmäßig. Die Gesamtneigung und der Blick bleiben, wie sie waren.
 
+### 3.9 Stehen: jeder auf seine Art
+
+| Größe | Wert | Quelle |
+|---|---|---|
+| Abstand der Fersen | 17 cm, 14° zwischen den Füßen, von Mensch zu Mensch sehr verschieden | [McIlroy und Maki 1997](https://doi.org/10.1016/s0268-0033(96)00040-x), 262 Personen, Zusammenfassung |
+| | 17,7 ± 4,7 cm, von 10 bis 28 cm, bei Großen mehr | [Schmidle u. a. 2022](https://doi.org/10.1007/s00415-022-11144-5), 24 ältere Personen |
+| Bleibt die Fußstellung gleich? | ja, über drei Tage (Übereinstimmung 0,84) | [Daffin u. a. 2024](https://doi.org/10.1016/j.msksp.2023.102896), 150 Personen, Zusammenfassung |
+| Last auf den Beinen, frei stehend | Frauen im Mittel 66 zu 34, Männer 58 zu 42; meist fast gleich oder rund 90 zu 10, keine Seite bevorzugt | [Prado-Rico und Duarte 2019](https://doi.org/10.1123/mc.2018-0081), 41 Personen |
+| Bleibende Verlagerung zur Seite | alle 199 ± 148 s | [Duarte und Zatsiorsky 1999](https://doi.org/10.1123/mcj.3.1.12), 10 Personen |
+| Kurzes Hin und Her | alle 49 ± 16 s | Duarte und Zatsiorsky 1999 |
+| Ältere | viermal seltener große Verlagerungen | [Prado u. a. 2011](https://doi.org/10.1016/j.gaitpost.2010.10.003), 38 Personen, Zusammenfassung |
+| Schiefstand des Beckens | 3,5 ± 1,7° | [Davidson u. a. 2025](https://doi.org/10.1177/00187208241249423), 21 Personen, Zusammenfassung |
+| Ellbogen am hängenden Arm | 15,5° (Mitte der Hälfte: 13 bis 18°) | [Yoshida u. a. 2022](https://doi.org/10.1186/s13018-022-03113-5), 158 Arme, Handflächen am Schenkel |
+| Arm vom Körper weg | 4,5° | Yoshida u. a. 2022 |
+
+**Nicht gefunden:** Drehung jedes einzelnen Fußes, Unterschied zwischen links und rechts, wie oft ein Fuß vorn steht, Beugung des freien Knies. Dafür stehen im Programm Startwerte nach Augenmaß.
+
+**Folge:** Vorher standen alle fast gleich, denn es gibt nur wenige Aufnahmen, und die eigene Abweichung betrug nur wenige Zentimeter. Jetzt hat jede Person ihre Fußstellung, ihr tragendes Bein, ihre Haltung von Becken, Rücken und Kopf und ihre Armhaltung. Sie sind in jeder Szene gleich, auch beim Reden. Bei 40 Zufallspersonen stehen die Füße 19 ± 5 cm auseinander und einer bis zu 17 cm vor dem anderen. Das Gewicht wechselt seltener als früher, aber öfter als gemessen: In einer Szene von zehn Sekunden sähe man sonst nichts.
+
+Beim Nachmessen fielen Fehler auf, die behoben sind: In drei Redeaufnahmen stand oder lag ein Fuß auf der Kante, weil der Sensor verrutscht war. Beim Losgehen und Anhalten drehte sich der Fuß erst nach dem Aufsetzen und rutschte dabei bis zu 3,6 cm, jetzt höchstens 1,5 cm. Beim Wechsel vom Anhalten ins Reden wurde ein Fuß manchmal über den Boden gezogen (bis zu 9 cm), jetzt macht er einen kleinen Schritt. Später kam ein vierter dazu, den keine Prüfung genannt hatte: Von 271 kleinen Schritten beim Reden und Warten schleiften 116 über den Boden. Jetzt hebt jeder Fuß dabei ein bis drei Zentimeter ab (Startwert nach Augenmaß).
+
+### 3.10 Hände, die gerade nichts tun
+
+| Größe | Wert | Quelle |
+|---|---|---|
+| Häufigste Handhaltung im Stehen beim Gespräch | hängende Arme, danach Hände vor dem Körper oder am eigenen Körper | [Hládek und Seeber 2025](https://arxiv.org/abs/2512.03636), 8 Personen |
+| Eine oder zwei Hände | 56 zu 44 % | [Çatak u. a. 2018](https://doi.org/10.1177/1747021817750110), 52 Personen, sitzend |
+| | 47 zu 53 % | [Casasanto und Jasmin 2010](https://doi.org/10.1371/journal.pone.0011805), 4 Politiker |
+| Halten nach dem Schlag | bei 39 % der Gesten, im Mittel 1,4 s | [Beattie 2018](https://www.gresham.ac.uk/sites/default/files/2018-04-04_GeoffreyBeattie_SpontaneousGestures-T.pdf), Vortrag, wohl nur rund 30 Gesten |
+| Zurücknehmen | bei 68 %, 0,46 s | Beattie 2018 |
+| Eigener Stil | Häufigkeit und Größe der Gesten bleiben bei einer Person ähnlich (r = 0,76 und 0,62) | [Chu u. a. 2014](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3970852/), 122 Personen |
+
+**Nicht gefunden:** was die andere Hand tut, während eine gestikuliert.
+
+**Folge:** Eine Hand bleibt nur oben, wenn sie selbst einen Schlag macht oder die andere Hand, die Hüfte oder den Kopf berührt. Sonst hängt sie. Vorher schwebte sie in 5,5 % der Redezeit halb erhoben, während die andere sprach, jetzt in 1,8 %. Von den Gesten sind 61 % einhändig, vorher waren es 42 %. Manche Personen falten im Stehen die Hände oder stützen eine auf die Hüfte. Wie oft das vorkommt, ist geschätzt.
+
+Zwei Prüfer bemängelten danach noch Hände, die lange seitlich am Handgelenk abgeknickt stehen. Mit dem Schlag darf eine Hand weiter abknicken. Was länger dauert, geht zurück in Richtung Unterarm: Mehr als 25° über 0,7 s kommen noch in 0,4 % der Redezeit vor, vorher in 4,3 %. Außerdem läuft eine ruhende Hand jetzt früher und weicher in die nächste Geste, statt in einer Viertelsekunde hochzuschnellen.
+
 ### Schluss für unser Programm
 
 - Grenzen als weiche Schranke bauen: Widerstand ab etwa 85 % des Werts, harte Grenze bei etwa 110 % (Startwert). Mittelwerte sind keine festen Anschläge.

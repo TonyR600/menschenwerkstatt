@@ -344,10 +344,12 @@ def pack():
             c["r"] = P.soft_hands(P.settle(P.soft_wrists(c["r"]), c.get("fps", 30)), c.get("fps", 30))
             if not k.startswith(("clap", "wave")):
                 c["r"] = P.firm_wrists(P.free_elbows(c["r"], c["pos"], c.get("fps", 30)), c["pos"], c.get("fps", 30))
+                c["r"] = P.straight_wrists(c["r"], c["pos"], c.get("fps", 30))
                 if k not in ODD and "angry" not in k:      # (their odd places are marked in the time of the recording)
                     c.update(P.no_haste(c))
         elif c["src"].startswith("BEAT"):
             c["r"] = P.soft_hands(P.firm_wrists(P.settle(c["r"], c.get("fps", 30)), c["pos"], c.get("fps", 30)), c.get("fps", 30))
+            c["r"] = P.straight_wrists(c["r"], c["pos"], c.get("fps", 30))
             c.update(P.no_haste(c))
             c["high"], c["frozen"], c["away"] = (f(c["r"], c["pos"], c["fps"]) for f in (P.heights, P.frozen, P.away))
             print("  %s frozen %d s away %d s" % (k, sum(b - a for a, b in c["frozen"]), sum(b - a for a, b in c["away"])), c["away"])
@@ -378,7 +380,7 @@ def pack():
             out[k] = P.eyes_up(c, 22.0 if "down" in k else 18.0 if k.startswith("stand") else 12.0)
         elif c["src"].startswith("BEAT"):
             still = hangs[k.rstrip("0123456789")[-1]]
-            c = out[k] = P.other_hand(P.opens(P.falls_in(P.unfold(P.uneven(P.tires(c, still), still)))), still)
+            c = out[k] = P.earns(P.other_hand(P.opens(P.falls_in(P.unfold(P.uneven(P.tires(c, still), still)))), still), still, k)
             c["high"], c["frozen"], c["away"] = (f(c["r"], c["pos"], c["fps"]) for f in (P.heights, P.frozen, P.away))
             c["strokes"] = P.strokes(c["r"], c["pos"], c["fps"])
             c["away"] = c["away"] + P.rocks(c) + P.aimless(c)
@@ -413,7 +415,7 @@ def pack():
             c = out["%s_%s" % (n, s)] = P.condense(out["%s_%s" % (n, s)], ODD.get("%s_%s" % (n, s), ()), name="%s_%s" % (n, s))
             if n == "talk_relaxed" and s == "m":      # the hand stays folded at the shoulder while the other one speaks
                 c["r"] = P.let_go(c["r"], c["pos"], c["fps"], "Left", 5.95, 8.3, hangs["m"], 0.9, 0.7)
-            c.update(P.other_hand(P.opens(P.falls_in(P.unfold(P.uneven(P.tires(c, hangs[s]), hangs[s])))), hangs[s]))
+            c.update(P.earns(P.other_hand(P.opens(P.falls_in(P.unfold(P.uneven(P.tires(c, hangs[s]), hangs[s])))), hangs[s]), hangs[s], n + "_" + s))
             c["strokes"], c["said"], c["high"], c["frozen"], c["away"] = P.strokes(c["r"], c["pos"], c["fps"]), P.begins(c["r"], c["pos"], c["fps"]), P.heights(c["r"], c["pos"], c["fps"]), P.frozen(c["r"], c["pos"], c["fps"]), P.away(c["r"], c["pos"], c["fps"], c.pop("odd")) + P.aimless(c)
             cast("%s_%s" % (n, s), c)
             c.update(P.nods(P.finger_life(P.living_holds(P.sympathy(P.lands(P.hang_down(P.no_loiter(P.ready(c, hangs[s]), hangs[s], n + "_" + s), hangs[s]))))), 0.6))
@@ -462,6 +464,7 @@ def pack():
         if c["loop"] and len(c.get("strides", ())) > 1:
             out[k] = P.same_ground(out[k])
         if c.get("tag") in ("idle", "talk") and c["src"].startswith(("Rocketbox", "BEAT", "CMU 141_16")) and not k.startswith("sit"):
+            out[k] = P.soles_down(out[k], k)
             out[k] = P.carry(P.stand_firm(out[k]), c)
             if c["tag"] == "idle":
                 out[k] = P.within_reach(P.slow_shift(out[k]))
@@ -480,6 +483,7 @@ def pack():
             if c["tag"] == "talk":      # what still rocks now that everybody stands on one leg or the other
                 c = P.less_rocking(c)
                 c = P.no_lurch(dict(c, r=M.smooth_signs(P.legs_to(c["r"], c["pos"], c["ank"]))), k)
+            c = P.lift_feet(c, k)
         elif c.get("tag") == "run" and c["loop"] and np.linalg.norm(c["vel"]) > 2.0:
             c = P.long_push(c, k)
         elif k.startswith("turn_") and "walk" not in k:
@@ -513,6 +517,7 @@ def write_list():
     o = ["# Bewegungen", "", "Diese Liste schreibt `pipeline/s15_library.py pack` aus `app/data/motion.mwd`: %d Clips, zusammen %d Minuten." % (len(clips), sum(c["frames"] / c.get("fps", head["fps"]) for c in clips.values()) / 60),
          "Was bei welcher Quelle zu nennen ist, steht in [SOURCES.md](../SOURCES.md).", "",
          "`@walk`, `@talk`, `@stand` und `@sit` sind keine Clips, sondern eine Wahl: Der Mensch geht, redet, steht oder sitzt auf die eigene Art.",
+         "Bei `@stand` bleiben Fußstellung, tragendes Bein und Haltung einer Person in jeder Szene gleich. Manche falten dabei die Hände oder stützen eine auf die Hüfte.",
          "`_m` und `_w` am Ende heißen: von einem Mann oder einer Frau aufgenommen. Beides passt auf jeden Körper.", "", "| Quelle | Lizenz | Clips |", "|---|---|---|"]
     o += ["| %s | %s | %d |" % (k[0], k[1], n) for k, n in sorted(who.items(), key=lambda q: -q[1])]
     for t, name in KIND.items():

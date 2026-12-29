@@ -275,6 +275,27 @@ def firm_wrists(r, pos, fps):
     return smooth_signs(r)
 
 
+def straight_wrists(r, pos, fps, free=9.0, much=0.65):
+    """While somebody talks the hand leans out of the line of the forearm for a moment, with the stroke. What lasts longer than
+    that looks like a cramp, most of all sideways: it goes back towards the line. Hands that hold each other stay."""
+    r = smooth_signs(r)
+    G, X = M.fk(r, pos)
+    apart = np.linalg.norm(X[:, IX["LeftHand"]] - X[:, IX["RightHand"]], axis=1)
+    alone = smooth(np.clip((apart - 0.20) / 0.10, 0, 1), 0.3, fps)
+    for S in ("Left", "Right"):
+        i = IX[S + "Hand"]
+        q = qmul(np.broadcast_to(qinv(REST[i]), (len(r), 4)), r[:, i])
+        q = q * np.sign(q[:, 3:] + 1e-12)
+        t = q * [0, 1, 0, 1]
+        t = t / np.maximum(np.linalg.norm(t, axis=1, keepdims=True), 1e-6)
+        v = np.degrees(rv(qmul(q, qinv(t))))
+        lasts = np.stack([smooth(v[:, k], 0.35, fps) for k in range(3)], 1) * [0.8, 1, 1.15]
+        a = np.linalg.norm(lasts, axis=1, keepdims=True)
+        off = lasts / np.maximum(a, 1e-6) * np.maximum(a - free, 0) * much * alone[:, None]
+        r[:, i] = qmul(np.broadcast_to(REST[i], (len(r), 4)), qmul(quat(np.radians(v - off)), t))
+    return smooth_signs(r)
+
+
 def free_elbows(r, pos, fps, back=34.0, away_=7.0):
     """An elbow that stays at the ribs while the forearm points out to the side looks tied on, and few shoulders can turn that far.
     The elbow gives way backwards and a little outwards, the hand stays about where it is."""
@@ -1405,7 +1426,7 @@ def tires(c, rest, after=0.55):
             a0, b0 = i / fps + after, b / fps
             if b0 - a0 > 1.0:
                 t = np.arange(n) / fps
-                w = np.maximum(w, _ease((t - a0) / 0.85) * (1 - _ease((t - b0 + 0.35) / 0.60)))
+                w = np.maximum(w, _ease((t - a0) / 0.85) * (1 - _ease((t - b0 + 0.75) / 1.0)))
                 done.append((S[0], round(a0, 1), round(b0, 1)))
             i = b + 1
         if w.max() > 0:
@@ -1438,6 +1459,73 @@ def uneven(c, rest, late=0.13, less=0.38):
             j = IX[name]
             r[:, j] = slerp(q[i, j], q[i + 1, j], u)
     _towards(r, S, rest, np.clip(w, 0, 1) * less, 0.0, fps, 0.8)
+    return dict(c, r=smooth_signs(r))
+
+
+def earns(c, rest, name="", stroke=0.50, hold=0.45, most=1.5):
+    """While one hand talks the other one either joins in or rests. Half a gesture is neither: a hand that comes up a little and
+    waits there, or stays in the air long after its last stroke, hangs instead. What earns a hand its place in the air: a
+    stroke that arrives at least half way up, or touching the other hand, the hip or the head."""
+    r, pos, fps, n = smooth_signs(c["r"].copy()), c["pos"], c.get("fps", 30), len(c["r"])
+    G, X = M.fk(r, pos)
+    up = {S: _raised(r, pos, S)[0] for S in ("Left", "Right")}
+    h = {S: X[:, IX[S + "Hand"]] - X[:, IX["UpperChest"]] for S in up}
+    v = {S: np.linalg.norm(np.gradient(smooth(h[S], 0.08, fps), axis=0), axis=1) * fps for S in up}
+    busy = {S: smooth((up[S] * (0.25 + np.minimum(v[S], 1.5)))[:, None], 0.8, fps)[:, 0] for S in up}
+
+    def own(S, a, b):
+        """Strokes that arrive raised -> [[starts, arrives]] in frames"""
+        o = []
+        for i in range(max(a, 1), min(b, n - 1)):
+            if v[S][i] > stroke and v[S][i] >= v[S][i - 1] and v[S][i] > v[S][i + 1]:
+                k = i
+                while k < b - 1 and v[S][k] > 0.4 * v[S][i] and v[S][k + 1] <= v[S][k] + 1e-4:
+                    k += 1
+                if up[S][k] > 0.42 and up[S][k] > up[S][i] - 0.25:      # not the way down
+                    o.append([i, k])
+        return o
+
+    beats = {S: np.array([i for i, _ in own(S, 0, n)] + [-9 * fps]) for S in up}
+    near = np.linalg.norm(h["Left"] - h["Right"], axis=1) < 0.20
+    lies = {S: near | (np.linalg.norm(X[:, IX[S + "Hand"]] - X[:, IX["Head"]], axis=1) < 0.24) for S in up}
+    for k, a, b in held(c):
+        for S in up:
+            if k in ("clasp", "hip" + S[0]):
+                lies[S][int(a * fps):int(b * fps) + 1] = True
+    t = np.arange(n) / fps
+    done = []
+    for S, T in (("Left", "Right"), ("Right", "Left")):
+        w = np.zeros(n)
+        e = np.flatnonzero(np.diff(np.concatenate([[0], (up[S] > 0.05).astype(int), [0]])))
+        for a, b in zip(e[::2], e[1::2]):
+            if b - a < 0.3 * fps:
+                continue
+            good = own(S, a, b)      # what it is up for
+            on = np.flatnonzero(np.diff(np.concatenate([[0], lies[S][a:b].astype(int), [0]])))
+            good = sorted(good + [[a + x, a + y - 1] for x, y in zip(on[::2], on[1::2]) if y - x > 0.25 * fps])
+            gaps, last = [], a - 0.5 * fps
+            for x, y in good:
+                gaps.append((last, x))
+                last = max(last, y)
+            gaps.append((last, b + 0.5 * fps))
+            for k, (x, y) in enumerate(gaps):
+                first, end = k == 0, k == len(gaps) - 1
+                i, j = int(max(x, 0)), int(min(y, n - 1)) + 1
+                talks = ((beats[T] > x + 0.15 * fps) & (beats[T] < y - 0.05 * fps)).any()
+                if not talks and busy[T][i:j].mean() < 1.15 * busy[S][i:j].mean():      # it is the one that talks
+                    continue
+                if (y - x) / fps < (0.9 if first or end else most):
+                    continue
+                f0 = x / fps + (0.0 if first else hold)
+                f1 = y / fps + (0.0 if end else 0.12)      # up again takes as long as people take for it, not a jerk into the stroke
+                if f1 - f0 < 0.5:
+                    continue
+                w = np.maximum(w, _ease((t - f0) / (0.3 if first else 0.65)) * (1 - _ease((t - f1 + (0.3 if end else 0.9)) / (0.3 if end else 0.9))))
+                done.append((S[0], round(float(max(f0, 0)), 1), round(float(f1), 1)))
+        if w.max() > 0:
+            _towards(r, S, rest, w * 0.94, 0.05, fps)
+    if done:
+        print("  %-18s rests instead of hovering" % name, done)
     return dict(c, r=smooth_signs(r))
 
 
@@ -2749,6 +2837,81 @@ def legs_to(r, pos, ank):
         r[:, jl] = qmul(qinv(gu), gl)
         r[:, jf] = qmul(qinv(gl), G[:, jf])
     return r
+
+
+def soles_down(c, name=""):
+    """A foot that stands lies flat from side to side. In some recordings of talks the sensor of a foot had slipped: there it stood
+    on its edge or lay on its side. The heel may be up, that is how a free leg rests."""
+    r, ank, fps = c["r"].copy(), c["ank"].copy(), c.get("fps", 30)
+    n = len(r)
+    G, _ = M.fk(r, c["pos"])
+    axis = lambda *v: np.broadcast_to(E_(*v), (n, 3))
+    worst = []
+    for s, S in enumerate(("Left", "Right")):
+        j = IX[S + "Foot"]
+        sole = qmul(G[:, j], np.broadcast_to(qinv(GREST[j]), (n, 4)))
+        x, up = qrot(sole, axis(1, 0, 0)), qrot(sole, axis(0, 1, 0))
+        roll = np.arctan2(x[:, 1], up[:, 1])
+        on = c["con"][:, s] > 0
+        w = np.clip(smooth(on.astype(float)[:, None], 0.08, fps)[:, 0], 0, 1)
+        may = lambda deg: np.radians(deg) * np.tanh(roll / np.radians(deg))
+        q = quat(np.stack([0 * roll, 0 * roll, w * may(2.0) + (1 - w) * may(14.0) - roll], 1))
+        new = qmul(sole, q)
+        worst.append(np.degrees(np.abs(roll[on]).max()) if on.any() else 0.0)
+        ball = axis(0, -0.066, 0.143)
+        ank[:, s] += (qrot(sole, ball) - qrot(new, ball)) * [1, 0, 1]
+        low = np.minimum(qrot(new, ball)[:, 1], qrot(new, axis(0, -0.066, -0.055))[:, 1]) + ank[:, s, 1]
+        far = np.clip((np.abs(roll) - np.radians(2)) / np.radians(4), 0, 1)      # it is as high as it was where nothing is wrong
+        ank[:, s, 1] -= low * w * smooth(far[:, None], 0.08, fps)[:, 0]
+        r[:, j] = qmul(qinv(G[:, PAR[j]]), qmul(new, np.broadcast_to(GREST[j], (n, 4))))
+    if max(worst) < 3.0:
+        return c
+    print("  %-18s soles down: they stood up to %.0f and %.0f degrees on their edge" % (name, *worst))
+    r = smooth_signs(r)
+    return dict(c, r=smooth_signs(legs_to(r, c["pos"], ank)), ank=ank)
+
+
+def lift_feet(c, name=""):
+    """Whoever shifts a foot while talking or waiting lifts it, by one to three centimetres. In the recordings half of these small
+    steps slid over the ground. Higher in the middle of the way, and the foot goes on only when it is up."""
+    r, ank, fps = c["r"].copy(), c["ank"].copy(), c.get("fps", 30)
+    n = len(r)
+    con = c["con"].reshape(n, 2) > 0
+    if con.all(1).mean() < 0.45 or c["loop"] and np.linalg.norm(c["vel"]) > 0.2:
+        return c
+    G, _ = M.fk(r, c["pos"])
+    axis = lambda *v: np.broadcast_to(E_(*v), (n, 3))
+    done = 0
+    for s, S in enumerate(("Left", "Right")):
+        j = IX[S + "Foot"]
+        sole = qmul(G[:, j], np.broadcast_to(qinv(GREST[j]), (n, 4)))
+        ball = qrot(sole, axis(0, -0.066, 0.143)) + ank[:, s]
+        low = np.minimum(ball[:, 1], (qrot(sole, axis(0, -0.066, -0.055)) + ank[:, s])[:, 1])
+        e = np.flatnonzero(np.diff(np.concatenate([[0], (~con[:, s]).astype(int), [0]])))
+        for a, b in zip(e[::2], e[1::2]):
+            a, b = max(a - 1, 0), min(b, n - 1)
+            way = ball[b] - ball[a]
+            far = np.linalg.norm(way * [1, 0, 1])
+            if a == 0 or b == n - 1 or b - a < 3 or far < 0.015:
+                continue
+            u = np.arange(b - a + 1) / (b - a)
+            soft = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1))
+            edge = min(0.10 * fps / (b - a), 0.45)
+            up = min(0.012 + 0.12 * far, 0.030) * soft(np.minimum(u, 1 - u) / max(edge, 0.3))
+            lift = np.maximum(up - np.maximum(low[a:b + 1], 0), 0)
+            if lift.max() < 0.004:
+                continue
+            # the way over the ground: not before it is up, and there before it is down
+            go = soft((u - 0.5 * edge) / (1 - edge))[:, None]
+            much = min(lift.max() / 0.008, 1.0)
+            on = ball[a] + way * go - ball[a:b + 1]
+            ank[a:b + 1, s] += on * [much, 0, much]
+            ank[a:b + 1, s, 1] += lift
+            done += 1
+    if not done:
+        return c
+    print("  %-18s lifts the feet in %d steps" % (name, done))
+    return dict(c, r=M.smooth_signs(legs_to(r, c["pos"], ank)), ank=ank)
 
 
 def balance(c, name=""):

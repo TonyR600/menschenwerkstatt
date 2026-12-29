@@ -4,6 +4,7 @@ Diese Liste schreibt `pipeline/s15_library.py pack` aus `app/data/motion.mwd`: 3
 Was bei welcher Quelle zu nennen ist, steht in [SOURCES.md](../SOURCES.md).
 
 `@walk`, `@talk`, `@stand` und `@sit` sind keine Clips, sondern eine Wahl: Der Mensch geht, redet, steht oder sitzt auf die eigene Art.
+Bei `@stand` bleiben Fußstellung, tragendes Bein und Haltung einer Person in jeder Szene gleich. Manche falten dabei die Hände oder stützen eine auf die Hüfte.
 `_m` und `_w` am Ende heißen: von einem Mann oder einer Frau aufgenommen. Beides passt auf jeden Körper.
 
 | Quelle | Lizenz | Clips |
@@ -68,7 +69,7 @@ Was bei welcher Quelle zu nennen ist, steht in [SOURCES.md](../SOURCES.md).
 | `clap_m` | 7,0 s |  | Rocketbox m_claphands_01 | MIT |
 | `clap_w` | 16,0 s |  | Rocketbox f_claphands_01 | MIT |
 | `disagree2_m` | 2,4 s |  | Rocketbox m_gestic_listen_deny_04 | MIT |
-| `disagree2_w` | 3,8 s |  | Rocketbox f_gestic_listen_deny_04 | MIT |
+| `disagree2_w` | 3,7 s |  | Rocketbox f_gestic_listen_deny_04 | MIT |
 | `disagree_m` | 3,0 s |  | Rocketbox m_gestic_listen_deny_01 | MIT |
 | `disagree_w` | 3,2 s |  | Rocketbox f_gestic_listen_deny_01 | MIT |
 | `invite_sit_m` | 4,4 s |  | Rocketbox m_invite_sit | MIT |
@@ -81,12 +82,12 @@ Was bei welcher Quelle zu nennen ist, steht in [SOURCES.md](../SOURCES.md).
 | `listen_relaxed_m` | 35,3 s | ja | Rocketbox m_gestic_listen_relaxed_01 | MIT |
 | `listen_relaxed_w` | 29,0 s | ja | Rocketbox f_gestic_listen_relaxed_01 | MIT |
 | `listen_w` | 20,9 s | ja | Rocketbox f_gestic_listen_neutral_01 | MIT |
-| `moderate_m` | 32,7 s | ja | Rocketbox m_moderate_01 | MIT |
+| `moderate_m` | 32,6 s | ja | Rocketbox m_moderate_01 | MIT |
 | `moderate_w` | 30,7 s | ja | Rocketbox f_moderate_01 | MIT |
 | `phone_m` | 31,4 s | ja | Rocketbox m_cell_phone_talk_01 | MIT |
 | `phone_w` | 40,6 s | ja | Rocketbox f_cell_phone_talk_01 | MIT |
 | `present_left_m` | 22,7 s |  | Rocketbox m_gestic_presentation_left_01 | MIT |
-| `present_left_w` | 16,6 s |  | Rocketbox f_gestic_presentation_left_01 | MIT |
+| `present_left_w` | 16,5 s |  | Rocketbox f_gestic_presentation_left_01 | MIT |
 | `present_right_m` | 25,3 s |  | Rocketbox m_gestic_presentation_right_01 | MIT |
 | `present_right_w` | 14,5 s |  | Rocketbox f_gestic_presentation_right_01 | MIT |
 | `shrug2_m` | 3,6 s |  | Rocketbox m_gestic_shrug_02 | MIT |
@@ -95,33 +96,33 @@ Was bei welcher Quelle zu nennen ist, steht in [SOURCES.md](../SOURCES.md).
 | `shrug_w` | 1,9 s |  | Rocketbox f_gestic_shrug_01 | MIT |
 | `sit_talk_m` | 22,0 s |  | Rocketbox m_sit_chair_idle_neutral_01, BEAT 1_wayne_0_5_5 | MIT, Apache-2.0 |
 | `sit_talk_w` | 22,0 s |  | Rocketbox f_sit_chair_idle_neutral_01, BEAT 9_miranda_0_1_1 | MIT, Apache-2.0 |
-| `speech_m1` | 72,8 s |  | BEAT 1_wayne_0_5_5 | Apache-2.0 |
-| `speech_m10` | 68,5 s |  | BEAT 1_wayne_0_12_12 | Apache-2.0 |
-| `speech_m11` | 74,5 s |  | BEAT 3_solomon_0_40_40 | Apache-2.0 |
-| `speech_m12` | 51,4 s |  | BEAT 1_wayne_0_41_41 | Apache-2.0 |
+| `speech_m1` | 72,7 s |  | BEAT 1_wayne_0_5_5 | Apache-2.0 |
+| `speech_m10` | 68,3 s |  | BEAT 1_wayne_0_12_12 | Apache-2.0 |
+| `speech_m11` | 74,0 s |  | BEAT 3_solomon_0_40_40 | Apache-2.0 |
+| `speech_m12` | 51,1 s |  | BEAT 1_wayne_0_41_41 | Apache-2.0 |
 | `speech_m13` | 61,8 s |  | BEAT 1_wayne_0_9_9 | Apache-2.0 |
-| `speech_m2` | 70,0 s |  | BEAT 2_scott_0_1_1 | Apache-2.0 |
-| `speech_m3` | 99,7 s |  | BEAT 2_scott_0_12_12 | Apache-2.0 |
-| `speech_m4` | 82,9 s |  | BEAT 4_lawrence_0_20_20 | Apache-2.0 |
-| `speech_m5` | 63,1 s |  | BEAT 1_wayne_0_20_20 | Apache-2.0 |
-| `speech_m6` | 68,1 s |  | BEAT 2_scott_0_30_30 | Apache-2.0 |
-| `speech_m7` | 33,5 s |  | BEAT 1_wayne_0_55_55 | Apache-2.0 |
-| `speech_m8` | 72,0 s |  | BEAT 1_wayne_0_28_28 | Apache-2.0 |
+| `speech_m2` | 69,8 s |  | BEAT 2_scott_0_1_1 | Apache-2.0 |
+| `speech_m3` | 99,1 s |  | BEAT 2_scott_0_12_12 | Apache-2.0 |
+| `speech_m4` | 81,9 s |  | BEAT 4_lawrence_0_20_20 | Apache-2.0 |
+| `speech_m5` | 63,0 s |  | BEAT 1_wayne_0_20_20 | Apache-2.0 |
+| `speech_m6` | 67,7 s |  | BEAT 2_scott_0_30_30 | Apache-2.0 |
+| `speech_m7` | 33,4 s |  | BEAT 1_wayne_0_55_55 | Apache-2.0 |
+| `speech_m8` | 71,9 s |  | BEAT 1_wayne_0_28_28 | Apache-2.0 |
 | `speech_m9` | 79,7 s |  | BEAT 11_nidal_0_20_20 | Apache-2.0 |
-| `speech_w1` | 57,0 s |  | BEAT 9_miranda_0_1_1 | Apache-2.0 |
-| `speech_w10` | 64,8 s |  | BEAT 10_kieks_0_4_4 | Apache-2.0 |
-| `speech_w11` | 79,1 s |  | BEAT 30_katya_0_3_3 | Apache-2.0 |
-| `speech_w12` | 70,9 s |  | BEAT 21_ayana_0_9_9 | Apache-2.0 |
-| `speech_w13` | 44,0 s |  | BEAT 6_carla_0_41_41 | Apache-2.0 |
-| `speech_w14` | 92,0 s |  | BEAT 29_hanieh_0_4_4 | Apache-2.0 |
-| `speech_w2` | 79,9 s |  | BEAT 6_carla_0_5_5 | Apache-2.0 |
-| `speech_w3` | 72,7 s |  | BEAT 7_sophie_0_5_5 | Apache-2.0 |
-| `speech_w4` | 61,5 s |  | BEAT 8_catherine_0_5_5 | Apache-2.0 |
-| `speech_w5` | 78,5 s |  | BEAT 9_miranda_0_12_12 | Apache-2.0 |
-| `speech_w6` | 58,7 s |  | BEAT 6_carla_0_20_20 | Apache-2.0 |
-| `speech_w7` | 89,0 s |  | BEAT 23_hailing_0_4_4 | Apache-2.0 |
-| `speech_w8` | 69,8 s |  | BEAT 30_katya_0_10_10 | Apache-2.0 |
-| `speech_w9` | 68,4 s |  | BEAT 10_kieks_0_6_6 | Apache-2.0 |
+| `speech_w1` | 56,6 s |  | BEAT 9_miranda_0_1_1 | Apache-2.0 |
+| `speech_w10` | 64,7 s |  | BEAT 10_kieks_0_4_4 | Apache-2.0 |
+| `speech_w11` | 78,8 s |  | BEAT 30_katya_0_3_3 | Apache-2.0 |
+| `speech_w12` | 70,6 s |  | BEAT 21_ayana_0_9_9 | Apache-2.0 |
+| `speech_w13` | 43,9 s |  | BEAT 6_carla_0_41_41 | Apache-2.0 |
+| `speech_w14` | 91,9 s |  | BEAT 29_hanieh_0_4_4 | Apache-2.0 |
+| `speech_w2` | 79,4 s |  | BEAT 6_carla_0_5_5 | Apache-2.0 |
+| `speech_w3` | 72,4 s |  | BEAT 7_sophie_0_5_5 | Apache-2.0 |
+| `speech_w4` | 61,1 s |  | BEAT 8_catherine_0_5_5 | Apache-2.0 |
+| `speech_w5` | 77,4 s |  | BEAT 9_miranda_0_12_12 | Apache-2.0 |
+| `speech_w6` | 58,4 s |  | BEAT 6_carla_0_20_20 | Apache-2.0 |
+| `speech_w7` | 88,7 s |  | BEAT 23_hailing_0_4_4 | Apache-2.0 |
+| `speech_w8` | 69,6 s |  | BEAT 30_katya_0_10_10 | Apache-2.0 |
+| `speech_w9` | 68,3 s |  | BEAT 10_kieks_0_6_6 | Apache-2.0 |
 | `talk2_m` | 34,2 s | ja | Rocketbox m_gestic_talk_neutral_02 | MIT |
 | `talk2_w` | 22,8 s | ja | Rocketbox f_gestic_talk_neutral_02 | MIT |
 | `talk3_m` | 36,6 s | ja | Rocketbox m_gestic_talk_neutral_03 | MIT |
@@ -129,7 +130,7 @@ Was bei welcher Quelle zu nennen ist, steht in [SOURCES.md](../SOURCES.md).
 | `talk4_m` | 51,9 s |  | Rocketbox m_gestic_talk_neutral_04 | MIT |
 | `talk4_w` | 33,2 s |  | Rocketbox f_gestic_talk_neutral_04 | MIT |
 | `talk5_m` | 34,7 s |  | Rocketbox m_gestic_talk_neutral_05 | MIT |
-| `talk5_w` | 34,3 s |  | Rocketbox f_gestic_talk_neutral_05 | MIT |
+| `talk5_w` | 34,2 s |  | Rocketbox f_gestic_talk_neutral_05 | MIT |
 | `talk_angry_m` | 33,2 s |  | Rocketbox m_gestic_talk_angry_02 | MIT |
 | `talk_angry_w` | 34,9 s |  | Rocketbox f_gestic_talk_angry_02 | MIT |
 | `talk_excited_m` | 18,5 s | ja | Rocketbox m_gestic_talk_excited_01 | MIT |

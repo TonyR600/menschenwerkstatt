@@ -32,6 +32,12 @@ var photo := {}             ## head made from pictures: {skin: picture as text, 
 var seed := 1
 
 
+## What the habits of a person hang on: two people with the same name still walk and stand each in their own way, and a new
+## name does not change anybody who was made by chance.
+func self_() -> String:
+	return "#%d" % seed if seed != 1 else name
+
+
 func to_dict() -> Dictionary:
 	var d := {format = "menschenwerkstatt-person", version = VERSION}
 	for k: String in ["name", "sex", "age", "height", "muscle", "weight", "proportions", "african", "asian", "bust", "firmness", "features", "details", "expression", "skin", "eyes", "hair", "outfit", "photo", "seed"]:

@@ -49,14 +49,15 @@ Haare zählten nicht mit. Die Szenen blieben im Wesentlichen gleich. Vorher lag 
 | 18 | 7,9 / 8,3 | 7,8 / 8,4 | 7,1 / 7,6 | 7,7 / 7,7 | 7,7 / 8,2 | **7,6 / 8,0** |
 | 19 | 7,8 / 8,2 | 7,8 / 8,2 | 7,5 / 7,9 | 7,6 / 8,2 | 7,6 / 8,0 | **7,7 / 8,1** |
 | 20 | 8,0 / 7,9 | 8,1 / 8,0 | 7,5 / 7,5 | 7,6 / 7,4 | 7,8 / 8,0 | **7,8 / 7,7** |
+| 21 | 8,1 / 8,4 | 8,0 / 8,1 | 7,6 / 7,8 | 7,5 / 7,7 | 7,9 / 8,3 | **7,8 / 8,1** |
 
 Skala dieser Prüfungen: 7 = gutes modernes Spiel, 8 = Zwischenszenen und Fortbewegung im Spiel auf dem Stand großer Produktionen,
 9 = deren Filmszenen.
 
 **Auch hier ist das Ziel von 8,5 nicht erreicht.** Die Bewegung liegt bei rund 8 und bleibt dort: In den letzten vier Runden gab es Noten
-von 7,6 bis 8,1, im Mittel 7,8. Der gleiche Stand bekommt von zwei Prüfern bis zu einem halben Punkt Unterschied, einzelne Bereiche mehr.
-Gehen und Laufen sind am besten, Gesten beim Reden und das Drehen auf der Stelle am schwächsten. Beide Prüfer der Runde 20 nennen außerdem,
-dass alle Figuren die gleiche Grundhaltung haben. Die Prüfer sahen Bildfolgen, keinen
+von 7,6 bis 8,1, im Mittel knapp 7,9. Der gleiche Stand bekommt von zwei Prüfern bis zu einem halben Punkt Unterschied, einzelne Bereiche mehr.
+Gehen und Laufen sind am besten, Gesten beim Reden, Drehen und Winken am schwächsten. Beide Prüfer der Runde 20 nannten außerdem, dass alle
+Figuren die gleiche Grundhaltung haben. Seither hat jede ihre eigene (Abschnitt 3.9 der Anatomie). Die Prüfer sahen Bildfolgen, keinen
 laufenden Film. Feines Zittern oder falsche Beschleunigung können ihnen entgangen sein.
 
 **Wie weit man diesen Noten trauen kann:** Ein Mensch sah nach Runde 17 im laufenden Film sofort, was keine Prüfung genannt hatte: Die
@@ -65,7 +66,13 @@ Knie und Gleichgewicht nach der Anatomie neu gebaut (`docs/recherche/02_anatomie
 Stand danach. Nach Runde 19 sah derselbe Mensch wieder drei Fehler, die keine Prüfung genannt hatte: Beim Winken schaukelte der ganze
 Körper, beim Gehen waren Arm und Hand steif, beim Laufen stand die Brust heraus. Alle drei sind nach Messwerten behoben (Abschnitte 3.6
 bis 3.8). Runde 20 zeigt den Stand danach, nur fanden beide Prüfer das Winken nun zu zaghaft. Seither schwingt der Unterarm so weit wie in
-der Aufnahme eines echten Menschen, 40 statt 30 Grad. Das ist nicht neu bewertet.
+der Aufnahme eines echten Menschen, 40 statt 30 Grad.
+
+Runde 21 zeigt den Stand mit eigener Grundhaltung und ruhender zweiter Hand beim Reden. Beide Prüfer bemängelten noch lange seitlich geknickte
+Handgelenke, gleiche Gesten bei verschiedenen Personen und eine beim Winken starre Hand mit unbewegtem Rumpf. Die ersten beiden Punkte
+sind danach angegangen, aber nicht neu bewertet: Eine Hand steht noch in 0,4 % der Redezeit länger deutlich
+abgeknickt, vorher waren es 4,3 %, und für dieselben Worte zeigen von hundert
+Paaren etwa 15 dieselbe Geste, vorher waren es 21.
 
 ## Was das heißt
 

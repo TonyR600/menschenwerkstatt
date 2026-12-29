@@ -83,7 +83,7 @@ func build(r: RefCounted = null) -> void:
 	fitted = Motion.fit(skeleton)
 	fitted.ankle = [joints.LeftFoot.y, joints.RightFoot.y]      # over the ground as the person was built, shoes included
 	fitted.merge(_girth())
-	fitted.who = {male = recipe.sex > 0.5, age = recipe.age, own = recipe.name.hash(), gait = Motion.Gait().own(recipe.sex, recipe.age, recipe.name)}
+	fitted.who = {male = recipe.sex > 0.5, age = recipe.age, own = recipe.self_().hash(), gait = Motion.Gait().own(recipe.sex, recipe.age, recipe.self_())}
 	skin = Rig.make_skin(skeleton, binds)
 	# clothes, hair and face do not need each other
 	var got := {}
@@ -522,8 +522,10 @@ func show_moment(perf: RefCounted, t: float) -> Dictionary:
 		var i := Motion.bone("LeftHand" if g.side == 0 else "RightHand")
 		var b := Basis.from_euler(g.euler * (PI / 180.0)) * Basis(s.g[i]) if g.euler != Vector3.ZERO else Basis(s.g[i])
 		Motion.reach(s, fitted, g.side, Transform3D(b, g.at), g.weight, g.euler != Vector3.ZERO)
+		e.pose.touch[2] *= 1.0 - float(g.weight)      # a hand that is wanted elsewhere lets go of the other one
 	Motion.to_lap(s, fitted)
 	Motion.keep_out(s, fitted)
+	Motion.clasp(s, e.pose, fitted)
 	Motion.to_head(s, fitted)
 	Motion.write(skeleton, s, fitted, _helper_cache, e.root)
 	look(e.eyes[0], e.eyes[1])

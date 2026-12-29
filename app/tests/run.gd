@@ -575,6 +575,222 @@ func test_running_back() -> void:
 		check(ribs > loins and ribs - loins < 9.0 and ribs > 5.0 and ribs < 18.0, "%s: loins lean %.0f, ribs %.0f degrees" % [n, loins, ribs])
 
 
+## In no recording of somebody who stands a foot stands on its edge. (In three of them the sensor of a foot had slipped.)
+func test_flat_soles() -> void:
+	var up := Quaternion(Rig.profile()["LeftFoot"].global).inverse() * Vector3(1, 0, 0)
+	for n: String in Motion.names("talk") + Motion.names("idle"):
+		var bad := 0
+		var all := 0
+		for i in 30:
+			var p: RefCounted = Motion.sample(n, Motion.length(n) * i / 30.0)
+			if p.hips.y < 0.85:
+				continue
+			for k in 2:
+				if p.contact[k] > 0.95:
+					all += 1
+					bad += 1 if absf(rad_to_deg(asin(clampf((Play._sole(p, k) * up).y, -1.0, 1.0)))) > 9.0 else 0
+		check(bad <= all * 0.05, "%s: a sole stands on its edge in %d of %d moments" % [n, bad, all])
+
+
+## Who comes to a stand and begins to talk, or talks and stops, does not drag a foot over the ground: it stays or is lifted.
+func test_no_dragging() -> void:
+	for n: int in [13, 49, 9]:
+		var f: Node3D = Figure.new()
+		f.with_shapes = false
+		root.add_child(f)
+		f.build(People.random(n, {sex = 1.0}))
+		var toe: float = f.joints.LeftToes.z - f.joints.LeftFoot.z
+		var rest := Quaternion(Rig.profile()["LeftFoot"].global).inverse()
+		var p: RefCounted = Play.new()
+		p.clips = [{clip = "@walk", start = 0.0, length = 2.6, speed = 1.35}, {clip = "@talk", start = 2.6, length = 4.0}, {clip = "@stand", start = 6.6, length = 3.0}]
+		p.speech = [{text = "Guten Morgen, wir haben heute viel vor.", start = 3.0, lang = "de", rate = 1.0}]
+		p.life.glance = 0.0
+		var from := [null, null]
+		var far := 0.0
+		for i in range(int(2.0 * 15), int(9.0 * 15)):
+			var e: Dictionary = p.evaluate(i / 15.0, f.fitted)
+			var s := Motion.solve(e.pose, f.fitted)
+			for k in 2:
+				var foot := Motion.bone("LeftFoot" if k == 0 else "RightFoot")
+				var x: Vector3 = e.root * (s.x[foot] + s.g[foot] * rest * Vector3(0, -f.fitted.ankle[k], toe))
+				if e.pose.contact[k] < 0.95 or x.y > 0.007:
+					from[k] = null
+				elif from[k] == null:
+					from[k] = x
+				else:
+					far = maxf(far, Vector2(x.x - from[k].x, x.z - from[k].z).length())
+		check(far < 0.030, "person %d drags a foot %.1f cm" % [n, far * 100.0])
+		f.free()
+
+
+## Everybody stands in a way of their own, the same in every scene: feet closer or wider, now the left and now the right one in
+## front, on this leg or on that one. And nobody stands in a way people do not.
+func test_own_stance() -> void:
+	var wide := []
+	var ahead := []
+	var load := []
+	for k in 16:
+		var f: Node3D = Figure.new()
+		f.with_shapes = false
+		root.add_child(f)
+		f.build(People.random(900 + k, {sex = float(k % 2)}))
+		var place := []
+		for seed: int in [1, 4]:
+			var p: RefCounted = Play.of("@stand")
+			p.clips[0].length = 9.0
+			p.seed = seed
+			var sum := Vector3.ZERO
+			for i in 12:
+				var s := Motion.solve(p.evaluate(0.3 + i * 0.4, f.fitted).pose, f.fitted)
+				var hips: Quaternion = (s.g[0] as Quaternion) * Quaternion(Rig.profile().Hips.global).inverse()
+				var front := (hips * Vector3(0, 0, 1) * Vector3(1, 0, 1)).normalized()
+				var left := Vector3.UP.cross(front)
+				var d: Vector3 = s.x[Motion.bone("LeftFoot")] - s.x[Motion.bone("RightFoot")]
+				var h: Vector3 = s.x[0] - s.x[Motion.bone("RightFoot")]
+				sum += Vector3(d.dot(left), d.dot(front), h.dot(left) / d.dot(left)) / 12.0
+			place.append(sum)
+		wide.append(place[0].x * 1000.0)
+		ahead.append(place[0].y * 1000.0)
+		load.append(place[0].z)
+		check(place[0].x > 0.07 and place[0].x < 0.36 and place[0].z > 0.08 and place[0].z < 0.92, "person %d: feet %.0f mm apart, %.0f %% on the left leg" % [k, place[0].x * 1000.0, place[0].z * 100.0])
+		check((place[0] - place[1] as Vector3).length() < 0.2 and absf(place[0].y - place[1].y) < 0.07, "person %d stands the same way in another scene" % k)
+		f.free()
+	var spread := func(l: Array) -> float:
+		var mean: float = l.reduce(func(a: float, b: float) -> float: return a + b) / l.size()
+		return sqrt(l.reduce(func(a: float, b: float) -> float: return a + (b - mean) * (b - mean), 0.0) / l.size())
+	check(spread.call(wide) > 22.0, "distance of the feet differs by %.0f mm between people" % spread.call(wide))
+	check(spread.call(ahead) > 35.0 and ahead.min() < -25.0 and ahead.max() > 25.0, "one foot in front: %.0f to %.0f mm" % [ahead.min(), ahead.max()])
+	check(load.min() < 0.38 and load.max() > 0.62, "carrying leg: %.0f to %.0f %% on the left one" % [load.min() * 100.0, load.max() * 100.0])
+
+
+## Hands folded in front stay together before a belly of any size and do not go into it.
+func test_folded_hands() -> void:
+	for heavy: float in [0.2, 0.9]:
+		for sex: float in [0.0, 1.0]:
+			var f: Node3D = Figure.new()
+			f.with_shapes = false
+			root.add_child(f)
+			var r: RefCounted = People.random(77, {sex = sex})
+			r.weight = heavy
+			f.build(r)
+			var p: RefCounted = Play.of("@stand")
+			p.clips[0].length = 7.0
+			p.evaluate(0.0, f.fitted)
+			p._stand.hands = "clasp"
+			var far := 0.0
+			var deep := 0.0
+			for i in 12:
+				var pose: RefCounted = p.evaluate(0.5 + i * 0.3, f.fitted).pose
+				var s := Motion.solve(pose, f.fitted)
+				Motion.to_touch(s, pose, f.fitted)
+				Motion.keep_out(s, f.fitted)
+				Motion.clasp(s, pose, f.fitted)
+				far = maxf(far, Motion._palm(s, f.fitted, 0).distance_to(Motion._palm(s, f.fitted, 1)))
+				for side in 2:
+					deep = maxf(deep, Motion._out_of(s, f.fitted, Motion._palm(s, f.fitted, side), 0.02).length())
+			check(far < 0.075 and deep < 0.02, "folded hands %.0f mm apart, %.0f mm in the belly (weight %.1f)" % [far * 1000.0, deep * 1000.0, heavy])
+			f.free()
+
+
+## While one hand talks the other one joins in or rests: it does not wait half raised for nothing.
+func test_other_hand_rests() -> void:
+	var f := person()
+	var idle := 0
+	var all := 0
+	for n: String in ["speech_m5", "speech_m12", "moderate_m", "talk3_m", "talk4_m"]:
+		var up := [[], []]
+		var at := [[], []]
+		var frames := int(minf(Motion.length(n), 40.0) * 10.0)
+		for i in frames:
+			var s := Motion.solve(Motion.sample(n, i * 0.1), f.fitted)
+			var chest := (s.g[Motion.bone("UpperChest")] as Quaternion).inverse()
+			for k in 2:
+				var side: String = ["Left", "Right"][k]
+				var hand: Vector3 = s.x[Motion.bone(side + "Hand")]
+				up[k].append(rad_to_deg((hand - s.x[Motion.bone(side + "LowerArm")]).angle_to(Vector3.DOWN)))
+				at[k].append(chest * (hand - s.x[Motion.bone("UpperChest")]))
+		var speed := func(k: int, i: int) -> float:
+			return (at[k][mini(i + 1, frames - 1)] as Vector3).distance_to(at[k][maxi(i - 1, 0)]) * 5.0 if up[k][i] > 50.0 else 0.0
+		for k in 2:
+			for i in frames:
+				all += 1
+				if up[k][i] < 28.0 or up[1 - k][i] < 45.0:
+					continue
+				var own := 0.0
+				var other := 0.0
+				for j in range(maxi(i - 7, 0), mini(i + 8, frames)):
+					own = maxf(own, speed.call(k, j))
+					other = maxf(other, speed.call(1 - k, j))
+				idle += 1 if own < 0.45 and other > own * 1.3 else 0
+	check(idle < all * 0.05, "a hand hovers for nothing in %.1f %% of the time" % (100.0 * idle / all))
+
+
+## A hand bends at the wrist with a stroke. Held bent for longer it looks like a cramp.
+func test_no_cramped_hand() -> void:
+	var bent := 0
+	var all := 0
+	for n: String in ["speech_m12", "speech_w2", "speech_w10", "speech_w13", "talk3_m", "moderate_w"]:
+		for side: String in ["Left", "Right"]:
+			var way: Array[Vector3] = []
+			for i in int(minf(Motion.length(n), 60.0) * 10.0):
+				way.append(Motion.sample(n, i * 0.1).rot[Motion.bone(side + "Hand")] * Vector3.UP)
+			for i in range(3, way.size() - 3):
+				var mean := Vector3.ZERO
+				for j in range(-3, 4):
+					mean += way[i + j]
+				all += 1
+				bent += 1 if rad_to_deg(mean.angle_to(Vector3.UP)) > 25.0 else 0
+	check(bent < all * 0.02, "a hand is held bent in %.1f %% of the time" % (100.0 * bent / all))
+
+
+## Hands that let go of each other move apart, they do not jump: neither with palms that face away nor with crossed wrists.
+func test_letting_go() -> void:
+	var f := person()
+	var p: RefCounted = Play.of("speech_m8")
+	var hand := Motion.bone("LeftHand")
+	var x := PackedVector3Array()
+	for i in int(8.0 * 60.0):
+		var e: Dictionary = p.evaluate(36.0 + i / 60.0, f.fitted)
+		var s := Motion.solve(e.pose, f.fitted)
+		Motion.to_rest(s, e.pose, f.fitted)
+		Motion.to_touch(s, e.pose, f.fitted)
+		Motion.keep_out(s, f.fitted)
+		Motion.clasp(s, e.pose, f.fitted)
+		x.append(s.x[hand])
+	var most := 0.0
+	for i in range(1, x.size() - 1):
+		most = maxf(most, (x[i + 1] - 2.0 * x[i] + x[i - 1]).length() * 60.0)
+	check(most < 2.2, "a hand jumps by %.1f m/s from one picture to the next" % most)
+
+
+## Whoever shifts a foot while talking or waiting lifts it: no step slides over the ground.
+func test_steps_are_lifted() -> void:
+	var f := person()
+	var toe: float = f.joints.LeftToes.z - f.joints.LeftFoot.z
+	var rest := Quaternion(Rig.profile()["LeftFoot"].global).inverse()
+	for n: String in ["speech_m2", "speech_m10", "speech_w14", "talk4_m", "stand3_w"]:
+		var steps := 0
+		var most := 0.0
+		for k in 2:
+			var foot := Motion.bone("LeftFoot" if k == 0 else "RightFoot")
+			var last := Vector3.INF
+			var drag := 0.0
+			for i in int(minf(Motion.length(n), 40.0) * 30.0):
+				var p := Motion.sample(n, i / 30.0)
+				if p.contact[k] > 0.9:
+					steps += 1 if last != Vector3.INF else 0
+					last = Vector3.INF
+					drag = 0.0
+					continue
+				var s := Motion.solve(p, f.fitted)
+				var x: Vector3 = s.x[foot] + s.g[foot] * rest * Vector3(0, -f.fitted.ankle[k], toe)
+				if last != Vector3.INF and x.y < 0.007:
+					drag += Vector2(x.x - last.x, x.z - last.z).length()
+				last = x
+				most = maxf(most, drag)
+		check(steps > 0 and most < 0.035, "%s: a foot slides %.1f cm in one of %d steps" % [n, most * 100.0, steps])
+
+
 func test_leg_key() -> void:
 	var f := person()
 	var p: RefCounted = Play.of("stand_m")

@@ -65,9 +65,10 @@ static func _left_handed(seed: int) -> bool:
 	return fposmod(sin(seed * 5.31 + 1.7) * 43758.5453, 1.0) < 0.45
 
 
-## Nobody has all gestures of the world: every person draws on a third of the recordings, another third than the neighbour.
+## Nobody has all gestures of the world: every person draws on a quarter of the recordings, another one than the neighbour.
+## (Of a hundred pairs of people 15 show the same gesture for the same words, with a third it was 21. Less costs quality: see test_own_gestures.)
 static func _knows(take: String, seed: int) -> bool:
-	return fposmod(sin(seed * 3.77 + (take.hash() % 7919) * 0.917) * 24634.6345, 1.0) < 0.36
+	return fposmod(sin(seed * 3.77 + (take.hash() % 7919) * 0.917) * 24634.6345, 1.0) < 0.24
 
 
 static func takes(talk: Dictionary, male: bool) -> PackedStringArray:
@@ -100,7 +101,7 @@ static func _take(out: Array, p: Array, talk: Dictionary, male: bool, seed: int,
 				liked = 6.0 * liked + 0.35 * fposmod(sin(seed * 12.9898 + o * 78.233 + n.hash() % 1000) * 43758.5453, 1.0) + 0.7 * used.get(n, 0) + strange
 				for u: Array in used.get("at", []):
 					if u[0] == n and absf(u[1] - o) < 12.0:
-						liked += 2.0
+						liked += 9.0
 				var most := minf(a + (len - o) - 1.0, p[1])      # some is left for the change to what follows
 				var ends := PackedFloat32Array()
 				if most - a >= minf(p[1] - a, 9.0):
