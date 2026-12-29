@@ -50,12 +50,13 @@ Haare zählten nicht mit. Die Szenen blieben im Wesentlichen gleich. Vorher lag 
 | 19 | 7,8 / 8,2 | 7,8 / 8,2 | 7,5 / 7,9 | 7,6 / 8,2 | 7,6 / 8,0 | **7,7 / 8,1** |
 | 20 | 8,0 / 7,9 | 8,1 / 8,0 | 7,5 / 7,5 | 7,6 / 7,4 | 7,8 / 8,0 | **7,8 / 7,7** |
 | 21 | 8,1 / 8,4 | 8,0 / 8,1 | 7,6 / 7,8 | 7,5 / 7,7 | 7,9 / 8,3 | **7,8 / 8,1** |
+| 22 | 8,0 / 7,8 | 7,7 / 7,6 | 7,6 / 7,2 | 7,7 / 7,6 | 7,5 / 7,5 | **7,7 / 7,5** |
 
 Skala dieser Prüfungen: 7 = gutes modernes Spiel, 8 = Zwischenszenen und Fortbewegung im Spiel auf dem Stand großer Produktionen,
 9 = deren Filmszenen.
 
-**Auch hier ist das Ziel von 8,5 nicht erreicht.** Die Bewegung liegt bei rund 8 und bleibt dort: In den letzten vier Runden gab es Noten
-von 7,6 bis 8,1, im Mittel knapp 7,9. Der gleiche Stand bekommt von zwei Prüfern bis zu einem halben Punkt Unterschied, einzelne Bereiche mehr.
+**Auch hier ist das Ziel von 8,5 nicht erreicht.** Die Bewegung liegt bei knapp 8 und bleibt dort: In den letzten vier Runden gab es Noten
+von 7,5 bis 8,1, im Mittel 7,8. Der gleiche Stand bekommt von zwei Prüfern bis zu einem halben Punkt Unterschied, einzelne Bereiche mehr.
 Gehen und Laufen sind am besten, Gesten beim Reden, Drehen und Winken am schwächsten. Beide Prüfer der Runde 20 nannten außerdem, dass alle
 Figuren die gleiche Grundhaltung haben. Seither hat jede ihre eigene (Abschnitt 3.9 der Anatomie). Die Prüfer sahen Bildfolgen, keinen
 laufenden Film. Feines Zittern oder falsche Beschleunigung können ihnen entgangen sein.
@@ -73,6 +74,19 @@ Handgelenke, gleiche Gesten bei verschiedenen Personen und eine beim Winken star
 sind danach angegangen, aber nicht neu bewertet: Eine Hand steht noch in 0,4 % der Redezeit länger deutlich
 abgeknickt, vorher waren es 4,3 %, und für dieselben Worte zeigen von hundert
 Paaren etwa 15 dieselbe Geste, vorher waren es 21.
+
+Runde 22 zeigt den ersten Anlauf für ein lockereres Winken, dazu eine eigene Szene nur mit Winken (Szenennoten 7,4 und 6,8). Beide Prüfer
+bemängelten einen festen Ellbogen und zu gleichmäßige Schläge. Der zweite Anlauf ließ Ellbogen, Schulter und Gewicht mitgehen und wurde mit
+dem alten Winken verglichen: je zwei Filme desselben Menschen, ohne Angabe, welcher neu ist, zwei neue Prüfer, Reihenfolge vertauscht.
+
+| Nur das Winken | alt | neu |
+|---|---|---|
+| Mann | 6,2 / 6,4 | 6,7 / 7,0 |
+| Frau | 6,1 / 6,3 | 6,5 / 7,2 |
+
+Beide Prüfer zogen in beiden Paaren das neue Winken vor, bei der Frau war sich einer nicht sicher. Danach folgten noch kleine Änderungen, die nicht neu bewertet sind: kein
+Zögern vor dem ersten Schlag, weniger Handdrehung beim Mann, ein Nachschwingen des Arms unten. Außerdem rutscht beim Hinsetzen kein Fuß mehr
+bis zu 11 cm über den Boden, er wird mit einem kleinen Schritt gesetzt.
 
 ## Was das heißt
 

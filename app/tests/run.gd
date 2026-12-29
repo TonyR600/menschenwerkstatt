@@ -539,6 +539,48 @@ func test_wave_body_still() -> void:
 			check(most[b] < 3.5, "%s: %s moves by %.1f degrees within a beat" % [n, b, most[b]])
 
 
+## The waving hand is no paddle: the palm turns against the swing of the forearm, wrist and fingers give way, and on the way down
+## the hand does not hang from a bent wrist. (Measured: wrist 7 to 27, fingers 2 to 18 degrees from end to end, docs/recherche/02_anatomie.md 3.6.)
+func test_waving_hand() -> void:
+	var f := person()
+	for n: String in ["wave_m", "wave_w"]:
+		var side := PackedFloat32Array()
+		var palm := PackedFloat32Array()
+		var give := {RightHand = [], RightIndexProximal = [], RightMiddleProximal = [], RightRingProximal = [], RightLittleProximal = []}
+		var hang := -99.0
+		var up := false
+		for i in int(Motion.length(n) * 25.0):
+			var s := Motion.solve(Motion.sample(n, i * 0.04), f.fitted)
+			var fore: Vector3 = (s.x[Motion.bone("RightHand")] - s.x[Motion.bone("RightLowerArm")]).normalized()
+			if fore.y > 0.8:
+				up = true
+				var q: Vector3 = (s.g[Motion.bone("RightHand")] as Quaternion) * Quaternion(Rig.profile()["RightHand"].global).inverse() * Vector3.DOWN
+				side.append(rad_to_deg(atan2(-fore.x, fore.y)))
+				palm.append(rad_to_deg(atan2(-q.x, q.z)))
+				for b: String in give:
+					give[b].append(_joint(s, b).x)
+			elif up and fore.y > -0.4:
+				hang = maxf(hang, _joint(s, "RightHand").x)
+		var ms := 0.0
+		var mp := 0.0
+		for i in side.size():
+			ms += side[i] / side.size()
+			mp += palm[i] / side.size()
+		var both := 0.0
+		var own := 0.0
+		for i in side.size():
+			both += (side[i] - ms) * (palm[i] - mp)
+			own += (side[i] - ms) ** 2
+		check(side.size() > 30 and both / own < -0.3 and both / own > -2.0, "%s: the palm turns by %.1f degrees with every degree of the forearm" % [n, both / own])
+		for b: String in give:
+			var w := 0.0      # within one beat, on average
+			for i in give[b].size() - 13:
+				var l: Array = give[b].slice(i, i + 13)
+				w += (l.max() - l.min()) / (give[b].size() - 13)
+			check(w > 5.0 and w < 30.0, "%s: %s gives way by %.1f degrees with every beat" % [n, b, w])
+		check(hang < 6.0, "%s: the hand hangs by %.0f degrees when the arm goes down" % [n, hang])
+
+
 ## Arms of someone walking: the elbow opens and closes and is never a stick, the fingers stay half closed also behind the body.
 func test_walking_arms() -> void:
 	var f := person()
@@ -763,12 +805,12 @@ func test_letting_go() -> void:
 	check(most < 2.2, "a hand jumps by %.1f m/s from one picture to the next" % most)
 
 
-## Whoever shifts a foot while talking or waiting lifts it: no step slides over the ground.
+## Whoever shifts a foot while talking, waiting or sitting down lifts it: no step slides over the ground.
 func test_steps_are_lifted() -> void:
 	var f := person()
 	var toe: float = f.joints.LeftToes.z - f.joints.LeftFoot.z
 	var rest := Quaternion(Rig.profile()["LeftFoot"].global).inverse()
-	for n: String in ["speech_m2", "speech_m10", "speech_w14", "talk4_m", "stand3_w"]:
+	for n: String in ["speech_m2", "speech_m10", "speech_w14", "talk4_m", "stand3_w", "sit_down_m", "sit_down_w", "sit_down2_w", "stand_up_m"]:
 		var steps := 0
 		var most := 0.0
 		for k in 2:

@@ -24,7 +24,7 @@
 Reviews by an independent AI that did not know our goal, on a scale where 10 is the best of current big productions:
 
 - **Whole picture: 5.0 to 5.3** in eight rounds. Good enough for people in the background and at medium distance, not for long close-ups. Skin does best, hair and hands worst.
-- **Motion alone: 7.6 to 8.1** in the last rounds, after it was rebuilt on recordings of real people. Walking and running do best, talking gestures and turning on the spot worst. The reviewers saw picture sequences, not a running film.
+- **Motion alone: 7.5 to 8.1** in the last rounds, after it was rebuilt on recordings of real people. Walking and running do best, talking gestures and turning on the spot worst. The reviewers saw picture sequences, not a running film.
 
 All marks and the reasons are in [docs/noten.md](docs/noten.md) (German).
 

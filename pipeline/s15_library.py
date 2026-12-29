@@ -173,14 +173,19 @@ def cast(name, c):
     c["doubt"] = d
 
 
-SWING, OUT, AHEAD, DROP = 44.0, 8.0, 16.0, 11.0      # degrees: forearm to each side, how far it leans out and to the front, how far the elbow hangs lower than in the recording
+# degrees: forearm to each side, how far it leans out and to the front, how far the elbow hangs lower than in the recording, how far
+# the forearm turns about itself, how far wrist and fingers give way
+WAVES = {"m": dict(swing=42.0, out=8.0, ahead=16.0, drop=13.0, turn=30.0, flick=13.0, give=1.0, inwards=19.0, seed=3),
+         "w": dict(swing=35.0, out=5.0, ahead=19.0, drop=20.0, turn=46.0, flick=15.0, give=1.1, inwards=26.0, seed=8)}
 
 
-def greeting(base, up, down, beats=4, tempo=1.95, high=0.62, slow=1.0, sinks=1.0, stand=None):
+def greeting(base, up, down, beats=4, tempo=1.95, high=0.62, slow=1.0, sinks=1.0, stand=None, way=WAVES["m"]):
     """Somebody waves hello. The stance and the time the arm takes to go up from the Rocketbox greeting, the wave from a person who
     greets in passing (CMU 141_16), slower, dying away. Measured there: the forearm swings by 40 degrees, the upper
     arm by 10 up and down, chest and pelvis by no more than 2, although he walks. Forearm and hand are 2 percent of the body:
     nothing that could rock the trunk. So the body leans against the raised arm once and then holds.
+    What makes a hand look alive is measured in more recordings (docs/recherche/02_anatomie.md, 3.6): with every beat the forearm
+    turns about itself, palm outwards on the way in and inwards on the way out, the wrist gives way, the fingers after it.
     up, down: seconds (first, last) in which the arm rises and sinks in the first recording, slow: these take so much longer."""
     import s13_cmu as S
     M.FPS = S.FPS = 120
@@ -206,11 +211,11 @@ def greeting(base, up, down, beats=4, tempo=1.95, high=0.62, slow=1.0, sinks=1.0
     # mean of the waving arm and what moves about it: 120 frames per second, 5 beats per second in the recording
     s0, s1 = int(0.52 * 120), int(1.62 * 120)
     # nobody waves like a clock: quick at first, slower as it dies away, and no beat as long as the one before
-    late = np.clip((T - a + 0.12) / keep, 0, 1)
-    pace = tempo / 5.0 * (1.16 - 0.24 * late + 0.20 * np.sin(T * 4.3 + 0.6)) * (T > a - 0.12)
+    late = np.clip((T - a + 0.26) / (keep + 0.14), 0, 1)
+    pace = tempo / 5.0 * (1.20 - 0.34 * late + 0.22 * np.sin(T * 4.3 + 0.6)) * (T > a - 0.26)
     t = np.cumsum(pace) / fps      # seconds in the recording
-    env = np.clip((T - a + 0.12) / 0.28, 0, 1) * np.clip((a + keep + 0.16 - T) / 0.40, 0, 1)
-    env = env * env * (3 - 2 * env) * (1.10 - 0.28 * np.clip((T - a) / keep, 0, 1) ** 1.2 + 0.12 * np.sin(T * 3.7))
+    env = np.clip((T - a + 0.26) / 0.36, 0, 1) * np.clip((a + keep + 0.16 - T) / 0.40, 0, 1)
+    env = env * env * (3 - 2 * env) * (1.16 - 0.50 * np.clip((T - a) / keep, 0, 1) ** 1.3 + 0.12 * np.sin(T * 3.7))
     seg = w[s0:s1 + 1]
     z = np.clip(t * 120, 0, s1 - s0 - 1.001)
     p = lambda q, m: np.clip((q - m[0]) / (m[1] - m[0]), 0, 1)
@@ -219,6 +224,11 @@ def greeting(base, up, down, beats=4, tempo=1.95, high=0.62, slow=1.0, sinks=1.0
         return q * q * (3 - 2 * q)
     wt = there()
     import s14_people as P
+    # something that is never the same twice, -1 to 1, changing within about half a second
+    dice = np.random.default_rng(way["seed"])
+    def whim(seconds=0.35):
+        q = P.smooth(dice.normal(size=(len(T) + 60, 1)), seconds, fps)[30:-30, 0]
+        return q / max(np.abs(q).max(), 1e-6)
     # the body of whoever greets stands: what the recorded one does with trunk and pelvis is only hinted at
     up_ = P.smooth(there(-0.05, 0.25)[:, None], 0.5, fps)[:, 0]
     for name, k in (("Hips", 0.92), ("Spine", 0.9), ("Chest", 0.9), ("UpperChest", 0.9), ("Neck", 0.7), ("Head", 0.6), ("LeftShoulder", 0.8), ("LeftUpperArm", 0.7), ("LeftLowerArm", 0.7), ("LeftHand", 0.7)):
@@ -252,12 +262,12 @@ def greeting(base, up, down, beats=4, tempo=1.95, high=0.62, slow=1.0, sinks=1.0
         y = np.clip(np.interp(T - 0.07, T, z), 0, s1 - s0 - 1.001) if name == "RightHand" else z
         c = y.astype(int)
         u = d[c] + (d[c + 1] - d[c]) * (y - c)[:, None]
-        big = {"RightShoulder": 0.4, "RightUpperArm": 0.45, "RightLowerArm": 0.0, "RightHand": 0.0}[name]
-        if name != "RightShoulder":      # the palm stays towards the other person: the arm swings, it does not twist
+        big = {"RightShoulder": 0.4, "RightUpperArm": 1.0, "RightLowerArm": 0.0, "RightHand": 0.0}[name]
+        if name != "RightShoulder":      # what this arm turned about itself comes from the forearm, below
             u = u * np.array([1.0, 0.22, 1.0])
         arm = qmul(np.broadcast_to(m, (len(T), 4)), quat(u * big * env[:, None]))
         # the elbow bends before the upper arm is up, and is the last to open again
-        go = there(0.16, -0.10) if name in ("RightLowerArm", "RightHand") else there(-0.04, -0.04)
+        go = there(0.10, -0.10) if name in ("RightLowerArm", "RightHand") else there(-0.04, 0.04)
         o["r"][:, j] = slerp(o["r"][:, j], arm, go[:, None] * (high if name == "RightShoulder" else 1.0))
     g, _ = M.fk(o["r"], o["pos"])
     j = IX["RightLowerArm"]
@@ -266,25 +276,35 @@ def greeting(base, up, down, beats=4, tempo=1.95, high=0.62, slow=1.0, sinks=1.0
     # and the elbow beside the body, not before it
     u = IX["RightUpperArm"]
     aside = qmul(quat(np.broadcast_to(M.E_(0, 1, 0), (len(T), 3)) * (np.radians(-10.0) * wt)[:, None]), g[:, u])
-    aside = qmul(quat(ax * (np.radians(DROP) * wt)[:, None]), aside)      # below the shoulder: held up for somebody, not stretched out
+    aside = qmul(quat(ax * np.radians((way["drop"] - 1.0 + 8.0 * P.smooth(late[:, None], 0.3, fps)[:, 0] + 4.0 * whim(0.6)) * wt)[:, None]), aside)      # below the shoulder: held up for somebody, not stretched out
     o["r"][:, u] = qmul(qinv(g[:, IX["RightShoulder"]]), aside)
     # the forearm stands nearly upright over the elbow, not in front of the face, and swings about it
-    lean = np.radians(OUT + SWING * side(0.0))
-    to = unit(np.stack([-np.tan(lean), 1 + 0 * T, np.tan(np.radians(AHEAD)) + 0 * T], 1))
+    lean = np.radians(way["out"] + 3.0 * whim(0.8) * wt + way["swing"] * side(0.0))
+    to = unit(np.stack([-np.tan(lean), 1 + 0 * T, np.tan(np.radians(way["ahead"] + 5.0 * whim(0.6) * wt))], 1))
     e = P.arc(P.qrot(g[:, j], np.broadcast_to(M.E_(0, 1, 0), (len(T), 3))), P.qrot(front, to))
     o["r"][:, j] = qmul(qinv(aside), qmul(slerp(np.broadcast_to([0, 0, 0, 1.0], e.shape), e, there(0.0, -0.12)[:, None]), g[:, j]))
+    # on the way in the palm turns outwards, on the way out it looks to the middle
+    turns = np.radians(way["turn"] * side(0.02) + 5.0 * whim(0.7) * wt)
+    o["r"][:, j] = qmul(o["r"][:, j], quat(np.stack([0 * T, turns, 0 * T], 1)))
     j = IX["RightHand"]      # and the palm looks at the other person, not at the ground
     o["r"][:, j] = qmul(o["r"][:, j], quat(np.stack([np.radians(-6.0) * wt, 0 * wt, 0 * wt], 1)))
     # the wrist is loose: the hand comes a moment after the forearm and goes further
     g, _ = M.fk(o["r"], o["pos"])
-    o["r"][:, j] = qmul(qinv(g[:, IX["RightLowerArm"]]), qmul(quat(ax * np.radians(SWING * (1.22 * side(0.055) - side(0.0)))[:, None]), g[:, j]))
-    beat = np.sin(t * 5.0 * 2 * np.pi - 0.9) * env
+    o["r"][:, j] = qmul(qinv(g[:, IX["RightLowerArm"]]), qmul(quat(ax * np.radians(way["swing"] * (1.2 * side(0.07) - side(0.0)))[:, None]), g[:, j]))
+    give = way["flick"] * -side(0.035) + 4.0 * whim(0.4) * wt      # and it tips to and fro
+    o["r"][:, j] = qmul(o["r"][:, j], quat(np.stack([np.radians(give), 0 * T, 0 * T], 1)))
     # the raised arm is 5 percent of the body a forearm further out: the pelvis goes a centimetre the other way, once, and the
     # trunk leans against it by a degree or two; the head tilts to the person greeted
     slow_ = P.smooth(wt[:, None], 0.35, fps)[:, 0]
-    o["shift"] = np.stack([0.012 * up_, 0 * up_, 0.004 * up_], 1)
-    for name, v in (("Hips", (0, 0, -0.5 * up_)), ("Spine", (0, 0.8 * up_, 0.9 * up_)), ("Chest", (0, 1.6 * up_, 0.9 * up_)),
-                    ("Neck", (1.5 * slow_, 0, -1.2 * slow_)), ("Head", (3.5 * slow_, -1.0 * slow_, -2.4 * slow_)), ("LeftLowerArm", (2.0 * slow_, 0, 0))):
+    # whoever greets nods once, and the arm that hangs is set swinging a little when the other one goes up and comes down
+    nod = np.exp(-((T - a - 0.35) / 0.26) ** 2)
+    swings = sum(k * np.exp(-np.maximum(T - s, 0) / 0.45) * np.sin(2 * np.pi * 0.95 * np.maximum(T - s, 0)) for s, k in ((up[0] + 0.15, 1.0), (a + keep + 0.1, -0.8)))
+    o["shift"] = np.stack([0.030 * up_, 0 * up_, 0.005 * up_], 1)
+    for name, v in (("Hips", (0, 0, -1.4 * up_)), ("Spine", (0, 1.0 * up_, 1.8 * up_)), ("Chest", (0, 2.0 * up_, 1.8 * up_)),
+                    ("Neck", (1.5 * slow_ + 0.6 * nod, 0, -1.8 * slow_)), ("Head", (3.0 * slow_ + 1.8 * nod, -1.0 * slow_ + 0.8 * whim(0.9) * wt, -3.0 * slow_ + 0.6 * whim(0.9) * wt)),
+                    ("LeftUpperArm", (2.5 * swings, 0, 0)), ("LeftLowerArm", (2.0 * slow_ + 5.0 * swings, 0, 0)),
+                    # the shoulder carries the arm: it gives by two degrees with every beat, the ribs under it by less than one
+                    ("RightShoulder", (-2.6 * side(0.03), 0, -1.6 * side(0.05))), ("UpperChest", (0, -0.9 * side(0.06), 0.6 * side(0.06)))):
         j = IX[name]
         e = np.radians(np.stack([np.broadcast_to(q, (len(T),)) for q in v], 1))
         o["r"][:, j] = qmul(o["r"][:, j], quat(e))
@@ -293,22 +313,39 @@ def greeting(base, up, down, beats=4, tempo=1.95, high=0.62, slow=1.0, sinks=1.0
         if name.startswith("Right") and any(q in name for q in ("Thumb", "Index", "Middle", "Ring", "Little")):
             j = IX[name]
             o["r"][:, j] = slerp(o["r"][:, j], flat[:, j], np.clip(there(0.0, -0.10), 0, 1)[:, None])
-    # the open hand is no board: every finger bent a little more than the one before, and they come after the hand
-    for q, (f, x, y, sp) in enumerate((("Index", 6, 9, 5), ("Middle", 9, 13, 1), ("Ring", 13, 18, -3), ("Little", 15, 21, -8))):
-        lag = np.interp(T - 0.10 - 0.02 * q, T, beat)
-        for part, v in (("Proximal", x + 4.0 * lag), ("Intermediate", y + 4.0 * lag)):
-            v = np.radians(v * np.clip(there(0.0, -0.10), 0, 1))
-            z = np.radians(-sp * 0.3 * there(0.0, -0.10)) if part == "Proximal" else 0 * v
-            o["r"][:, IX["Right" + f + part]] = qmul(o["r"][:, IX["Right" + f + part]], quat(np.stack([v, 0 * v, z], 1)))
-    # on the way down the hand has gone limp: it hangs back behind the forearm and swings out below
-    x = np.clip((T - a - keep + 0.05) / ((end - a - keep) * 1.15), 0, 1)
+    # the open hand is no board: every finger bent a little more than the one before, and they come after the hand. Neighbours go
+    # together, the index finger goes its own way most (18 raised, swinging hands: 0.97 between middle and ring finger, 0.6 to 0.9
+    # between index and the others). They are open for the first beats and tire a little
+    open_ = np.clip(there(0.0, -0.10), 0, 1)
+    all_, tired = whim(0.45), np.clip((T - a) / keep, 0, 1) ** 1.5
+    for q, (f, x, y, sp, own) in enumerate((("Index", 4, 7, 5, 0.75), ("Middle", 7, 11, 1, 0.3), ("Ring", 11, 16, -3, 0.25), ("Little", 13, 18, -8, 0.4))):
+        after = side(0.085 + 0.018 * q)
+        loose = way["give"] * (13.0 + 1.5 * q) * after + 2.8 * way["give"] * ((1 - own) * all_ + own * whim(0.35)) * wt + (3.0 + 1.5 * q) * tired
+        further = way["give"] * (14.0 + 1.0 * q) * side(0.11 + 0.018 * q) + 3.2 * way["give"] * ((1 - own) * all_ + own * whim(0.35)) * wt + (4.0 + q) * tired
+        for part, v in (("Proximal", x + loose), ("Intermediate", y + further)):
+            v = np.radians(np.maximum(v, -8.0) * open_)
+            fan = np.radians((-sp * 0.3 + (1.5 - q) * 2.6 * after) * open_) if part == "Proximal" else 0 * v
+            o["r"][:, IX["Right" + f + part]] = qmul(o["r"][:, IX["Right" + f + part]], quat(np.stack([v, 0 * v, fan], 1)))
+    o["r"][:, IX["RightThumbProximal"]] = qmul(o["r"][:, IX["RightThumbProximal"]], quat(np.stack([np.radians((6.0 * side(0.10) + 3.0 * whim(0.5) * wt) * open_), 0 * T, 0 * T], 1)))
+    # on the way down the hand has gone limp, but it does not hang: in nine lowered arms (Rocketbox) the wrist was bent back by 6
+    # degrees when the forearm was level (-16 to 5)
+    x = np.clip((T - a - keep + 0.05) / ((end - a - keep) * 1.0), 0, 1)
     drop = P.smooth((np.sin(np.pi * x ** 0.8) ** 1.5)[:, None], 0.12, fps)[:, 0]
-    for b, e in (("RightLowerArm", 10.0), ("RightHand", 20.0), ("RightIndexProximal", 9.0), ("RightMiddleProximal", 12.0), ("RightRingProximal", 15.0), ("RightLittleProximal", 17.0), ("RightIndexIntermediate", 8.0), ("RightMiddleIntermediate", 11.0), ("RightRingIntermediate", 13.0), ("RightLittleIntermediate", 14.0)):
+    for b, e in (("RightLowerArm", 8.0), ("RightHand", -5.0), ("RightIndexIntermediate", 3.0), ("RightMiddleIntermediate", 4.0), ("RightRingIntermediate", 5.0), ("RightLittleIntermediate", 6.0)):
         v = np.radians(e * 1.25 * drop)
         o["r"][:, IX[b]] = qmul(o["r"][:, IX[b]], quat(np.stack([v, 0 * v, 0 * v], 1)))
     v = np.radians(-42.0 * drop)      # and it turns its edge down while it falls, nobody lowers a tray
     j = IX["RightLowerArm"]
     o["r"][:, j] = qmul(o["r"][:, j], quat(np.stack([0 * v, v, 0 * v], 1)))
+    # it comes down on another way than it went up: the forearm falls in front of the body, not out to the side, and at the bottom
+    # the arm swings through once
+    j = IX["RightUpperArm"]
+    x = np.clip((T - a - keep + 0.02) / ((end - a - keep) * 1.1), 0, 1)
+    inwards = P.smooth((np.sin(np.pi * x) ** 1.3)[:, None], 0.10, fps)[:, 0]
+    s = np.maximum(T - end + 0.06, 0)
+    through = np.exp(-s / 0.35) * np.sin(2 * np.pi * 1.0 * s) * np.clip(s / 0.1, 0, 1)
+    o["r"][:, j] = qmul(o["r"][:, j], quat(np.radians(np.stack([11.0 * through, -way["inwards"] * inwards, 0 * T], 1))))
+    o["r"][:, IX["RightLowerArm"]] = qmul(o["r"][:, IX["RightLowerArm"]], quat(np.radians(np.stack([9.0 * np.interp(T - 0.08, T, through), 0 * T, 0 * T], 1))))
     if stand is not None:
         o["tall"] = (stand, P.smooth(there(-0.05, 0.25)[:, None], 0.7, fps)[:, 0])
     return dict(o, r=M.smooth_signs(o["r"]), src="CMU 141_16, " + base["src"], lic="CMU, MIT", tag="talk")
@@ -435,9 +472,9 @@ def pack():
         a = int(say["said"][0][0] * 30)
         n = min(len(sit["r"]) - 1, 22 * 30)
         out["sit_talk_" + s] = dict(upper({**sit, **{k: sit[k][:n] for k in ("r", "pos", "ank", "con")}}, say["r"][a:a + n]), src="%s, %s" % (sit["src"], say["src"]), lic="MIT, Apache-2.0", tag="talk")
-    for s, up, down, slow in (("m", (0.15, 0.8), (1.6, 2.4), 1.55), ("w", (0.6, 1.3), (2.0, 2.9), 1.35)):
+    for s, up, down, slow in (("m", (0.15, 0.8), (1.6, 2.4), 1.65), ("w", (0.6, 1.3), (2.0, 2.9), 1.55)):
         out["wave_high_" + s] = out["wave_" + s]
-        out["wave_" + s] = greeting(out["wave_" + s], up, down, slow=slow, sinks=1.12, stand=out["stand_" + s])
+        out["wave_" + s] = greeting(out["wave_" + s], up, down, slow=slow, sinks=1.12, stand=out["stand_" + s], tempo=dict(m=1.95, w=2.15)[s], way=WAVES[s])
     for s in "mw":
         out["cheer_" + s] = out.pop("wave2_" + s)
     out["sit_down2_w"], out["sit_down_w"] = out["sit_down_w"], dict(out["sit_down_m"])
@@ -494,6 +531,8 @@ def pack():
                 c = P.no_lunge(c, k)
         elif k.startswith(("stop_", "stand_up")):
             c = P.ends_in_balance(c, k, first=False)
+        if k.startswith(("sit_down", "stand_up")):      # the foot is set where it belongs with a small step, it does not slide there
+            c = P.lift_feet(c, k)
         out[k] = P.human_joints(c, k)
     P.own_shoulders(out)
     order = ["stand", "breathe", "look", "wait", "listen", "speech", "talk", "walk_m", "walk_w", "jog", "run", "sprint", "sit"]

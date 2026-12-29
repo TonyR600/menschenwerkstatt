@@ -148,7 +148,7 @@ Bei `@stand` bleiben Fußstellung, tragendes Bein und Haltung einer Person in je
 | `wave_high_m` | 2,9 s |  | Rocketbox m_wave_01 | MIT |
 | `wave_high_w` | 5,6 s |  | Rocketbox f_wave_01 | MIT |
 | `wave_m` | 4,3 s |  | CMU 141_16, Rocketbox m_wave_01 | CMU, MIT |
-| `wave_w` | 7,0 s |  | CMU 141_16, Rocketbox f_wave_01 | CMU, MIT |
+| `wave_w` | 6,9 s |  | CMU 141_16, Rocketbox f_wave_01 | CMU, MIT |
 
 ## Sitzen
 

@@ -328,7 +328,7 @@ Der Mensch dreht sich also vor allem im Brustkorb und beugt sich in der Lende. B
 | Arm und Hand beim Gehen | Der Ellbogen öffnet und schließt sich, die Hand hängt locker nach, die Finger bleiben halb geschlossen | Tabelle 3.7 |
 | Rumpf beim Laufen | Der ganze Rücken neigt sich, die Lende macht kein Hohlkreuz | Tabelle 3.8 |
 
-`pipeline/joint_check.py` misst alle Bewegungen an diesen Grenzen. Die Tests `hinges`, `shoulder_rhythm`, `standing_like_people`, `wave_body_still`, `walking_arms` und `running_back` halten sie fest.
+`pipeline/joint_check.py` misst alle Bewegungen an diesen Grenzen. Die Tests `hinges`, `shoulder_rhythm`, `standing_like_people`, `wave_body_still`, `waving_hand`, `walking_arms` und `running_back` halten sie fest.
 
 ### 3.6 Winken
 
@@ -344,6 +344,23 @@ Zum Winken gibt es kaum Messungen an Menschen. Die besten Zahlen kommen aus eine
 | Verschiebung des Schwerpunkts je Schlag | rund 1 mm | berechnet |
 
 **Folge:** Beim Heben des Arms lehnt sich der Körper einmal um 1 bis 2° dagegen und hält dann still. Vorher schwang der Rumpf bei jedem Schlag um mehrere Grad mit, der Kopf um 15°. Das war falsch. Jetzt schwingt der Unterarm um 38 bis 40° und der Oberarm um 8 bis 9°, also wie in der Aufnahme. Brustkorb und Becken bewegen sich dabei um weniger als 1°, denn hier steht die Person.
+
+**Warum die Hand trotzdem starr wirkte:** Zwei Prüfer nannten sie ein Paddel. Für Handgelenk und Finger beim Winken fanden wir keine veröffentlichten Messungen. Deshalb haben wir weitere Aufnahmen ausgewertet: vier Personen, die winken (CMU 141_16, 143_25, 111_37, 113_27), und 18 Stellen aus den Reden (BEAT), an denen ein erhobener Unterarm mindestens zweieinhalbmal hin und her schwingt. Bei CMU sind Handgelenk und Finger nicht einzeln erfasst, bei BEAT winkt niemand. Die Finger beim Winken sind also übertragen, nicht direkt gemessen.
+
+| Größe, Spanne von Ende zu Ende | Aufnahmen | vorher | jetzt |
+|---|---|---|---|
+| Drehung der Handfläche nach innen und außen | 34 bis 99°, viermal CMU | 45°, kaum Bezug zum Schwung (r = −0,4) | 24 und 37° |
+| Wohin die Handfläche schaut, wenn der Unterarm nach außen schwingt | nach innen (r = −0,7 bis −0,8 bei drei von vier) | eher nach außen | nach innen (r = −0,8 und −0,9) |
+| Handgelenk vor und zurück | meist 7 bis 27°, BEAT | 4° | 9° |
+| Handgelenk zur Seite | meist 3 bis 17°, BEAT; 22° bei Rocketbox | 21° | 22 bis 25° |
+| Grundgelenke der Finger | meist 2 bis 18°, BEAT | 6°, alle gleich | 8 bis 12°, jeder Finger etwas anders |
+| Nachbarfinger bewegen sich gemeinsam | r = 0,97 zwischen Mittel- und Ringfinger, 0,9 zwischen Zeige- und Mittelfinger (Median) | immer gleich | Zeigefinger am eigenständigsten |
+| Schlüsselbein | 0,5 bis 2,6°, BEAT | 0,2° | 1,6° |
+| Handgelenk, wenn der sinkende Unterarm waagerecht steht | −16 bis +5°, neun sinkende Arme bei Rocketbox | +10°, die Hand hing herab | −8° |
+| Oberarm auf und ab | 4 bis 14°, CMU | 5° | 8 bis 9° |
+| Richtung des waagerechten Unterarms beim Senken, von vorn gemessen | Median 34°, bei vier von dreizehn Armen unter 10° | 21 und 28°, fast der gleiche Weg wie hinauf | 8 bis 10°, ein anderer Weg als hinauf (15 und 23°) |
+
+**Folge:** Auf dem Weg nach außen dreht sich die Handfläche zur Mitte und die Hand ist offen, auf dem Weg nach innen dreht sie sich nach außen und die Finger geben nach. Die Finger folgen der Hand um etwa eine Zehntelsekunde, zum Ende hin werden sie etwas müder, die Schläge kleiner und langsamer. Beim Heben geht das Gewicht einmal um rund 4 cm auf das andere Bein, der Kopf nickt einmal und der hängende Arm pendelt kurz mit. Der Brustkorb bewegt sich weiter um weniger als 1°. Die beiden Aufnahmen winken verschieden: eine mehr aus dem Arm, die andere schneller, tiefer und mehr aus dem Unterarm. Der Test `waving_hand` hält das fest.
 
 ### 3.7 Arm und Hand beim Gehen
 

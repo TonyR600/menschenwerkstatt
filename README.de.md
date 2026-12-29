@@ -24,7 +24,7 @@
 Noten einer unabhängigen KI, die das Ziel nicht kannte; 10 sind die besten aktuellen Großproduktionen:
 
 - **Gesamtbild: 5,0 bis 5,3** in acht Runden. Das reicht für Menschen im Hintergrund und in mittlerer Entfernung, nicht für lange Nahaufnahmen. Am besten ist die Haut, am schwächsten sind Haare und Hände.
-- **Bewegung allein: 7,6 bis 8,1** in den letzten Runden, seit sie auf Aufnahmen echter Menschen beruht. Am besten sind Gehen und Laufen, am schwächsten Gesten beim Reden und das Drehen auf der Stelle. Die Prüfer sahen Bildfolgen, keinen laufenden Film.
+- **Bewegung allein: 7,5 bis 8,1** in den letzten Runden, seit sie auf Aufnahmen echter Menschen beruht. Am besten sind Gehen und Laufen, am schwächsten Gesten beim Reden und das Drehen auf der Stelle. Die Prüfer sahen Bildfolgen, keinen laufenden Film.
 
 Alle Noten und Gründe: [docs/noten.md](docs/noten.md).
 
