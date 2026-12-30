@@ -110,7 +110,10 @@ static func look(paths: Array, note := Callable()) -> Dictionary:
 					n += 1
 				continue
 			n += 1
-			all.append(_cut_out(p, q, paths[i]))
+			var c := _cut_out(p, q, paths[i])
+			if _side({points = q.points}) > 0.35:      # turned: the edge of the face against the background helps
+				c.line = Fit.profile(c.image, q.points[1].x < (q.points[234].x + q.points[454].x) * 0.5)
+			all.append(c)
 		if n == 0:
 			bad.append([paths[i], "no face"])
 	return {faces = all, bad = bad}
@@ -133,20 +136,26 @@ static func _cut_out(p: Dictionary, q: Dictionary, from: String) -> Dictionary:
 	return {image = part, points = pts, score = q.score, focal = p.focal * k, from = from, zoom = k}
 
 
-## Makes the person. recipe gives sex, age and body; note(0..1) reports progress. Needs a node in the tree for the graphics card.
-static func make(node: Node, recipe: RefCounted, faces: Array, note := Callable()) -> Dictionary:
-	if faces.is_empty():
-		return {error = "no face"}
-	var views := []
-	for f: Dictionary in faces:
+static func views_of(faces: Array) -> Array:
+	return faces.map(func(f: Dictionary) -> RefCounted:
 		var v := Fit.View.new()
 		v.points = f.points
 		v.size = Vector2(f.image.get_size())
 		v.focal = f.focal
+		v.line = f.get("line", {})
+		v.image = f.image
 		if f.has("outline"):
 			v.outline = f.outline
+			v.line = f.outline
 			v.scale = f.guess
-		views.append(v)
+		return v)
+
+
+## Makes the person. recipe gives sex, age and body; note(0..1) reports progress. Needs a node in the tree for the graphics card.
+static func make(node: Node, recipe: RefCounted, faces: Array, note := Callable()) -> Dictionary:
+	if faces.is_empty():
+		return {error = "no face"}
+	var views := views_of(faces)
 	# rough directions first: the most frontal picture leads
 	var tab: Array = Fit.table().points[3]
 	var order := range(faces.size())

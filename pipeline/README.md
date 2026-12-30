@@ -34,6 +34,7 @@ about 2 GB for the raw data. `MW_CACHE` names the folder for raw data and interm
 | `joint_check.py` | checks every joint of all motions against the ranges measured on people |
 | `s10_face_net.py` | `face_net.mwd`: the two networks that find faces and their points |
 | `face_points.gd` (Godot), then `s11_face_points.py` | `face_points.json`: where these points lie on our head |
+| `ear_pattern.gd` (Godot) with ears marked by hand | `ear.json`: average edge directions of an ear, by which it is found in pictures from the side |
 
 `casting.json` holds marks from 0 to 10 for every two seconds of the talks, the mean of two independent AI reviewers who saw only pictures.
 The program prefers the better stretches.

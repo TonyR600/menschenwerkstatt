@@ -40,7 +40,8 @@ Dann im selben Gespräch die anderen Richtungen, eine nach der anderen:
 > Dieselbe Person, gleiches Licht, gleicher Ausdruck, gleiche Größe im Bild: genaues Profil nach rechts, 90 Grad.
 
 Die Bilder herunterladen, keine Bildschirmfotos. Kleine Widersprüche zwischen den Ansichten sind normal: Dann gilt das Bild von vorn.
-ChatGPT dreht den Kopf für das Profil oft nur um etwa 60 Grad. Das ist in Ordnung, das Programm misst die Richtung selbst.
+ChatGPT dreht den Kopf selten genau: für „45 Grad“ meist um 22 bis 36, für „90 Grad“ um 70 bis 88. Das ist in Ordnung, das Programm misst die Richtung selbst,
+im Profil am Umriss des Gesichts und am Ohr. Beides muss dafür frei und der Hintergrund einfarbig sein.
 Im Fenster gibt es diese Texte auf der Seite „Aus Bildern“ zum Kopieren.
 
 ## Im Fenster
@@ -73,7 +74,9 @@ Ein Durchschnittskopf läge 1,7 bis 3,6 mm daneben. Größe und Neigung sind her
 - **Bärte:** Stoppeln kommen mit der Haut. Ein voller Bart wird ausgelassen, dafür auf der Seite „Haare“ einen Bart wählen.
 - **Helligkeit der Haut:** Das Hautbild ist im Mittel so hell wie die Haut im Bild, Glanz und Licht sind herausgerechnet. Auf sehr roter Haut,
   etwa roten Wangen, bleibt von starkem Glanz bis zur Hälfte stehen: Aus einem Bild ist er dort nicht von blasserer Haut zu unterscheiden.
-- **Ohren und Hinterkopf** sind geschätzt. Der Hals bekommt die passende Farbe, aber keine Einzelheiten.
+- **Ohren:** Lage und Größe stimmen, wenn ein Bild fast von der Seite dabei ist, die Form der Ohrmuschel nicht. Sehr lange Ohrläppchen werden bis zu
+  1,5 cm zu kurz. Das Ohr der anderen Seite wird gleich angenommen, wenn es kein Bild zeigt.
+- **Hinterkopf** ist geschätzt. Der Hals bekommt die passende Farbe, aber keine Einzelheiten.
 - Ob alle Bilder dieselbe Person zeigen, merkt das Programm nur in groben Fällen. Bitte selbst hinsehen.
 
 ## The texts for ChatGPT in English

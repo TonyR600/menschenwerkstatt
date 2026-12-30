@@ -5,10 +5,12 @@ extends RefCounted
 
 const BodyData := preload("body_data.gd")
 const Shape := preload("shape.gd")
+const Ear := preload("ear_finder.gd")
 const TABLE := "res://data/face_points.json"
 const LOCAL := ["jawOpen", "mouthSmile_L", "mouthSmile_R", "mouthFrown_L", "mouthFrown_R", "mouthPucker", "mouthRollLower", "mouthRollUpper",
 	"eyeBlink_L", "eyeBlink_R", "eyeWide_L", "eyeWide_R", "browInnerUp_L", "browInnerUp_R", "browDown_L", "browDown_R", "browOuterUp_L", "browOuterUp_R",
 	"cheekPuff_L", "cheekPuff_R"]
+const TURNED := 20.0      ## degrees from which the edge of the face says something
 const CAM := 7      ## turn (3), place (2), size, one over distance
 
 ## One picture and how it was taken.
@@ -23,7 +25,10 @@ class View:
 	var face := PackedFloat32Array()  ## weights of LOCAL
 	var weight := 1.0
 	var error := 0.0                  ## millimetres, typical distance after fitting
-	var outline := {}                 ## profile seen from the side: {left: looks to the left, from, xs: edge per row}; points are empty then
+	var line := {}                    ## edge of the head on the side where the face looks, if the background is plain: {left, xs: per row}
+	var image: Image                  ## to look for the ear; may be missing
+	var ear := {}                     ## {top, lobe: pixels, score} once it was found
+	var outline := {}                 ## the same, if the points are of no use and the line is all there is
 
 	func yaw() -> float:              ## + = we see the left side of the person
 		return rad_to_deg(atan2(basis.x.z, basis.z.z))
@@ -148,7 +153,7 @@ static func fit(recipe: RefCounted, views: Array, note := Callable()) -> Diction
 		v.face.fill(0.0)
 		if v.outline.is_empty():
 			_first(v, full)
-	var steps := 11 if views.any(func(v: View) -> bool: return not v.outline.is_empty()) else 9
+	var steps := 12 if views.any(func(v: View) -> bool: return not v.outline.is_empty()) else 10 if views.any(func(v: View) -> bool: return not v.line.is_empty()) else 9
 	var active := views
 	views = active.filter(func(v: View) -> bool: return v.outline.is_empty())
 	if views.is_empty():
@@ -160,6 +165,10 @@ static func fit(recipe: RefCounted, views: Array, note := Callable()) -> Diction
 				if not v.outline.is_empty() and not _first_side(v, now):
 					v.weight = 0.0
 			views = active.filter(func(v: View) -> bool: return v.weight > 0.0)
+		if step == LOOK:
+			var now := _now(full, move, shape)
+			for v: View in views:
+				_look_for_ear(v, now)
 		if note.is_valid():
 			note.call(float(step) / steps)
 		var local := CAM + LOCAL.size()
@@ -168,7 +177,21 @@ static func fit(recipe: RefCounted, views: Array, note := Callable()) -> Diction
 		parts.resize(views.size())
 		var job := func(k: int) -> void:
 			var v: View = views[k]
-			parts[k] = _equations(v, full, move, shape, step) if v.outline.is_empty() else _side_equations(v, full, move, shape)
+			if not v.outline.is_empty():
+				parts[k] = _side_equations(v, full, move, shape)
+				_ear_equations(v, full, move, shape, parts[k])
+				return
+			parts[k] = _equations(v, full, move, shape, step)
+			if step >= 3 and not v.line.is_empty() and absf(v.yaw()) > TURNED:      # roughly in place: now the edge, too
+				var e := v.error
+				var more := _side_equations(v, full, move, shape)
+				v.error = lerpf(e, v.error, smoothstep(45.0, 60.0, absf(v.yaw())))      # from the side the edge is what counts
+				for i in 2:
+					var a: PackedFloat64Array = parts[k][i]
+					for j in a.size():
+						a[j] += more[i][j]
+					parts[k][i] = a
+			_ear_equations(v, full, move, shape, parts[k])
 		var t := WorkerThreadPool.add_group_task(job, views.size(), -1, true)
 		WorkerThreadPool.wait_for_group_task_completion(t)
 		var m := PackedFloat64Array()
@@ -304,6 +327,50 @@ static func _front(p: PackedVector3Array, b: Basis, left: bool) -> PackedInt32Ar
 	return o
 
 
+static var _bare := PackedFloat32Array()
+
+
+## 1 where the edge of the head is skin and nothing else: no hair, no lashes.
+static func bare() -> PackedFloat32Array:
+	_lock.lock()
+	if _bare.is_empty():
+		var surf: PackedInt32Array = surface("head").point
+		var base: PackedVector3Array = BodyData.get_one().base
+		var at := marks()
+		var scalp: PackedByteArray = load("res://core/hair.gd").scalp()
+		var o := PackedFloat32Array()
+		for i: int in surf:
+			var free := 1.0 if scalp[i] < 25 else 0.0
+			for m: int in LASHES:
+				free *= smoothstep(0.004, 0.009, base[i].distance_to(at[m]))
+			o.append(free)
+		_bare = o
+	_lock.unlock()
+	return _bare
+
+
+## The outermost points of the head on the side where the face looks, from forehead to chin: one for every two millimetres of height.
+static func _rim(v: View, p: PackedVector3Array, left: bool) -> PackedInt32Array:
+	var rows := {}
+	var s := -1.0 if left else 1.0
+	for i in p.size():
+		if p[i].z < -0.03 or p[i].y > 0.095 or p[i].y < -0.095:
+			continue
+		var c := v.basis * p[i]
+		var f := 1.0 / (1.0 - v.near * c.z)
+		var k := floori((c.y + v.shift.y) * f / 0.002)
+		var x := (c.x + v.shift.x) * f * s
+		if not rows.has(k) or x > rows[k][1]:
+			rows[k] = [i, x]
+	var free := bare()
+	var o := PackedInt32Array()
+	for k: int in rows:
+		var i: int = rows[k][0]
+		if free[i] > 0.5 and p[i].z > -0.02:      # where the head was cut off is no edge
+			o.append(i)
+	return o
+
+
 ## Size and place of a profile by trying; true if the line of the face was found.
 static func _first_side(v: View, p: PackedVector3Array) -> bool:
 	var left: bool = v.outline.left
@@ -345,7 +412,7 @@ static func _first_side(v: View, p: PackedVector3Array) -> bool:
 			s *= 1.03
 	if best[0] > 0.006:
 		return false
-	v.basis = best[1]
+	v.basis = best[1] * Basis(Vector3.UP, deg_to_rad(90.0 - START) * (1.0 if left else -1.0))      # from below ninety: beyond it the edge looks nearly the same
 	v.scale = best[2]
 	v.shift = Vector2(best[3] - v.size.x * 0.5, v.size.y * 0.5 - best[4]) / v.scale
 	return true
@@ -363,10 +430,10 @@ static func _side_equations(v: View, full: PackedVector3Array, move: Array, shap
 		if absf(v.face[q - 100]) > 1e-4:
 			for i in p.size():
 				p[i] += move[q][i] * v.face[q - 100]
-	var xs: PackedFloat32Array = v.outline.xs
+	var xs: PackedFloat32Array = v.line.xs
 	var sum := 0.0
 	var count := 0
-	for i in _front(p, v.basis, v.outline.left):
+	for i in _rim(v, p, v.line.left):
 		var c := v.basis * p[i]
 		var k := 1.0 / (1.0 - v.near * c.z)
 		var at := v.pixel(p[i])
@@ -404,16 +471,95 @@ static func _side_equations(v: View, full: PackedVector3Array, move: Array, shap
 			y[a] += q * e * f
 			for j in range(a, w):
 				m[a * w + j] += q * row[j]
-	# the turn to the side cannot be seen in the outline
-	var off := wrapf(deg_to_rad(v.yaw()) - (PI if v.outline.left else -PI) * 0.5, -PI, PI)
-	m[101 * w + 101] += 1.0 / pow(0.05, 2.0)
-	y[101] += off / pow(0.05, 2.0)
-	m[100 * w + 100] += 1.0 / pow(0.05, 2.0)
+	if not v.outline.is_empty():      # without points the turn is hard to see
+		var off := wrapf(deg_to_rad(v.yaw()) - deg_to_rad(SIDE if v.outline.left else -SIDE), -PI, PI)
+		m[101 * w + 101] += 1.0 / pow(0.12, 2.0)
+		y[101] += off / pow(0.12, 2.0)
+		m[100 * w + 100] += 1.0 / pow(0.05, 2.0)
 	v.error = sum / maxf(count, 1.0)
 	for i in w:
 		for j in i:
 			m[i * w + j] = m[j * w + i]
 	return [m, y]
+
+
+static var _ends := PackedInt32Array()
+
+
+## The ends of the ears on the head surface: left top, left lobe, right top, right lobe.
+static func ear_ends() -> PackedInt32Array:
+	if _ends.is_empty():
+		var base: PackedVector3Array = BodyData.get_one().base
+		var surf: PackedInt32Array = surface("head").point
+		var o := PackedInt32Array()
+		for side: float in [1.0, -1.0]:
+			for at: Vector2 in [EAR_TOP, EAR_LOBE]:
+				var best := 0
+				var near := INF
+				for i in surf.size():
+					var p := base[surf[i]]
+					var d := Vector2(p.y, p.z).distance_to(at)
+					if p.x * side > 0.06 and d < near:
+						near = d
+						best = i
+				o.append(best)
+		_ends = o
+	return _ends
+
+
+static func _look_for_ear(v: View, p: PackedVector3Array) -> void:
+	v.ear = {}
+	if v.image == null or absf(v.yaw()) < 50.0:
+		return
+	var left := v.yaw() > 0.0      # the side we see
+	var ids := ear_ends()
+	var at := 0 if left else 2
+	var top := v.pixel(p[ids[at]])
+	var lobe := v.pixel(p[ids[at + 1]])
+	var e := Ear.find(v.image, top, lobe, not left, 0.75)
+	if e.score > Ear.LEAST:
+		v.ear = e
+
+
+## The ear has its usual place on the head, give or take some millimetres: enough to see the turn and the height of a head from the side.
+static func _ear_equations(v: View, full: PackedVector3Array, move: Array, shape: PackedFloat64Array, into: Array) -> void:
+	if v.ear.is_empty():
+		return
+	var w := 100 + CAM + LOCAL.size()
+	var m: PackedFloat64Array = into[0]
+	var y: PackedFloat64Array = into[1]
+	var ids := ear_ends()
+	for n in 2:
+		var i := ids[(0 if v.yaw() > 0.0 else 2) + n]
+		var p := full[i]
+		for q in move.size():
+			p += move[q][i] * (shape[q] if q < 100 else v.face[q - 100])
+		var c := v.basis * p
+		var k := 1.0 / (1.0 - v.near * c.z)
+		var at: Vector2 = v.ear.top if n == 0 else v.ear.lobe
+		var e := (at - v.pixel(p)) / v.scale * Vector2(1.0, -1.0)
+		var f := 1.0 / EAR_SURE / sqrt(1.0 + e.length_squared() / pow(0.02, 2.0))
+		for side in 2:
+			var row := PackedFloat32Array()
+			row.resize(w)
+			var u := c.x + v.shift.x if side == 0 else c.y + v.shift.y
+			for q in move.size():
+				var d: Vector3 = v.basis * move[q][i]
+				row[q if q < 100 else q + CAM] = (d[side] * k + u * k * k * v.near * d.z) * f
+			for ax in 3:
+				var d := Vector3.ZERO
+				d[ax] = 1.0
+				d = d.cross(c)
+				row[100 + ax] = (d[side] * k + u * k * k * v.near * d.z) * f
+			row[103 + side] = k * f
+			row[105] = u * k * f
+			row[106] = u * k * k * c.z * f
+			for a in w:
+				y[a] += row[a] * e[side] * f
+				for b in w:
+					m[a * w + b] += row[a] * row[b]
+	into[0] = m
+	into[1] = y
 
 
 ## Direction and place from the points alone, as if seen from far away.
@@ -455,6 +601,7 @@ static func _first(v: View, full: PackedVector3Array) -> void:
 
 static func _equations(v: View, full: PackedVector3Array, move: Array, shape: PackedFloat64Array, step: int) -> Array:
 	var t := places(v.yaw())
+	var trust := lerpf(1.0, 0.3, smoothstep(50.0, 75.0, absf(v.yaw()))) if not v.line.is_empty() else 1.0      # from the side the network guesses half of the face
 	var w := 100 + CAM + LOCAL.size()
 	var a := PackedFloat32Array()
 	a.resize(w)
@@ -488,7 +635,7 @@ static func _equations(v: View, full: PackedVector3Array, move: Array, shape: Pa
 		var mm := e.length() * 1000.0 / spread
 		var robust := 1.0 if step < 2 else 1.0 / (1.0 + mm * mm / 9.0)
 		# neighbouring points err together, so each counts only a little
-		var f := sqrt(v.weight * robust * 0.12) * 1000.0 / spread
+		var f := sqrt(v.weight * robust * trust * 0.12) * 1000.0 / spread
 		for side in 2:
 			var row := PackedFloat32Array()
 			row.resize(w)
@@ -581,7 +728,9 @@ static func rest(o: Dictionary, views: Array) -> Array:
 	want.resize(478)
 	var skins := []
 	var tabs := []
-	views = views.filter(func(v: View) -> bool: return v.outline.is_empty())
+	var edges := views.filter(func(v: View) -> bool: return not v.line.is_empty() and absf(v.yaw()) > TURNED).map(func(v: View) -> Dictionary: return _edge_offsets(o, v))
+	var all := views
+	views = views.filter(func(v: View) -> bool: return v.outline.is_empty() and (v.line.is_empty() or absf(v.yaw()) < 50.0))
 	for v: View in views:
 		skins.append(posed(o, v, false))
 		tabs.append(places(v.yaw()))
@@ -610,6 +759,14 @@ static func rest(o: Dictionary, views: Array) -> Array:
 					y[a] += d[a] * e[side] * w
 					for b in 3:
 						m[a * 3 + b] += d[a] * d[b] * w
+		for e: Dictionary in edges:
+			for q: Array in e.get(i, []):
+				var d: Vector3 = q[0]
+				var w: float = q[2]
+				for a in 3:
+					y[a] += d[a] * q[1] * w
+					for b in 3:
+						m[a * 3 + b] += d[a] * d[b] * w
 		var x := solve(m, y, 3)
 		if not x.is_empty():
 			var d := Vector3(x[0], x[1], x[2]).limit_length(0.008)
@@ -636,9 +793,81 @@ static func rest(o: Dictionary, views: Array) -> Array:
 	for i in 468:
 		for k in 3:
 			out.append(int(round(push[i][k] * 1e5)))      # hundredths of a millimetre
+	for d: Vector3 in _ear_offsets(o, all, out):
+		for k in 3:
+			out.append(int(round(d[k] * 1e5)))
 	return out
 
 
+## How far the edge of the picture is away from the edge of the head: marked place -> [[direction on the head, distance, weight]].
+static func _edge_offsets(o: Dictionary, v: View) -> Dictionary:
+	var p := posed(o, v, false)
+	var xs: PackedFloat32Array = v.line.xs
+	var base: PackedVector3Array = BodyData.get_one().base
+	var surf: PackedInt32Array = surface("head").point
+	var at := marks()
+	var step := maxi(2, int(v.scale * 0.0025))
+	var out := {}
+	for i in _rim(v, p, v.line.left):
+		var q := v.pixel(p[i])
+		var r := int(q.y)
+		if r < step or r >= xs.size() - step or is_nan(xs[r]) or is_nan(xs[r - step]) or is_nan(xs[r + step]):
+			continue
+		var nor := Vector2(2.0 * step, xs[r + step] - xs[r - step]).normalized()
+		var e := (xs[r] - q.x) / v.scale * nor.x
+		if absf(e) > 0.012:      # hair, an ear or a collar
+			continue
+		var best := 0
+		for j in 468:
+			if at[j].distance_squared_to(base[surf[i]]) < at[best].distance_squared_to(base[surf[i]]):
+				best = j
+		if at[best].distance_to(base[surf[i]]) < 0.012:
+			out.get_or_add(best, []).append([v.basis.transposed() * Vector3(nor.x, nor.y, 0.0), e, v.weight / pow(0.0015, 2.0) / (1.0 + e * e / 3.6e-5)])
+	return out
+
+
+## Where the ears really are: offsets of their four ends, after the other offsets. An ear nobody sees is like the other one.
+static func _ear_offsets(o: Dictionary, views: Array, push: Array) -> PackedVector3Array:
+	var out := PackedVector3Array()
+	out.resize(4)
+	var ids := ear_ends()
+	var surf: PackedInt32Array = surface("head").point
+	var moved := PackedVector3Array()
+	moved.resize(BodyData.get_one().count)
+	add_push(moved, push)
+	var seen := [0.0, 0.0]
+	for v: View in views:
+		if v.ear.is_empty() or v.ear.score <= seen[0 if v.yaw() > 0.0 else 1]:
+			continue
+		var side := 0 if v.yaw() > 0.0 else 1
+		seen[side] = v.ear.score
+		var p := posed(o, v, false)
+		for n in 2:
+			var i := ids[side * 2 + n]
+			var c := v.basis * (p[i] + moved[surf[i]])
+			var want: Vector2 = v.ear.top if n == 0 else v.ear.lobe
+			var k := v.scale / (1.0 - v.near * c.z)
+			var e := Vector2((want.x - v.size.x * 0.5) / k - v.shift.x - c.x, (v.size.y * 0.5 - want.y) / k - v.shift.y - c.y)
+			# along the side of the head: up and forward
+			var up := Vector2(v.basis.y.x, v.basis.y.y)
+			var on := Vector2(v.basis.z.x, v.basis.z.y)
+			var det := up.cross(on)
+			if absf(det) > 0.5:
+				out[side * 2 + n] = Vector3(0.0, e.cross(on) / det, up.cross(e) / det).limit_length(0.02)
+	for side in 2:
+		if seen[side] == 0.0 and seen[1 - side] > 0.0:
+			for n in 2:
+				out[side * 2 + n] = out[(1 - side) * 2 + n]
+	return out
+
+
+const SIDE := 84.0      ## usual turn of a picture whose points fail
+const START := 82.0
+const EAR_TOP := Vector2(0.742, 0.039)      ## ends of the ear on the unchanged head, height and depth, where ear_finder.gd sees them on our own heads
+const EAR_LOBE := Vector2(0.6875, 0.052)
+const EAR_SURE := 0.004      ## metres, how far ears differ from the shape of the head
+const LOOK := 7      ## step from which the ear is searched: the head must be nearly in place
+const LASHES := [33, 133, 362, 263, 159, 145, 386, 374, 160, 158, 385, 387, 153, 144, 380, 373]
 const REACH := 0.0065
 const FULL := 1.2
 const NOISE := 0.0018      ## how far the network misses a point; less than that says nothing about the head
@@ -683,9 +912,69 @@ static func add_push(p: PackedVector3Array, push: Array) -> void:
 			for k in range(from[i], from[i + 1]):
 				d += off[at[k]] * w[k]
 			p[ids[i]] += d
+		var ears: Array = s[4]
+		if off[468] == Vector3.ZERO and off[469] == Vector3.ZERO and off[470] == Vector3.ZERO and off[471] == Vector3.ZERO:
+			continue
+		for i in ears[0].size():
+			var d: Vector3 = off[ears[1][i]] * ears[2][i].x + off[ears[1][i] + 1] * ears[2][i].y
+			var q: Vector4 = ears[3][i]      # height, depth, how much it slides, side
+			if q.z > 0.0:
+				d.x += (_skull(q.x + d.y, q.y + d.z) - _skull(q.x, q.y)) * q.z * q.w
+			p[ears[0][i]] += d
+
+
+static var _side_of_head := PackedFloat64Array()
+
+
+## Half width of the skull around the ear, as if there was no ear.
+static func _skull(y: float, z: float) -> float:
+	var s := 0.0
+	var t := _powers(y, z)
+	for i in t.size():
+		s += t[i] * _side_of_head[i]
+	return s
+
+
+static func _powers(y: float, z: float) -> PackedFloat64Array:
+	var u := (y - EAR_TOP.x) / 0.05
+	var v := (z - EAR_TOP.y) / 0.05
+	var o := PackedFloat64Array()
+	for n in 5:
+		for k in n + 1:
+			o.append(pow(u, n - k) * pow(v, k))
+	return o
+
+
+## How far a place on the side of the head is from the ear, and where along it: 0 lobe, 1 top.
+static func _by_ear(q: Vector3) -> Vector2:
+	var c := Vector2(q.y, q.z)
+	var t := (c - EAR_LOBE).dot(EAR_TOP - EAR_LOBE) / (EAR_TOP - EAR_LOBE).length_squared()
+	return Vector2(c.distance_to(EAR_LOBE.lerp(EAR_TOP, clampf(t, 0.0, 1.0))), t)
+
+
+static func _make_skull() -> void:
+	var base: PackedVector3Array = BodyData.get_one().base
+	var n := _powers(0.0, 0.0).size()
+	var m := PackedFloat64Array()
+	m.resize(n * n)
+	var y := PackedFloat64Array()
+	y.resize(n)
+	for i: int in surface("head").point:
+		var q := base[i]
+		if q.x < 0.03 or q.y < 0.69 or q.y > 0.84 or q.z < -0.045 or q.z > 0.12 or _by_ear(q).x < 0.022:
+			continue
+		var t := _powers(q.y, q.z)
+		for a in n:
+			y[a] += t[a] * q.x
+			for b in n:
+				m[a * n + b] += t[a] * t[b]
+	for a in n:
+		m[a * (n + 1)] += 1e-4
+	_side_of_head = solve(m, y, n)
 
 
 static func _make_spread() -> Array:
+	_make_skull()
 	var b := BodyData.get_one()
 	var m := marks()
 	var parts := 8
@@ -703,6 +992,7 @@ static func _make_spread() -> Array:
 	var out := []
 	out.resize(parts)
 	var job := func(k: int) -> void:
+		var ears := [PackedInt32Array(), PackedInt32Array(), PackedVector2Array(), PackedVector4Array()]      # point, first of its two ends, shares, how it slides
 		var ids := PackedInt32Array()
 		var from := PackedInt32Array([0])
 		var at := PackedInt32Array()
@@ -725,10 +1015,22 @@ static func _make_spread() -> Array:
 						w.append(g)
 				for j in range(n, w.size()):
 					w[j] /= maxf(sum, FULL)
+			if absf(q.x) > 0.040:      # the ear goes along with its two ends, the skin around it less and less
+				var by := _by_ear(q)
+				var away := by.x * (1.0 + smoothstep(0.040, 0.110, q.z) + 1.2 * smoothstep(0.020, -0.030, q.z) + 0.5 * smoothstep(0.70, 0.64, q.y))      # not far into the cheek, the pictures know better there
+				var g := 1.0 - smoothstep(0.018, 0.070, away)
+				g *= smoothstep(0.040, 0.060, absf(q.x))
+				if g > 0.0:
+					var t := clampf(by.y, -0.2, 1.2)
+					ears[0].append(i)
+					ears[1].append(468 if q.x > 0.0 else 470)
+					ears[2].append(Vector2(g * t, g * (1.0 - t)))
+					# the skin of the skull slides along it, or it would bulge above the ear
+					ears[3].append(Vector4(q.y, q.z, smoothstep(0.012, 0.030, by.x) * smoothstep(0.69, 0.72, q.y), signf(q.x)))
 			if at.size() > n:
 				ids.append(i)
 				from.append(at.size())
-		out[k] = [ids, from, at, w]
+		out[k] = [ids, from, at, w, ears]
 	var g := WorkerThreadPool.add_group_task(job, parts, -1, true)
 	WorkerThreadPool.wait_for_group_task_completion(g)
 	return out

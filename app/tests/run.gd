@@ -1207,15 +1207,7 @@ func test_photo_shape() -> void:
 	check(l.faces[2].has("outline"), "the picture from the side gives an outline")
 	for n: String in PhotoFit.LOCAL:
 		check(not PhotoFit.BodyData.get_one().target("expr/" + n)[0].is_empty(), "the head knows the expression " + n)
-	var vs := []
-	for f: Dictionary in l.faces:
-		var v := PhotoFit.View.new()
-		v.points = f.points
-		v.size = Vector2(f.image.get_size())
-		if f.has("outline"):
-			v.outline = f.outline
-			v.scale = f.guess
-		vs.append(v)
+	var vs := Photo.views_of(l.faces)
 	var known := Recipe.load_file(PICTURES + "known.json")
 	known.expression = {}
 	var start: RefCounted = known.copy()
@@ -1230,6 +1222,94 @@ func test_photo_shape() -> void:
 	var was := _face_error(start, known)
 	var now := _face_error(o.recipe, known)
 	check(now < 2.6 and now < was * 0.85, "distance to the true face %.2f mm, average head %.2f mm" % [now, was])
+
+
+## A picture that is not quite from the side: the network is sure of its points there and still wrong, so the edge of the face and the ear decide.
+func test_photo_almost_side() -> void:
+	var l := Photo.look([PICTURES + "almost_front.webp", PICTURES + "almost_side.webp"])
+	check(l.faces.size() == 2 and not l.faces[0].has("line") and not l.faces[1].get("line", {}).is_empty(), "only the turned picture gives an edge")
+	if l.faces.size() != 2:
+		return
+	check(not l.faces[1].has("outline"), "the network believes in its points")
+	var known := Recipe.load_file(PICTURES + "almost_known.json")
+	known.expression = {}
+	var start: RefCounted = known.copy()
+	start.scan = PackedFloat32Array()
+	start.features = {}
+	start.details = {}
+	var vs := Photo.views_of(l.faces)
+	vs[1].weight = 0.6
+	var o := PhotoFit.fit(start, vs)
+	near(vs[1].yaw(), 75.0, 5.0, "direction")
+	check(vs[1].error < 1.2, "edge of the head against the edge in the picture: %.2f mm" % vs[1].error)
+	check(vs[1].ear.get("score", 0.0) > 0.44, "ear found: %s" % [vs[1].ear])
+	o.recipe.photo = {push = PhotoFit.rest(o, vs)}
+	check(o.recipe.photo.push.size() == (468 + 4) * 3, "offsets of the marks and of both ends of the ears")
+	var now := _face_error(o.recipe, known)
+	check(now < 2.0, "distance to the true face %.2f mm" % now)
+	# the ear of the head lies on the ear of the picture
+	var p := PhotoFit.posed(o, vs[1])
+	var ids := PhotoFit.ear_ends()
+	for n in 2:
+		var d: float = vs[1].pixel(p[ids[n]]).distance_to(vs[1].ear.top if n == 0 else vs[1].ear.lobe) / vs[1].scale * 1000.0
+		check(d < 3.0, "%s of the ear %.1f mm from its place in the picture" % [["top", "lobe"][n], d])
+
+
+## The ends of the ears move the ears, not the face, and the skin of the skull slides along it instead of bulging.
+func test_ears_move_alone() -> void:
+	var b := Data.get_one()
+	var push := []
+	push.resize((468 + 4) * 3)
+	push.fill(0)
+	var same := PackedVector3Array()
+	same.resize(b.count)
+	PhotoFit.add_push(same, push.slice(0, 468 * 3))      # lists from before there were ears
+	check(same.count(Vector3.ZERO) == b.count, "nothing moves by itself")
+	for n in 2:
+		push[(468 + n) * 3 + 1] = 1000      # left ear a centimetre up
+	var d := PackedVector3Array()
+	d.resize(b.count)
+	PhotoFit.add_push(d, push)
+	var surf: PackedInt32Array = PhotoFit.surface("head").point
+	var ids := PhotoFit.ear_ends()
+	for n in 4:
+		near(d[surf[ids[n]]].y, 0.01 if n < 2 else 0.0, 0.0005, "end %d of the ears" % n)
+	var face := 0.0
+	for m: int in [1, 33, 61, 105, 152, 205, 263, 291, 334, 425]:
+		face = maxf(face, d[_id(PhotoFit.table().points[3], m)].length())
+	check(face < 0.0005, "the face stays: %.2f mm" % (face * 1000.0))
+	var jump := 0.0      # neighbours move alike
+	var tri: PackedInt32Array = PhotoFit.surface("head").lods[0]
+	for i in range(0, tri.size(), 3):
+		for k in 3:
+			var u := surf[tri[i + k]]
+			var v := surf[tri[i + (k + 1) % 3]]
+			jump = maxf(jump, d[u].distance_to(d[v]) / maxf(b.base[u].distance_to(b.base[v]), 0.002))
+	check(jump < 0.8, "no folds: neighbours differ by %.2f of their distance" % jump)
+
+
+## An ear is told from a cheek, and heads that look to the other side work as well.
+func test_ear_finder() -> void:
+	var l := Photo.look([PICTURES + "almost_front.webp", PICTURES + "almost_side.webp"])
+	var vs := Photo.views_of(l.faces)
+	var o := PhotoFit.fit(Recipe.load_file(PICTURES + "almost_known.json"), vs)
+	var e: Dictionary = vs[1].ear
+	var long: float = e.top.distance_to(e.lobe)
+	var im: Image = vs[1].image
+	var off := Vector2(0.25, -0.2) * long      # looked for in the wrong place
+	var again := PhotoFit.Ear.find(im, e.top + off, e.lobe + off, false, 0.75)
+	check(again.top.distance_to(e.top) < long * 0.1 and again.lobe.distance_to(e.lobe) < long * 0.1, "found again from another start")
+	var turned := im.duplicate() as Image
+	turned.flip_x()
+	var w := im.get_width()
+	var top := Vector2(w - e.top.x, e.top.y)
+	var lobe := Vector2(w - e.lobe.x, e.lobe.y)
+	var other := PhotoFit.Ear.find(turned, top - off, lobe - off, true, 0.75)
+	check(other.top.distance_to(top) < long * 0.1 and other.lobe.distance_to(lobe) < long * 0.1, "the same in a mirrored picture")
+	var cheek := Vector2(-1.3, 0.3) * long * (1.0 if vs[1].yaw() > 0.0 else -1.0)
+	var none := PhotoFit.Ear.find(im, e.top + cheek, e.lobe + cheek, false, 0.2)
+	check(none.score < PhotoFit.Ear.LEAST and none.score < e.score, "a cheek is no ear: %.2f, ear %.2f" % [none.score, e.score])
+	check(not o.is_empty(), "fits")
 
 
 ## Mean distance of two faces in millimetres, laid on each other: size and tilt cannot be seen in a picture.
