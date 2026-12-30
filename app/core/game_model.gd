@@ -370,7 +370,7 @@ func _textures(fig: Node3D, opt: Dictionary) -> Dictionary:
 	var bc := hc * 0.75 if hc.x > 0.1 and r.hair.brow_color == "" else hc
 	strokes.append([Hair.strokes(fig, "brow"), bc, 0.62, g * 0.6])
 	strokes.append([Hair.strokes(fig, "beard"), Look.hair_color(r.hair) * 0.8, 0.6, g])
-	o.head = await _baker.surface(fig._arrays("head"), fig.mats.head, int(opt.head_texture), strokes, {brows = 0.5 * fig.recipe.hair.brows + 0.1, brows_near = 1.0, ground_cover = 0.99, ground_skin = 0.012})
+	o.head = await _baker.surface(fig._arrays("head"), fig.mats.head, int(opt.head_texture), strokes, {brows = 0.0 if r.photo.has("skin") and r.hair.brows <= 0.0 else 0.5 * r.hair.brows + 0.1, brows_near = 1.0, ground_cover = 0.99, ground_skin = 0.012})
 	o.body = await _baker.surface(fig._arrays("body"), fig.mats.body, int(opt.texture), [], {ground_cover = 0.99, ground_skin = 0.012})
 	o.eye = await _baker.surface(fig._arrays("eye"), fig.mats.eye, 512)
 	o.mouth = await _baker.surface(fig._arrays("mouth"), fig.mats.mouth, 256)

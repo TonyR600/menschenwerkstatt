@@ -136,6 +136,7 @@ void fragment() {
 	}
 	if (is_head) {
 		float bf = max(smoothstep(0.0003, 0.0008, px), brows_near);
+		if (photo_on > 0.5) { bf *= smoothstep(0.0, 0.05, brows); }      // the picture brings its own brows along
 		col = mix(col, brow_color, smoothstep(0.12, 0.75, vcol.b) * bf * mix(0.35, 0.85, brows) * (1.0 - ph.a));
 	}
 	// dark line where the lashes stand

@@ -1401,6 +1401,90 @@ func test_photo_skin() -> void:
 	check(o.recipe.hair.style != "bald", "hair seen")
 
 
+## Median brightness of the skin of the face in the first picture and at the same places in the map.
+func _skin_level(o: Dictionary, im: Image) -> Array:
+	var on := PhotoSkin.places()
+	var g := PhotoSkin._one(o.fit, o.views[0], im, on)
+	var map := _photo_map(o.recipe)
+	map.convert(Image.FORMAT_RGB8)
+	map.resize(512, 512, Image.INTERPOLATE_LANCZOS)
+	var uv: PackedVector2Array = PhotoFit.surface("head").uv
+	var all := [[], []]
+	for i in uv.size():
+		if g.see[i] > 0.4 and g.like[i] > 0.5 and on.plain[i] < 0.1 and on.scalp[i] < 0.05:
+			all[0].append([g.col[i].y, on.area[i]])
+			all[1].append([PhotoSkin.lin(map.get_pixelv(Vector2i(uv[i] * 511.0))).y, on.area[i]])
+	return all.map(func(l: Array) -> float:
+		l.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+		var half: float = l.reduce(func(s: float, e: Array) -> float: return s + e[1], 0.0) * 0.5
+		for e: Array in l:
+			half -= e[1]
+			if half <= 0.0:
+				return e[0]
+		return 0.0)
+
+
+func _photo_map(r: RefCounted) -> Image:
+	var im := Image.new()
+	im.load_webp_from_buffer(Marshalls.base64_to_raw(r.photo.skin))
+	return im
+
+
+## Place of a marked point in the skin map.
+func _on_map(mark: int) -> Vector2i:
+	var t: Array = PhotoFit.table().points[3]
+	var uv: PackedVector2Array = PhotoFit.surface("head").uv
+	var u := Vector2.ZERO
+	for k in 3:
+		u += uv[t[0][mark * 3 + k]] * t[1][mark * 3 + k]
+	return Vector2i(u * (PhotoSkin.SIZE - 1))
+
+
+## The map is as bright as the skin in the picture, on fair skin and on dark skin that shines. Brows and forehead stay in it, also
+## with a single picture, and the shine does not.
+func test_photo_tone() -> void:
+	if DisplayServer.get_name() == "headless":
+		print("       photo_tone needs a graphics card, run without --headless")
+		return
+	var l := Photo.look([PICTURES + "front.webp"])
+	var fair: Image = l.faces[0].image
+	var dark: Image = fair.duplicate()
+	var dull: Image = fair.duplicate()      # the same dark skin without shine: what the map should look like
+	var p: PackedVector3Array = l.faces[0].points
+	var wide := Vector2(p[33].x - p[263].x, p[33].y - p[263].y).length()
+	for y in dark.get_height():
+		for x in dark.get_width():
+			var c := PhotoSkin.lin(dark.get_pixel(x, y))
+			if c.x < c.z * 1.25 and c.y > 0.12:      # background and the white of the eye
+				continue
+			c *= Vector3(0.42, 0.27, 0.20)
+			dull.set_pixel(x, y, Color(c.x, c.y, c.z).linear_to_srgb())
+			for m: int in [151, 5, 50, 280]:      # white light on forehead, nose and cheeks
+				c += Vector3.ONE * (0.13 if m == 151 else 0.06) * exp(-Vector2(x - p[m].x, y - p[m].y).length_squared() / pow(wide * (0.25 if m == 151 else 0.12), 2.0))
+			dark.set_pixel(x, y, Color(c.x, c.y, c.z).linear_to_srgb())
+	for q: Array in [["fair", fair, fair], ["dark", dark, dull]]:
+		var f: Dictionary = l.faces[0].duplicate()
+		f.image = q[1]
+		var r := Recipe.new()
+		r.sex = 1.0
+		var o: Dictionary = await Photo.make(root, r, [f])
+		check(not o.has("error"), "made, " + q[0])
+		var y := _skin_level(o, q[2])
+		near(y[1] / y[0], 1.0, 0.12, "map against picture, " + q[0])
+		var map := _photo_map(o.recipe)
+		for m: int in [151, 9, 105, 334, 66, 296, 6, 50, 280]:
+			var a := map.get_pixelv(_on_map(m)).a
+			check(a > 0.8, "%s: place %d is in the map: %.2f" % [q[0], m, a])
+		var tone := Vector3(o.recipe.photo.tone[0], o.recipe.photo.tone[1], o.recipe.photo.tone[2])
+		map.convert(Image.FORMAT_RGB8)
+		map.resize(256, 256, Image.INTERPOLATE_LANCZOS)
+		# with the shine left in, the dark forehead would be 3.2 and the cheek 2.3 times as bright as the skin; on the red of the
+		# cheeks some of it stays, because red skin with a little white on it looks like any other skin
+		for m: int in [151, 50, 280]:
+			var c := PhotoSkin.lin(map.get_pixelv(_on_map(m) / 8))
+			check(c.y / tone.y < (1.4 if m == 151 else 1.7) and c.z / c.x < tone.z / tone.x * 1.5, "%s: no pale shine at %d: %.2f of the skin, %.2f as red" % [q[0], m, c.y / tone.y, (c.z / c.x) / (tone.z / tone.x)])
+
+
 func test_words() -> void:
 	for k: String in Words.W:
 		check(Words.W[k].size() == 2 and Words.W[k][0] != "" and Words.W[k][1] != "", "word " + k)
