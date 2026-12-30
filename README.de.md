@@ -8,7 +8,7 @@
 ## Was es kann
 
 - **Menschen:** Alter, Geschlecht, Statur, Proportionen, Gesicht, Haut, Augen, Haare, Bart, Kleidung. Mit Reglern oder per Zufall, einzeln oder als Gruppe, in der keiner dem anderen gleicht.
-- **Köpfe aus Bildern:** Aus einem oder mehreren fotoähnlichen Bildern eines Gesichts, zum Beispiel erfundenen aus ChatGPT, werden Form, Haut und Frisur des Kopfes. [So geht es](docs/koepfe_aus_bildern.md)
+- **Köpfe aus Bildern:** Aus einem oder mehreren fotoähnlichen Bildern eines Gesichts, zum Beispiel erfundenen aus ChatGPT, werden Form, Haut und Frisur des Kopfes. [So geht es](docs/koepfe_aus_bildern.md). Nur die Köpfe, für ein Spiel mit eigenen Körpern: [Dateiaufbau](docs/kopf_ausgeben.md)
 - **Mimik:** 55 Gesichtsformen, 17 Stimmungen, Lippenbewegung aus deutschem und englischem Text, Blinzeln, Blicke, Atmung.
 - **Bewegung:** 322 Clips, die meisten von echten Menschen aufgenommen, auch Reden mit allen Fingern. Jede Person geht, steht, wartet, sitzt und redet auf ihre eigene Art, vom Schlendern bis zum Laufen; Gesten fallen auf betonte Wörter. Dazu Ebenen für einzelne Körperteile, eigene Gelenkstellungen, Hände und Griffe. Füße bleiben stehen, wo sie auftreten.
 - **Ausgabe:** GLB, FBX, BVH und Godot-`.res`, mit bis zu vier Detailstufen, fertigen Bildern und Bewegungen.
@@ -46,6 +46,7 @@ Die Sprache lässt sich oben rechts umschalten. Personen und Bewegungen werden a
 ```
 menschen person  --out anna.json --seed 7 --sex 0 --age 30-40 --outfit casual --build athletic
 menschen photo   vorn.png links.png rechts.png --out karl.json --sex 1 --hair crop
+menschen head    gesichter --people gesichter/liste.json --out koepfe
 menschen export  anna.json --out anna.glb --levels 4 --motions walk_w,run_w,@walk:1.6
 menschen export  anna.json --out anna.res --format res --motions walk_w
 menschen crowd   --out gruppe --count 12 --seed 3 --outfit work

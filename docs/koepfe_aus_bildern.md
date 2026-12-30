@@ -18,7 +18,7 @@ läuft ganz auf dem eigenen Rechner und braucht kein Internet.
 Mehr als sieben Ansichten bringen nichts. Ein einzelner Bogen mit mehreren Ansichten derselben Person geht auch.
 
 - PNG, JPG oder WebP. Das Gesicht sollte mindestens 500 Punkte breit sein, besser 1000.
-- Gleichmäßiges, weiches Licht. Harte Schatten und Glanz landen sonst in der Haut.
+- Gleichmäßiges, weiches Licht. Weichen Glanz rechnet das Programm heraus, harte Schatten und starke Glanzflecken landen zum Teil in der Haut.
 - Neutraler Ausdruck, Mund zu, Augen offen. Stirn und Ohren frei, keine Brille.
 - Einfarbiger Hintergrund, der sich von der Haarfarbe abhebt. Umriss, Profil und Frisur werden darüber ausgewertet, dafür ist er nötig.
 - Aus zwei Metern mit Zoom, nicht aus Armlänge: Nahaufnahmen verzerren die Nase.
@@ -58,6 +58,8 @@ menschen photo vorn.png links.png rechts.png --out karl.json --sex 1 --age 35 --
 menschen export karl.json --out karl.glb
 ```
 
+Nur der Kopf, auch für viele Personen in einem Lauf: `menschen head`, beschrieben in [kopf_ausgeben.md](kopf_ausgeben.md).
+
 ## Was es kann und was nicht
 
 Geprüft an drei eigenen Figuren, deren wahre Form bekannt ist: Mittlerer Abstand der Gesichtsfläche **1,4 bis 2,3 mm mit einem Bild, 1,2 bis 1,7 mm mit fünf**.
@@ -69,6 +71,8 @@ Ein Durchschnittskopf läge 1,7 bis 3,6 mm daneben. Größe und Neigung sind her
 - **Lange Haare, Zöpfe, Locken und hohe Frisuren** (mehr als etwa 8 cm vom Kopf weg) kann es so nicht. Bei unruhigem Hintergrund oder wenn Haar und Haut fast
   gleich aussehen, lässt es die Frisur ebenfalls weg. Dann auf der Seite „Haare“ eine aus der Liste wählen; dort lässt sich auch jederzeit wechseln.
 - **Bärte:** Stoppeln kommen mit der Haut. Ein voller Bart wird ausgelassen, dafür auf der Seite „Haare“ einen Bart wählen.
+- **Helligkeit der Haut:** Das Hautbild ist im Mittel so hell wie die Haut im Bild, Glanz und Licht sind herausgerechnet. Auf sehr roter Haut,
+  etwa roten Wangen, bleibt von starkem Glanz bis zur Hälfte stehen: Aus einem Bild ist er dort nicht von blasserer Haut zu unterscheiden.
 - **Ohren und Hinterkopf** sind geschätzt. Der Hals bekommt die passende Farbe, aber keine Einzelheiten.
 - Ob alle Bilder dieselbe Person zeigen, merkt das Programm nur in groben Fällen. Bitte selbst hinsehen.
 

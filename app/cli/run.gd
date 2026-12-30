@@ -12,6 +12,12 @@ const HELP := """Menschenwerkstatt, batch mode
                                                        head from one or more pictures of the same person (PNG, JPG, WebP);
                                                        one from the front is needed, only invented or consenting people please;
                                                        the hair is read from the pictures unless --hair names a style
+  head     FOLDER|PERSON.json|PICTURE... --out DIR [--people LIST.json] [--sex 0..1] [--age N] [--weight 0..1]
+           [--african 0..1] [--asian 0..1] [--name NAME] [--size 1024] [--again]
+                                                       only the heads, for games with bodies of their own: points, expressions,
+                                                       skin and relief. A folder is one person with its pictures, a folder of such
+                                                       folders is many. LIST.json: {"anna": {"sex": 0, "age": 34, "size": 2048}, ...}
+                                                       Files are described in docs/kopf_ausgeben.md
   export   IN.json... --out FILE|DIR [--format glb|fbx|res] [--levels 1-4] [--texture 1024]
            [--head-texture 2048] [--no-expressions] [--motions walk_m,run_m,my.motion.json]
                                                        res: person on the small game rig (54 bones)
@@ -55,6 +61,8 @@ static func parse(a: Array) -> Dictionary:
 			var k := w.substr(2).replace("-", "_")
 			if k.begins_with("no_"):
 				o[k.substr(3)] = false
+			elif k == "again":
+				o[k] = true
 			elif i + 1 < a.size():
 				i += 1
 				o[k] = a[i]
@@ -118,6 +126,7 @@ func one(o: Dictionary) -> void:
 		"person": person(o)
 		"crowd": await crowd(o)
 		"photo": await photo(o)
+		"head": await heads(o)
 		"export": await export(o)
 		"motion": await motions(o)
 		"picture": await picture(o)
@@ -183,22 +192,121 @@ func photo(o: Dictionary) -> void:
 		if o.hair != "bald" and not o.hair in load("res://core/hair.gd").styles():
 			return fail("unknown hair %s; see list hair" % o.hair)
 		r.hair.style = o.hair
-	var P: GDScript = load("res://core/photo.gd")
-	var l: Dictionary = P.look(o["in"].map(func(p: String) -> String: return path(p)))
-	for b: Array in l.bad:
-		printerr("%s: %s" % [b[0], b[1]])
-	var i: Dictionary = await P.make(root, r, l.faces)
+	var i := await _from_pictures(r, o["in"].map(func(p: String) -> String: return path(p)))
 	if i.has("error"):
 		return fail(i.error)
 	if o.has("hair"):      # asked for by name: not the hair of the pictures
 		i.recipe.hair.style = o.hair
-	if i.doubt:
-		printerr("the pictures do not match well; do all show the same person?")
 	DirAccess.make_dir_recursive_absolute(path(o.out).get_base_dir())
 	if i.recipe.save_file(path(o.out)) != OK:
 		fail("cannot write " + o.out)
 	else:
 		print("%d views -> %s" % [i.views.size(), o.out])
+
+
+func _from_pictures(r: RefCounted, files: Array) -> Dictionary:
+	var P: GDScript = load("res://core/photo.gd")
+	var l: Dictionary = P.look(files)
+	for b: Array in l.bad:
+		printerr("%s: %s" % [b[0], b[1]])
+	var i: Dictionary = await P.make(root, r, l.faces)
+	if i.get("doubt", false):
+		printerr("%s: the pictures do not match well; do all show the same person?" % r.name)
+	return i
+
+
+static func _pictures(dir: String) -> Array:
+	return Array(DirAccess.get_files_at(dir)).filter(func(f: String) -> bool: return f.get_extension().to_lower() in ["png", "jpg", "jpeg", "webp"]).map(func(f: String) -> String: return dir.path_join(f))
+
+
+## Who is meant by the files and folders of the command: [{name, pictures}] or [{name, file}].
+static func people_in(o: Dictionary) -> Array:
+	var out := []
+	var loose := []
+	for p: String in o["in"]:
+		var at := path(p).trim_suffix("/")
+		if DirAccess.dir_exists_absolute(at):
+			var own := _pictures(at)
+			if not own.is_empty():
+				out.append({name = at.get_file(), pictures = own})
+				continue
+			for d: String in DirAccess.get_directories_at(at):
+				own = _pictures(at.path_join(d))
+				if not own.is_empty():
+					out.append({name = d, pictures = own})
+		elif at.get_extension().to_lower() == "json":
+			out.append({name = at.get_file().get_slice(".", 0), file = at})
+		else:
+			loose.append(at)
+	if not loose.is_empty():
+		out.append({name = str(o.get("name", loose[0].get_file().get_basename())), pictures = loose})
+	elif out.size() == 1 and o.has("name"):
+		out[0].name = str(o.name)
+	return out
+
+
+func heads(o: Dictionary) -> void:
+	if o["in"].is_empty() or not o.has("out"):
+		return fail("head needs pictures, folders or persons, and --out")
+	if DisplayServer.get_name() == "headless":
+		return fail("the skin needs a graphics card; start without --headless")
+	var about := {}
+	if o.has("people"):
+		var l: Variant = JSON.parse_string(FileAccess.get_file_as_string(path(o.people)))
+		if not l is Dictionary:
+			return fail("no list of people in " + str(o.people))
+		about = l
+	var all := people_in(o)
+	if all.is_empty():
+		return fail("no pictures there")
+	var names := {}
+	for q: Dictionary in all:
+		if names.has(q.name) or q.name in ["shared", "mouth"]:
+			return fail("the name %s cannot be used twice or is taken" % q.name)
+		names[q.name] = true
+	var dir := path(o.out)
+	DirAccess.make_dir_recursive_absolute(dir)
+	var ex: Node = load("res://core/head_export.gd").new()
+	root.add_child(ex)
+	var e: Error = await ex.shared(dir)
+	if e != OK:
+		fail("%s: %s" % [dir, error_string(e)])
+		all = []
+	for q: Dictionary in all:
+		var t := Time.get_ticks_msec()
+		var a: Dictionary = o.merged(about.get(q.name, {}), true)
+		var r: RefCounted
+		var kept := dir.path_join(q.name + ".person.json")
+		if q.has("file"):
+			r = _load(q.file)
+		elif FileAccess.file_exists(kept) and not o.get("again", false):      # the fit takes longest and is kept
+			r = _load(kept)
+		else:
+			if not a.has("sex"):
+				fail(q.name + ": sex is missing (0 woman, 1 man)")
+				continue
+			r = load("res://core/recipe.gd").new()
+			r.name = q.name
+			for k: String in ["sex", "age", "weight", "muscle", "african", "asian"]:
+				if a.has(k):
+					r.set(k, float(a[k]))
+			r = r.copy()      # keeps the values within their limits
+			var i := await _from_pictures(r, q.pictures)
+			if i.has("error"):
+				fail("%s: %s" % [q.name, i.error])
+				continue
+			r = i.recipe
+			if r.save_file(kept) != OK:
+				fail("cannot write " + kept)
+				continue
+		if r == null:
+			continue
+		e = await ex.person(r, dir, q.name, clampi(int(a.get("size", 1024)), 256, 4096))
+		if e != OK:
+			fail("%s: %s" % [q.name, error_string(e)])
+		else:
+			print("%s  %.1f s" % [q.name, (Time.get_ticks_msec() - t) / 1000.0])
+	ex.free()
 
 
 func crowd(o: Dictionary) -> void:

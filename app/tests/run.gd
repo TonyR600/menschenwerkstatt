@@ -19,6 +19,7 @@ const Words := preload("res://ui/words.gd")
 const FaceNet := preload("res://core/face_net.gd")
 const Photo := preload("res://core/photo.gd")
 const PhotoFit := preload("res://core/photo_fit.gd")
+const HeadExport := preload("res://core/head_export.gd")
 const PhotoSkin := preload("res://core/photo_skin.gd")
 const PICTURES := "res://tests/pictures/"        ## an invented person, drawn by this program; known.json is its true shape
 
@@ -1483,6 +1484,84 @@ func test_photo_tone() -> void:
 		for m: int in [151, 50, 280]:
 			var c := PhotoSkin.lin(map.get_pixelv(_on_map(m) / 8))
 			check(c.y / tone.y < (1.4 if m == 151 else 1.7) and c.z / c.x < tone.z / tone.x * 1.5, "%s: no pale shine at %d: %.2f of the skin, %.2f as red" % [q[0], m, c.y / tone.y, (c.z / c.x) / (tone.z / tone.x)])
+
+
+## Only the heads, for games with bodies of their own: several persons at once, files that can be read again, everything in its place.
+func test_heads() -> void:
+	var dir := OS.get_user_data_dir().path_join("test_heads")
+	for d: String in ["in/anna", "in/karl", "in/empty", "out"]:
+		DirAccess.make_dir_recursive_absolute(dir.path_join(d))
+	DirAccess.copy_absolute(ProjectSettings.globalize_path(PICTURES + "front.webp"), dir.path_join("in/karl/front.webp"))
+	DirAccess.copy_absolute(ProjectSettings.globalize_path(PICTURES + "turned.webp"), dir.path_join("in/karl/turned.webp"))
+	DirAccess.copy_absolute(ProjectSettings.globalize_path(PICTURES + "front.webp"), dir.path_join("in/anna/front.webp"))
+	var cli: GDScript = load("res://cli/run.gd")
+	var who: Array = cli.people_in({"in": [dir.path_join("in"), dir.path_join("x.json")]})
+	check(who.map(func(q: Dictionary) -> String: return q.name) == ["anna", "karl", "x"], "a folder of folders is many people: %s" % [who])
+	check(who[0].pictures.size() == 1 and who[1].pictures.size() == 2 and who[2].has("file"), "each with the own pictures")
+	who = cli.people_in({"in": [dir.path_join("in/karl")], "name": "otto"})
+	check(who.size() == 1 and who[0].name == "otto" and who[0].pictures.size() == 2, "a folder of pictures is one person")
+	who = cli.people_in({"in": [dir.path_join("in/karl/front.webp"), dir.path_join("in/karl/turned.webp")]})
+	check(who.size() == 1 and who[0].name == "front" and who[0].pictures.size() == 2, "loose pictures are one person")
+	if DisplayServer.get_name() == "headless":
+		print("       heads needs a graphics card, run without --headless")
+		return
+	var ex: Node = HeadExport.new()
+	root.add_child(ex)
+	check(await ex.shared(dir.path_join("out")) == OK, "shared written")
+	var h := HeadExport.read(dir.path_join("out").path_join(HeadExport.SHARED))
+	var b := Data.get_one()
+	check(h.points == b.count and h.head_points == b.head_count and h.data.base == b.base.to_byte_array().to_float32_array(), "points")
+	var held := {}      # points of the head by surface
+	for s: Dictionary in h.surfaces:
+		var n: String = s.name
+		var pt: PackedInt32Array = h.data[n + "/point"]
+		var t: PackedInt32Array = h.data[n + "/triangle"]
+		check(pt.size() == s.points and h.data[n + "/uv"].size() == s.points * 2 and h.data[n + "/color"].size() == s.points * 4 and t.size() == s.triangles * 3, n + ": sizes")
+		check(Array(t).max() < s.points and Array(pt).max() < h.points and Array(t).min() >= 0, n + ": triangles point at something")
+		held[n] = {}
+		for i in t:
+			held[n][pt[i]] = true
+	# the trap: "head" alone has no skull. Together with "skull" every point of the head that the body surface uses is there
+	var top := func(d: Dictionary) -> float: return d.keys().reduce(func(m: float, i: int) -> float: return maxf(m, b.base[i].y), -INF)
+	check(top.call(held.skull) > top.call(held.head) + 0.02, "the top of the head is in skull, not in head")
+	check(held.body.keys().all(func(i: int) -> bool: return i >= h.head_points or held.skull.has(i)), "skull has all of the head that is in body")
+	check(held.skull.keys().all(func(i: int) -> bool: return i < h.head_points), "skull has nothing else")
+	check(held.head.keys().filter(func(i: int) -> bool: return held.skull.has(i)).size() > 100, "head and skull share the points of the seam")
+	var both := Image.load_from_file(dir.path_join("out").path_join(HeadExport.MOUTH))
+	for n: String in ["mouth", "teeth"]:      # the pictures are laid out like the surfaces, not black
+		var uv: PackedFloat32Array = h.data[n + "/uv"]
+		var bright := 0
+		for i in uv.size() / 2:
+			var c := both.get_pixelv(Vector2i(Vector2(uv[i * 2], uv[i * 2 + 1]) * 511.0) + Vector2i(0 if n == "mouth" else 512, 0))
+			bright += int(c.r > 0.12)
+		check(bright > uv.size() / 2 * 0.6, "%s: %d of %d points have a colour" % [n, bright, uv.size() / 2])
+	check(h.expressions.size() == b.expressions.size(), "expressions")
+	var e: Array = b.target("expr/" + h.expressions[0])
+	var v: PackedFloat32Array = h.data["expression/" + h.expressions[0]]
+	var at: int = e[0][0]
+	check(v.size() == h.points * 3 and Vector3(v[at * 3], v[at * 3 + 1], v[at * 3 + 2]) == e[1][0], "expression as offsets")
+	var r := People.random(11, {sex = 0.0})
+	r.hair.style = "long"
+	var kept: Dictionary = r.hair.duplicate()
+	check(await ex.person(r, dir.path_join("out"), "eva", 256) == OK, "person written")
+	check(r.hair == kept, "the person stays as it was")
+	var q := HeadExport.read(dir.path_join("out/eva.bin"))
+	var bare: RefCounted = r.copy()
+	bare.outfit = ["underwear"]
+	var fig := Figure.new()
+	fig.with_shapes = false
+	root.add_child(fig)
+	fig.build(bare)
+	check(q.data.points == fig.points.to_byte_array().to_float32_array(), "points of the person")
+	fig.free()
+	for k: String in ["color", "normal", "orm"]:
+		var im := Image.load_from_file(dir.path_join("out/eva_%s.png" % k))
+		check(im != null and im.get_size() == Vector2i(256, 256), k + " picture")
+		if k == "color":
+			var c := PhotoSkin.lin(im.get_pixelv(_on_map(50) / 8))
+			near(c.y / float(q.skin[1]), 1.0, 0.35, "the cheek has the colour of the skin")
+	ex.free()
+	check(HeadExport.read(dir.path_join("in/karl/front.webp")).is_empty(), "something else is not read")
 
 
 func test_words() -> void:

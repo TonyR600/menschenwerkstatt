@@ -13,6 +13,7 @@ float vnoise(vec2 p) {
 }
 void vertex() {
 	p0 = VERTEX;
+	// @bake cut
 	// a little deeper, not elsewhere: the lining must not show through the corners of the lips
 	vec4 v = MODELVIEW_MATRIX * vec4(VERTEX, 1.0);
 	POSITION = PROJECTION_MATRIX * v;
