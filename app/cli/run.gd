@@ -72,6 +72,17 @@ static func parse(a: Array) -> Dictionary:
 	return o
 
 
+## Every kind of motion there is, the everyday ones first.
+static func motion_kinds() -> Array:
+	var o := ["idle", "talk", "walk", "run", "sit", "ground", "fall", "grasp", "fight"]
+	var M: GDScript = load("res://core/motion.gd")
+	for c: Dictionary in M.open().clips.values():
+		var t: String = c.tag
+		if t not in o and t != "other":
+			o.append(t)
+	return o + ["other"]
+
+
 func fail(s: String) -> void:
 	printerr("error: ", s)
 	_code = 1
@@ -441,7 +452,7 @@ func list(o: Dictionary) -> void:
 	match o["in"][0] if not o["in"].is_empty() else "":
 		"motions":
 			var M: GDScript = load("res://core/motion.gd")
-			for t: String in ["idle", "talk", "walk", "run", "sit", "ground", "fall", "grasp", "fight", "other"]:
+			for t: String in motion_kinds():
 				for n: String in M.names(t):
 					print("%-8s %-22s %5.1f s" % [t, n, M.length(n)])
 		"clothes": print("\n".join(load("res://core/cloth.gd").WARDROBE.keys()))

@@ -220,6 +220,8 @@ func test_all_clothes() -> void:
 # --- motion ---
 
 func test_clips() -> void:
+	var kinds: Array = load("res://cli/run.gd").motion_kinds()
+	check(kinds.reduce(func(s: int, t: String) -> int: return s + Motion.names(t).size(), 0) == Motion.names().size(), "the list of motions leaves nobody out")
 	for n: String in Motion.names():
 		var l := Motion.length(n)
 		check(l > 0.1, n + " has a length")
