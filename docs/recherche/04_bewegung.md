@@ -267,7 +267,20 @@ Kimodo erzeugt Bewegungen aus Text, Posen und Wegen und schreibt BVH.
 | Haken | Braucht das gesperrte Modell Llama 3 8B: Konto, Lizenzannahme und Zugangsschlüssel. Das kann nur ein Mensch selbst erledigen |
 | Nicht nutzen | Fassung „SMPLX“, nur für Forschung |
 
-Es wurde nichts davon installiert oder ausprobiert.
+**Nachtrag vom 31. Dezember 2026:** Der Import steht, [`pipeline/s17_kimodo.py`](../../pipeline/README.md#motions-from-a-sentence).
+Eigene Bewegungen sind damit noch nicht erzeugt, dafür braucht es eine NVIDIA-Karte und den Zugang zu Llama 3. Geprüft ist er an den
+Beispielen, die NVIDIA mitliefert. Was dabei auffiel (selbst gemessen):
+
+| Punkt | Befund |
+|---|---|
+| Fassung | aktuell ist `Kimodo-SOMA-RP-v1.2` vom 15. Oktober 2026 |
+| Füße | rutschen beim festen Stehen in sieben von acht Beispielen kaum (0,4 bis 1,6 cm/s), in einem mit 8,2 cm/s. Nach dem Import sind es 0,4 bis 2,3 cm/s, im Bereich unserer eigenen Aufnahmen |
+| Knie | bleiben beim Gehen stärker gebeugt als bei echten Menschen, im Median 21 bis 28° statt 12° |
+| Haltung | Das Skelett steht in Ruhe anders als unseres: Brust 12° und Kopf 17° Unterschied. Der Import rechnet das heraus |
+| Schultern | gehen mit dem Arm mit. Das macht unser Programm selbst, darum nimmt der Import es heraus |
+| Finger | fehlen, wie erwartet. Die Hand liegt in Ruhe |
+| Tempo | laut NVIDIA 2 bis 5 s je Bewegung auf einer RTX 3090 |
+| Ausgabe | Neben BVH immer auch NPZ mit fertigen Drehungen. Der Import nimmt am liebsten NPZ |
 
 ### 3.5 Lebendigkeit
 

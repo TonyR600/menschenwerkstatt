@@ -625,6 +625,8 @@ if __name__ == "__main__":
     p = sys.argv[1]
     if p == "pack":
         pack()
+        import s17_kimodo
+        s17_kimodo.keep()
         write_list()
     elif p == "list":
         write_list()

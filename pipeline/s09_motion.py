@@ -605,6 +605,11 @@ def cut_loop(r, pos, side=False):
                 if best is None or e < best[0]:
                     best = (e, a, b, c)
     e, a, b, c = best
+    return (*close_cut(r, pos, a, b, side), c, e)
+
+
+def close_cut(r, pos, a, b, side=False):
+    """Frames a to b as a loop made on the spot -> turns, places, speed"""
     r, pos = r[a:b + 1].copy(), pos[a:b + 1].copy()
     m = b - a
     # spread what is missing at the joint over the whole cycle
@@ -627,7 +632,7 @@ def cut_loop(r, pos, side=False):
     for i in range(m + 1):
         h = ang * (i / m) / 2
         r[i] = qmul(r[i], np.c_[ax * np.sin(h)[:, None], np.cos(h)])
-    return smooth_signs(r), pos, vel, c, e
+    return smooth_signs(r), pos, vel
 
 
 def feet_loop(r, pos, vel):
@@ -788,22 +793,28 @@ def carried(con, loop, fps, ramp=0.1):
     return o
 
 
+def entry(w, n, c):
+    """One clip: its blocks go to the writer, what the head says about it comes back."""
+    tag = c.get("tag") or next(t for t, keys in TAGS if any(k in n for k in keys))
+    # turns in steps of 1/4096; every track on its own as differences, low bytes first, which packs four times better
+    q = np.round(smooth_signs(c["r"]) * 4096).astype("<i2").reshape(len(c["r"]), -1)
+    d = np.diff(q, axis=0, prepend=0 * q[:1]).astype("<i2").T.copy()
+    q_ = np.frombuffer(d.tobytes(), "u1").reshape(-1, 2).T
+    o = {"frames": len(q), "loop": bool(c["loop"]), "speed": [round(float(x) / HIP, 4) for x in c["vel"]], "tag": tag, "source": c["src"], "licence": c["lic"],
+         "turns": w.add(q_), "hips": w.add((c["pos"] / HIP).astype("<f4")), "ankle": w.add((c["ank"] / HIP).astype("<f4")), "contact": w.add(carried(c["con"], c["loop"], c.get("fps", FPS)))}
+    for k in ("fps", "strides", "strokes", "said", "high", "frozen", "away", "doubt", "again", "plain", "held"):
+        if k in c:
+            o[k] = c[k]
+    return o
+
+
 def pack(out, gaits=None, alias=None):
     """gaits: {name: {walk: clips by speed, run: clips by speed, ...}}"""
     w = Writer()
     w.head.update(fps=FPS, bones=BONES, hip=HIP, ankle=A_Y, toe=T_Y, ankle_z=float(GPOS[IX["LeftFoot"]][2]), ball=float(GPOS[IX["LeftToes"]][2]), heel=-0.052)
     clips = {}
     for n, c in out.items():
-        tag = c.get("tag") or next(t for t, keys in TAGS if any(k in n for k in keys))
-        # turns in steps of 1/4096; every track on its own as differences, low bytes first, which packs four times better
-        q = np.round(smooth_signs(c["r"]) * 4096).astype("<i2").reshape(len(c["r"]), -1)
-        d = np.diff(q, axis=0, prepend=0 * q[:1]).astype("<i2").T.copy()
-        q_ = np.frombuffer(d.tobytes(), "u1").reshape(-1, 2).T
-        clips[n] = {"frames": len(q), "loop": bool(c["loop"]), "speed": [round(float(x) / HIP, 4) for x in c["vel"]], "tag": tag, "source": c["src"], "licence": c["lic"],
-                    "turns": w.add(q_), "hips": w.add((c["pos"] / HIP).astype("<f4")), "ankle": w.add((c["ank"] / HIP).astype("<f4")), "contact": w.add(carried(c["con"], c["loop"], c.get("fps", FPS)))}
-        for k in ("fps", "strides", "strokes", "said", "high", "frozen", "away", "doubt", "again", "plain", "held"):
-            if k in c:
-                clips[n][k] = c[k]
+        clips[n] = entry(w, n, c)
     w.head["clips"] = clips
     w.head["joint"] = [round(float(x), 5) for x in fk(REST[None], np.zeros((1, 3)))[1][0, IX["LeftUpperLeg"]]]      # hip joint, seen from the pelvis
     w.head["gaits"] = gaits or {}
