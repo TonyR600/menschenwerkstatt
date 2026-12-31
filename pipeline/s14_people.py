@@ -2682,11 +2682,16 @@ def girdle(arm, m):
     return 14.0 * (high - 0.3), 12.0 * arm[:, 2] - 6.0 * (high - 0.3)
 
 
+# Sources of which only a few motions come at a time: their shoulders were measured once, degrees up and to the front
+# (at rest, per height of the arm, per way of the arm to the front). Kimodo: the eight examples of its makers.
+SHOULDERS = {"Kimodo": np.array([[-1.5, 17.5, 5.8], [0.4, 0.5, 16.7]])}
+
+
 def own_shoulders(out):
     """Takes out of every recording what the shoulder does because of the arm, and keeps what somebody does with it beyond
     that (a shrug, a hunch). The skeletons of the sources differ: some hold the collar bone still, some let it hang low,
     some lift it twice as far. The program adds the measured rhythm to every pose, whatever arm and body it is."""
-    group = lambda c: next((s for s in ("BEAT", "Rocketbox", "ACCAD", "Quaternius") if s in c["src"]), "still")
+    group = lambda c: next((s for s in ("BEAT", "Rocketbox", "ACCAD", "Quaternius", "Kimodo") if s in c["src"]), "still")
     seen = {}
     for k, c in out.items():
         G = M.fk(c["r"], np.zeros((len(c["r"]), 3)))[0]
@@ -2700,6 +2705,9 @@ def own_shoulders(out):
             seen[k, S] = (arm, up, front, G[:, u], ch, m)
     fits = {}
     for g in set(map(group, out.values())):
+        if g in SHOULDERS:
+            fits[g] = SHOULDERS[g]
+            continue
         l = [v for (k, S), v in seen.items() if group(out[k]) == g]
         arm, up, front = (np.concatenate([v[i] for v in l]) for i in range(3))
         if g == "still":

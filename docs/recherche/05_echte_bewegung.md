@@ -90,7 +90,8 @@ Rutschende Füße, tote Finger, Zittern ab etwa 2°, zu glatte Bewegung, alles h
 | [NVIDIA Kimodo](https://github.com/nv-tlabs/kimodo), [ARDY](https://github.com/nv-tlabs/ardy) | Code Apache-2.0, Gewichte offen | Bewegung aus Vorgaben, **ohne Finger**; nur für Lücken |
 | [NVIDIA GEM-X](https://github.com/NVlabs/GEM-X) | Code Apache-2.0, Gewichte offen | Bewegung aus dem eigenen Handyvideo; etwa 8 GB, mit Händen 19 GB |
 
-Keins davon ist eingebaut oder ausprobiert. Die Angaben stammen aus den Quellen.
+Für Kimodo gibt es seit dem 31. Dezember 2026 einen Import, geprüft an den Beispielen von NVIDIA ([04_bewegung.md](04_bewegung.md), Abschnitt 3.4).
+Alles andere ist weder eingebaut noch ausprobiert, die Angaben stammen aus den Quellen.
 
 ## 4. Nicht erlaubt oder unbrauchbar
 

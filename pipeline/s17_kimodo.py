@@ -1,0 +1,250 @@
+"""Step 17: motions made by NVIDIA Kimodo from a sentence (code Apache 2.0, model under the NVIDIA Open Model License, which claims
+nothing on what comes out). They are not recordings of people. They fill gaps nobody has recorded for free: hurt, drunk, hit, falling.
+Kimodo knows no fingers: hands rest. Never use it for talking.
+
+python s17_kimodo.py ask            writes the commands for Kimodo: $MW_CACHE/roh/kimodo/ask.cmd and ask.sh
+python s17_kimodo.py look [part]    measures every sample that came back
+python s17_kimodo.py try [part]     app/data/motion.mwd and all samples in one library for looking at, $WORK/motion_kimodo.mwd
+python s17_kimodo.py keep           puts the samples named in KEEP into app/data/motion.mwd (s15_library.py pack does it, too)
+"""
+from common import *
+import re
+import struct
+import sys
+import s09_motion as M
+import s14_people as P
+from s09_motion import Bvh, E_
+from s12_walk import unit
+import s13_cmu as S13
+
+HOME = os.path.join(RAW, "kimodo")
+MODEL, FPS, SAMPLES = "Kimodo-SOMA-RP-v1.2", 30, 4
+LIC = "free (made with Kimodo)"
+
+# name: sentence, seconds (10 at most), kind, tag. walk: a loop of several strides, shot: once from beginning to end, down: the same
+# for somebody who ends on the ground or comes from there
+ASK = {
+    "walk_hurt": ("A person with an injured right leg limps forward slowly.", 10, "walk", "walk"),
+    "walk_sneak": ("A person sneaks forward stealthily with bent knees and careful steps.", 10, "walk", "walk"),
+    "walk_tired": ("An exhausted person walks forward slowly with hanging head and shoulders.", 10, "walk", "walk"),
+    "walk_drunk": ("A drunk person staggers forward and sways from side to side.", 8, "shot", "walk"),
+    "back_off": ("A scared person walks backwards slowly with both hands raised in front of the chest.", 6, "shot", "walk"),
+    "hit_stagger": ("A person is hit in the chest, staggers a few steps backwards and stays on their feet.", 4, "shot", "fall"),
+    "hit_shoulder": ("A person is hit in the left shoulder, twists to the side and stays on their feet.", 3, "shot", "fall"),
+    "fall_front": ("A person's knees give way and they collapse forward onto the ground and lie still.", 5, "down", "fall"),
+    "fall_back": ("A person is knocked over backwards, falls onto their back and lies still.", 5, "down", "fall"),
+    "take_cover": ("A person walking forward suddenly ducks down into a crouch and protects their head with both arms.", 5, "shot", "ground"),
+}
+# what goes into the program: name: number of the sample. Empty until somebody has looked at them.
+KEEP = {}
+
+# ---- the skeleton of Kimodo (SOMA): 77 joints in files, 30 in the examples of its makers
+TRUNK = ["Hips", "Spine1", "Spine2", "Chest", "Neck1", "Neck2", "Head"]
+ARM, LEG_ = ["Shoulder", "Arm", "ForeArm", "Hand"], ["Leg", "Shin", "Foot", "ToeBase"]
+_fingers = ["HandThumb%s" % i for i in ("1", "2", "3", "End")] + ["Hand%s%s" % (f, i) for f in ("Index", "Middle", "Ring", "Pinky") for i in ("1", "2", "3", "4", "End")]
+_both = lambda part: [S + b for S in ("Left", "Right") for b in part]
+SOMA = {77: TRUNK + ["HeadEnd", "Jaw", "LeftEye", "RightEye"] + _both(ARM + _fingers) + _both(LEG_ + ["ToeEnd"]),
+        30: TRUNK + ["Jaw", "LeftEye", "RightEye"] + _both(ARM + ["HandThumbEnd", "HandMiddleEnd"]) + _both(LEG_)}
+BONE = {"Hips": "Hips", "Spine": "Spine1", "Chest": "Spine2", "UpperChest": "Chest", "Neck": "Neck1", "Head": "Head"}
+for S in ("Left", "Right"):
+    BONE.update({S + a: S + b for a, b in (("Shoulder", "Shoulder"), ("UpperArm", "Arm"), ("LowerArm", "ForeArm"), ("Hand", "Hand"), ("UpperLeg", "Leg"), ("LowerLeg", "Shin"), ("Foot", "Foot"), ("Toes", "ToeBase"))})
+# where bones point and bend in its T pose, if not where ours do (m: 1 left, -1 right). The hand lies turned by 11 degrees
+REST_ = {"UpperLeg": lambda m: (E_(0, -0.9998, -0.0190), E_(1, 0, 0)), "LowerLeg": lambda m: (E_(0, -0.9966, -0.0820), E_(1, 0, 0)), "Hand": lambda m: (E_(m, 0, 0), E_(0, -0.188, -0.982) * m)}
+# What its skeleton adds to our rest pose, degrees (see quiet in s14_people.py): two calm walks of Kimodo against seven of our people.
+# In a T pose its chest leans back and its head looks down, so without this everybody looks at the sky.
+CALM = {"Hips": (-5.6, 0, 0), "Spine": (1.5, 0, 0), "Chest": (-3.9, 0, 0), "UpperChest": (12.4, 0, 0), "Neck": (2.3, 0, 0), "Head": (-17.4, 0, 0),
+        "LeftShoulder": (14.1, -9.8, -12.5), "RightShoulder": (14.1, 9.8, 12.5)}
+
+
+def read(path):
+    """-> {joint: matrices in space against the T pose}, {joint: places in metres}, frames per second"""
+    if path.endswith(".npz"):
+        with np.load(path, allow_pickle=False) as z:
+            R, X = z["global_rot_mats"].astype(float), z["posed_joints"].astype(float)
+        if R.shape[1] not in SOMA:
+            raise SystemExit("%s has %d joints. Only the SOMA models of Kimodo fit, not G1 and not SMPL-X." % (path, R.shape[1]))
+        names, fps = SOMA[R.shape[1]], FPS
+    else:
+        b = Bvh(open(path, encoding="utf8").read())
+        g, X = b.pose()
+        rest = unit(np.array(b.off[b.id["LeftForeArm"]]))
+        if rest[0] < 0.999:
+            raise SystemExit("%s does not rest in a T pose: make it with --bvh --bvh_standard_tpose, or take the .npz beside it." % path)
+        R, names, fps = M.q2m(g), b.name, int(round(1 / b.dt))
+    return {n: R[:, i] for i, n in enumerate(names)}, {n: X[:, i] for i, n in enumerate(names)}, fps
+
+
+def convert(path):
+    """-> turns and places of our bones"""
+    R, X, fps = read(path)
+    o = {}
+    for b, s in BONE.items():
+        k = b.replace("Left", "").replace("Right", "")
+        o[b] = R[s] @ P.basis(*(REST_[k](1 if b[0] == "L" else -1) if k in REST_ else P.GOAL[b]))
+    d = lambda a, b: np.linalg.norm(X[a][0] - X[b][0])
+    leg = d("LeftLeg", "LeftShin") + d("LeftShin", "LeftFoot")
+    r, pos = P.body(o, (X["LeftLeg"] + X["RightLeg"]) / 2 / leg, {b: np.radians(v) for b, v in CALM.items()})
+    return P.hands_at_rest(r), pos, fps
+
+
+def strides(r, pos, count=4):
+    """The best few strides for a loop: from one landing of the left foot to a later one that looks the same. -> frames"""
+    con, _ = S13.contacts(r, pos)
+    down = [a for a, b in con[0] if a > 1 and b - a > 3]
+    _, x = M.fk(r, pos)
+    x = x[:, :22] - x[:, :1]
+    v = np.gradient(x, axis=0) * 0.25 * M.FPS / 10
+    best = None
+    for i, a in enumerate(down):
+        for j in range(i + 1, min(i + count, len(down) - 1) + 1):
+            b = down[j]
+            e = np.linalg.norm(x[a] - x[b], axis=1).mean() + np.linalg.norm(v[a] - v[b], axis=1).mean() * 0.5 - 0.006 * (j - i)
+            if best is None or e < best[0]:
+                best = (e, down[i:j + 1])
+    if best is None:
+        raise ValueError("no two steps of the left foot in it")
+    return best[1]
+
+
+def take(path, kind="shot", tag="other", src=""):
+    r, pos, fps = convert(path)
+    M.FPS = S13.FPS = fps
+    r = P.settle(r, fps)
+    if kind == "shot":
+        c = P.finish(r, pos, fps, src, LIC, look="look", tag=tag)
+    elif kind == "down":      # who lies has no soles to find the ground by; Kimodo knows where it is
+        r, pos = M.straighten(r, pos, "look")
+        pos, ank, con = M.feet(r, pos - E_(0, 0.011, 0), ground=False)      # its people stand that much above it on our legs
+        c = dict(r=r, pos=pos, ank=ank, con=con, vel=np.zeros(3), loop=False, fps=fps, src=src, lic=LIC, tag=tag)
+        return P.human_joints(c)
+    else:
+        r = S13.flat_feet(r, pos)
+        r, pos = M.straighten(r, pos)
+        s = strides(r, pos)
+        r, pos, vel = M.close_cut(r, pos, s[0], s[-1])
+        r, pos, ank, con = S13.plant(r, pos, vel, True)
+        c = dict(r=r, pos=pos, ank=ank, con=con, vel=vel, loop=True, fps=fps, src=src, lic=LIC, tag=tag, strides=[int(k - s[0]) for k in s])
+    return P.human_joints(P.own_legs(c, fps))
+
+
+def samples(part=""):
+    """name -> files that came back from Kimodo"""
+    o = {}
+    for n in ASK:
+        d = os.path.join(HOME, n)
+        l = [os.path.join(d, f) for f in sorted(os.listdir(d))] if os.path.isdir(d) else [d + ".npz"] if os.path.exists(d + ".npz") else []
+        l = [f for f in l if f.endswith(".npz")] or [f for f in l if f.endswith(".bvh")]
+        if l and part in n:
+            o[n] = l
+    if not o:
+        raise SystemExit("Nothing%s in %s. First: python s17_kimodo.py ask" % (" like " + part if part else "", HOME))
+    return o
+
+
+def number(path):
+    m = re.search(r"_(\d+)\.\w+$", path)
+    return int(m[1]) if m else 0
+
+
+def make(wanted):
+    """{name in the library: (name in ASK, file)} -> clips"""
+    out = {}
+    for k, (n, f) in wanted.items():
+        try:
+            out[k] = take(f, *ASK[n][2:], src="Kimodo %s %d" % (n, number(f)))
+        except ValueError as e:
+            print("  %s left out: %s" % (k, e))
+    return P.own_shoulders(out) if out else out
+
+
+def ask():
+    """One line for every motion. The text model of Kimodo is big: kimodo_textencoder in a second window keeps it loaded."""
+    os.makedirs(HOME, exist_ok=True)
+    l = ['kimodo_gen "%s" --model %s --duration %.1f --num_samples %d --seed %d --output %s' % (t, MODEL, s, SAMPLES, 100 + i, n) for i, (n, (t, s, *_)) in enumerate(ASK.items())]
+    with open(HOME + "/ask.cmd", "w", newline="\r\n") as fh:
+        fh.write("\n".join(["@echo off", 'cd /d "%~dp0"'] + [x + " || exit /b 1" for x in l]) + "\n")
+    with open(HOME + "/ask.sh", "w", newline="\n") as fh:
+        fh.write("\n".join(["#!/bin/sh", "set -e", 'cd "$(dirname "$0")"'] + l) + "\n")
+    print("%d motions, %d samples each: %s/ask.cmd and ask.sh" % (len(l), SAMPLES, HOME))
+
+
+def slide(path):
+    """How fast a foot moves while Kimodo itself says that it stands, in cm/s, before anything is mended."""
+    with np.load(path, allow_pickle=False) as z:
+        X, c = z["posed_joints"], z["foot_contacts"].astype(bool)
+    names, v = SOMA[X.shape[1]], []
+    for k, b in enumerate(("LeftFoot", "LeftToeBase", "RightFoot", "RightToeBase")):
+        s = np.linalg.norm(np.diff(X[:, names.index(b)], axis=0), axis=1) * FPS * 100
+        v.append(s[c[1:, k] & c[:-1, k]])
+    v = np.concatenate(v)
+    return v.mean() if len(v) else 0.0
+
+
+def look(part=""):
+    import joint_check as J
+    l = samples(part)
+    clips = make({(n, f): (n, f) for n in l for f in l[n]})
+    for n in l:
+        print('%s: "%s"' % (n, ASK[n][0]))
+        for f in l[n]:
+            c = clips.get((n, f))
+            if not c:
+                continue
+            q, bad = c["r"], []
+            for k, v in J.angles(q).items():
+                over = np.maximum(v - J.LIMITS[k][1] - J.ROOM, J.LIMITS[k][0] - J.ROOM - v).max(1)
+                if (over > 0).mean() > 0.01:
+                    bad.append("%s +%.0f (%.0f %%)" % (k, over.max(), 100 * (over > 0).mean()))
+            fast = np.degrees(2 * np.arccos(np.abs((q[1:, 1:] * q[:-1, 1:]).sum(-1)).clip(0, 1))).max() * c["fps"]
+            way = "%.2f m/s, strides: %d" % (np.linalg.norm(c["vel"]), len(c["strides"]) - 1) if c["loop"] else "%.2f m of way" % np.linalg.norm((c["pos"][-1] - c["pos"][0]) * [1, 0, 1])
+            print("  %d  %4.1f s  %s  feet slid %s  fastest joint %.0f deg/s  beyond joints: %s" % (
+                number(f), (len(q) - 1) / c["fps"], way, "%.1f cm/s" % slide(f) if f.endswith(".npz") else "?", fast, ", ".join(bad) or "none"))
+
+
+def add(clips, path):
+    """app/data/motion.mwd and these clips, written to path. Recordings stay as they are; what came from Kimodo before makes way
+    (it always lies at the end of the file)."""
+    b = open(OUT + "/motion.mwd", "rb").read()
+    n = 8 + struct.unpack("<I", b[4:8])[0]
+    w = M.Writer()
+    w.head = json.loads(b[8:n])
+    all_ = w.head["clips"]
+    old = [k for k, c in all_.items() if c["source"].startswith("Kimodo")]
+    w.off = min([all_[k]["turns"][0] for k in old], default=len(b) - n)
+    w.blob = [b[n:n + w.off]]
+    for k in old:
+        del all_[k]
+    for k, c in clips.items():
+        if k in all_:
+            raise SystemExit("%s is the name of another motion already" % k)
+        all_[k] = M.entry(w, k, c)
+    w.save(path)
+
+
+def keep():
+    l = samples() if KEEP else {}
+    for n, k in KEEP.items():
+        if k not in map(number, l.get(n, ())):
+            raise SystemExit("KEEP wants sample %d of %s, it is not in %s" % (k, n, HOME))
+    c = make({n: (n, next(f for f in l[n] if number(f) == k)) for n, k in KEEP.items()})
+    add(c, OUT + "/motion.mwd")
+    print(len(c), "motions of Kimodo")
+
+
+if __name__ == "__main__":
+    what, part = (sys.argv[1:] + ["", ""])[:2]
+    if what == "ask":
+        ask()
+    elif what == "look":
+        look(part)
+    elif what == "try":
+        to = WORK + "/motion_kimodo.mwd"
+        c = make({"%s_%d" % (n, number(f)): (n, f) for n, l in samples(part).items() for f in l})
+        add(c, to)
+        print("%d samples. To see them, set MENSCHEN_MOTION to this file and start the program." % len(c))
+    elif what == "keep":
+        keep()
+        import s15_library
+        s15_library.write_list()
+    else:
+        print(__doc__)
