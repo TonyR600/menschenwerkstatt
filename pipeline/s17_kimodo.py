@@ -90,7 +90,10 @@ def convert(path):
 def strides(r, pos, count=4):
     """The best few strides for a loop: from one landing of the left foot to a later one that looks the same. -> frames"""
     con, _ = S13.contacts(r, pos)
-    down = [a for a, b in con[0] if a > 1 and b - a > 3]
+    down = []
+    for a, b in con[0]:      # a foot that only twitches on the ground has not made a step: a stride takes 0.6 s at least
+        if a > 1 and b - a > 3 and (not down or a - down[-1] >= 0.6 * M.FPS):
+            down.append(a)
     _, x = M.fk(r, pos)
     x = x[:, :22] - x[:, :1]
     v = np.gradient(x, axis=0) * 0.25 * M.FPS / 10
@@ -173,7 +176,8 @@ def slide(path):
     with np.load(path, allow_pickle=False) as z:
         X, c = z["posed_joints"], z["foot_contacts"].astype(bool)
     names, v = SOMA[X.shape[1]], []
-    for k, b in enumerate(("LeftFoot", "LeftToeBase", "RightFoot", "RightToeBase")):
+    part = ["Foot", "ToeBase", "ToeEnd"][:c.shape[1] // 2]      # files know the tip of the toes as well, the examples do not
+    for k, b in enumerate(_both(part)):
         s = np.linalg.norm(np.diff(X[:, names.index(b)], axis=0), axis=1) * FPS * 100
         v.append(s[c[1:, k] & c[:-1, k]])
     v = np.concatenate(v)
