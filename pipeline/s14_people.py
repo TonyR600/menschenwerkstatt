@@ -2884,8 +2884,9 @@ def mass(X):
     return c / (0.504 + 2 * 0.2482), hip, sho
 
 
-def legs_to(r, pos, ank):
-    """Turns thighs and shanks so that the ankles are where they should be; knees keep looking where they look, feet keep their turn."""
+def legs_to(r, pos, ank, upright=True):
+    """Turns thighs and shanks so that the ankles are where they should be; knees keep looking where they look, feet keep their turn.
+    upright: they look to the front of the pelvis. Not for somebody on the knees with the trunk far down, there the hinge tells."""
     r, n = r.copy(), len(r)
     unit_ = lambda q: q / np.maximum(np.linalg.norm(q, axis=1, keepdims=True), 1e-9)
     G, X = M.fk(r, pos)
@@ -2899,7 +2900,10 @@ def legs_to(r, pos, ank):
         hinge = qrot(qmul(G[:, ju], np.broadcast_to(REST[jl], (n, 4))), np.broadcast_to(E_(1, 0, 0), (n, 3)))
         look = np.cross(hinge, ax)
         look = unit_(look - ax * (look * ax).sum(1, keepdims=True))
-        look *= np.where((look * qrot(G[:, 0], np.broadcast_to(E_(0, 0, 1), (n, 3)))).sum(1, keepdims=True) < -0.5, -1, 1)
+        if upright:
+            look *= np.where((look * qrot(G[:, 0], np.broadcast_to(E_(0, 0, 1), (n, 3)))).sum(1, keepdims=True) < -0.5, -1, 1)
+        else:
+            look = -look
         ca = np.clip((la * la + l * l - lb * lb) / (2 * la * l), -1, 1)
         to = hip + ax * (la * ca)[:, None] + look * (la * np.sqrt(1 - ca * ca))[:, None]
         gu = qmul(arc(unit_(knee - hip), unit_(to - hip)), G[:, ju])

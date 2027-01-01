@@ -12,7 +12,7 @@ The heads on all pictures here were built with the program from portraits of inv
 - **People:** age, sex, build, proportions, face, skin, eyes, hair, beard, clothes. By slider or by chance, one or a whole crowd in which nobody looks like the next.
 - **Heads from pictures:** one or more photo-like pictures of a face, for example invented ones from ChatGPT, become shape, skin and hairstyle of the head. [How to](docs/koepfe_aus_bildern.md). Only the heads, for a game with bodies of its own: [file format](docs/kopf_ausgeben.md)
 - **Expression:** 55 face shapes, 17 moods, lip movement from text in English and German, blinking, glances, breathing.
-- **Motion:** 337 clips, most of them recorded from real people, talking with all fingers included. Limping, drunk, tired, hit, falling and taking cover come from sentences, made with [NVIDIA Kimodo](https://github.com/nv-tlabs/kimodo). Everybody walks, stands, waits, sits and talks in an own way, from strolling to running; gestures fall on stressed words. Layers for parts of the body, your own joint keys, hands and grips. Feet stay where they step.
+- **Motion:** 341 clips, most of them recorded from real people, talking with all fingers included. Limping, drunk, tired, angry, scared, hit, falling and taking cover come from sentences, made with [NVIDIA Kimodo](https://github.com/nv-tlabs/kimodo). Everybody walks, stands, waits, sits and talks in an own way, from strolling to running; gestures fall on stressed words. Layers for parts of the body, your own joint keys, hands and grips. Feet stay where they step.
 - **Export:** GLB, FBX, BVH and Godot `.res`, with up to four detail levels, baked textures and motions.
 - **Batch mode** for everything, without a window in the way.
 
@@ -33,7 +33,7 @@ Reviews by an independent AI that did not know our goal, on a scale where 10 is 
 - **Whole picture: 5.0 to 5.3** in eight rounds. Good enough for people in the background and at medium distance, not for long close-ups. Skin does best, hair and hands worst.
 - **Motion alone: 7.5 to 8.1** in the last rounds, after it was rebuilt on recordings of real people. Walking and running do best, talking gestures and turning on the spot worst. The reviewers saw picture sequences, not a running film.
 
-The 15 motions from Kimodo are newer than these reviews. They were chosen by eye from 114 samples, the first round without knowing which film came from Kimodo and which was an older motion of ours.
+The 19 motions from Kimodo are newer than these reviews. One person chose them by eye from more than 300 samples, the first round without knowing which film came from Kimodo and which was an older motion of ours.
 
 All marks and the reasons are in [docs/noten.md](docs/noten.md) (German).
 

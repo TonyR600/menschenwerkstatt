@@ -22,7 +22,7 @@ MODEL, FPS, SAMPLES = "Kimodo-SOMA-RP-v1.2", 30, 4
 LIC = "free (made with Kimodo)"
 
 # name: sentence, seconds (10 at most), kind, tag. walk: a loop of several strides, shot: once from beginning to end, down: the same
-# for somebody who ends on the ground or comes from there, climb: for somebody who leaves it with hands and feet, stand: a loop on
+# for somebody who ends on the ground, up: for somebody who comes from there, climb: for somebody who leaves it with hands and feet, stand: a loop on
 # the spot. More samples of something: how many and the seed at the end of the line
 ASK = {
     "walk_hurt": ("A person with an injured right leg limps forward slowly.", 10, "walk", "walk"),
@@ -38,13 +38,18 @@ ASK = {
     "tired_more": ("An exhausted person walks forward slowly with hanging head and shoulders.", 10, "walk", "walk", 10, 501),
     "tired_trudge": ("A very tired person trudges forward with heavy steps, arms hanging loosely at their sides.", 10, "walk", "walk", 10, 502),
     "cover_quick": ("A person quickly crouches down on the spot and holds both forearms above their head for protection.", 5, "shot", "ground", 10, 504),
+    "dodge_back": ("A person quickly leans back and steps away to avoid a punch.", 3, "shot", "fight", 8, 622),
+    "angry_stomp": ("An angry person walks forward with fast heavy steps and clenched fists.", 10, "walk", "walk", 8, 631),
+    "scared_look": ("A frightened person walks forward hesitantly and looks around nervously.", 10, "walk", "walk", 8, 641),
+    "kneelup": ("A person kneeling on one knee stands up, one hand pushing on their thigh, and stands still.", 3, "up", "ground", 8, 903),
 }
 # What goes into the program: name: (name in ASK, number of the sample, from, to: seconds, if not all of it). Chosen by eye, without knowing which film came from
 # where (docs/recherche/04_bewegung.md).
 KEEP = {"walk_hurt": ("walk_hurt", 1), "walk_hurt2": ("walk_hurt", 3), "walk_tired": ("tired_trudge", 1), "walk_tired2": ("tired_more", 8),
         "walk_sneak": ("walk_sneak", 0), "walk_drunk": ("walk_drunk", 0), "walk_drunk2": ("walk_drunk", 2), "back_off": ("back_off", 0), "back_off2": ("back_off", 2),
         "hit_stagger": ("hit_stagger", 3), "hit_shoulder": ("hit_shoulder", 1), "fall_back": ("fall_back", 2), "fall_back2": ("fall_back", 3),
-        "take_cover": ("take_cover", 1), "take_cover2": ("cover_quick", 2)}
+        "take_cover": ("take_cover", 1), "take_cover2": ("cover_quick", 2),
+        "walk_angry": ("angry_stomp", 1), "walk_scared": ("scared_look", 7), "dodge_back": ("dodge_back", 2, 0.2, 2.1), "kneel_up": ("kneelup", 3, 0.3, 2.9)}
 
 # ---- the skeleton of Kimodo (SOMA): 77 joints in files, 30 in the examples of its makers
 TRUNK = ["Hips", "Spine1", "Spine2", "Chest", "Neck1", "Neck2", "Head"]
@@ -100,7 +105,16 @@ def convert(path):
 BACK = {"Hips": (0, 0, -0.07), "Chest": (0, 0, -0.08), "UpperChest": (0, 0.05, -0.085), "Head": (0, 0.06, -0.10)}
 
 
-def on_the_floor(c, deep=0.02):
+def eased(x, fps):
+    """Never less than x and never less than nothing, without corners"""
+    k = max(int(0.12 * fps), 1)
+    x = np.pad(np.maximum(x, 0), 2 * k, mode="edge")
+    x = np.array([x[max(i - k, 0):i + k + 1].max() for i in range(len(x))])
+    w = np.hanning(2 * k + 3)[1:-1]
+    return np.convolve(x, w / w.sum(), "same")[2 * k:-2 * k]
+
+
+def on_the_floor(c, deep=0.02, upright=True):
     """Our people are thicker than the skeleton of Kimodo, so who lies on the back would lie in the floor. Hips go up until the
     trunk lies on it (deep: that much is flesh and gives way), then the neck bends until the head does. Feet stay."""
     r, pos, fps = c["r"].copy(), c["pos"].copy(), c["fps"]
@@ -111,18 +125,39 @@ def on_the_floor(c, deep=0.02):
         g = qmul(G[:, IX[b]], np.broadcast_to(qinv(M.GREST[IX[b]]), (n, 4)))
         return (X[:, IX[b]] + qrot(g, np.broadcast_to(E_(*BACK[b]), (n, 3))))[:, 1]
 
-    def eased(x):      # never less than x, without corners
-        k = max(int(0.12 * fps), 1)
-        x = np.pad(np.maximum(x, 0), 2 * k, mode="edge")
-        x = np.array([x[max(i - k, 0):i + k + 1].max() for i in range(len(x))])
-        w = np.hanning(2 * k + 3)[1:-1]
-        return np.convolve(x, w / w.sum(), "same")[2 * k:-2 * k]
-    pos[:, 1] += eased(-deep - np.min([low(b) for b in ("Hips", "Chest", "UpperChest")], 0))
+    pos[:, 1] += eased(-deep - np.min([low(b) for b in ("Hips", "Chest", "UpperChest")], 0), fps)
     for _ in range(2):
-        a = eased(-deep - low("Head")) / 0.19      # from the neck to the back of the head
+        a = eased(-deep - low("Head"), fps) / 0.19      # from the neck to the back of the head
         for b in ("Neck", "Head"):
             r[:, IX[b]] = qmul(r[:, IX[b]], quat(np.stack([a / 2, 0 * a, 0 * a], 1)))
-    return dict(c, r=P.legs_to(r, pos, c["ank"]), pos=pos)
+    return dict(c, r=P.legs_to(r, pos, c["ank"], upright), pos=pos)
+
+
+def out_of_the_floor(c, knee=0.055, elbow=0.05, hand=0.035, fold=0.25):
+    """Kimodo lets who kneels or gets up sink in with knees, elbows and hands, by up to 15 cm. Hips go up until the knees lie on the
+    floor and no heel sits inside the seat (fold: from hip to ankle), feet stay; then the arms bend until elbows and hands are on it."""
+    r, pos, fps = c["r"].copy(), c["pos"].copy(), c["fps"]
+    n = len(r)
+    for _ in range(4):
+        _, X = M.fk(r, pos)
+        need = [knee - X[:, IX[S + "LowerLeg"], 1] for S in ("Left", "Right")]
+        need += [fold - np.linalg.norm(X[:, IX[S + "UpperLeg"]] - c["ank"][:, j], axis=1) for j, S in enumerate(("Left", "Right"))]
+        pos[:, 1] += eased(np.max(need, 0), fps)
+        r = P.legs_to(r, pos, c["ank"], False)
+    for S in ("Left", "Right"):
+        for a, b, low in (("UpperArm", "LowerArm", elbow), ("LowerArm", "Hand", hand), ("Hand", "MiddleProximal", 0.02)):
+            i, j = IX[S + a], IX[S + b]
+            G, X = M.fk(r, pos)
+            d = X[:, j] - X[:, i]
+            l = np.linalg.norm(d, axis=1)
+            y = np.clip(np.maximum(X[:, j, 1], low) - X[:, i, 1], -l, l)
+            side = d * [1, 0, 1] + qrot(G[:, 0], np.broadcast_to(E_(0, 0, 0.01), (n, 3))) * [1, 0, 1]      # an arm straight down gives way to the front
+            to = side * (np.sqrt(np.maximum(l * l - y * y, 0)) / np.maximum(np.linalg.norm(side, axis=1), 1e-6))[:, None]
+            to[:, 1] = y
+            to = np.where((X[:, j, 1] < low)[:, None], to, d)
+            g = qmul(P.arc(d / l[:, None], to / l[:, None]), G[:, i])
+            r[:, i] = qmul(qinv(G[:, M.PAR[i]]), g)
+    return dict(c, r=M.smooth_signs(r), pos=pos)
 
 
 def strides(r, pos, count=4):
@@ -160,11 +195,16 @@ def take(path, kind="shot", tag="other", src="", cut=()):
         r, pos = M.straighten(r, pos, "look")
         pos, ank, con = M.feet(r, pos - E_(0, 0.011, 0), ground=False)
         return P.human_joints(dict(r=r, pos=pos, ank=ank, con=con, vel=np.zeros(3), loop=False, fps=fps, src=src, lic=LIC, tag=tag))
-    elif kind == "down":      # who lies has no soles to find the ground by; Kimodo knows where it is
-        r, pos = M.straighten(r, pos, "look")
+    elif kind in ("down", "up"):      # who lies has no soles to find the ground by; Kimodo knows where it is
+        if kind == "up":      # who lies looks nowhere: it counts where they look once they stand
+            r, pos = M.turn(r, pos, -np.median(M.heading(r[-8:])))
+            pos = pos - pos[0] * [1, 0, 1]
+        else:
+            r, pos = M.straighten(r, pos, "look")
         pos, ank, con = M.feet(r, pos - E_(0, 0.011, 0), ground=False)      # its people stand that much above it on our legs
         c = dict(r=r, pos=pos, ank=ank, con=con, vel=np.zeros(3), loop=False, fps=fps, src=src, lic=LIC, tag=tag)
-        return on_the_floor(P.human_joints(c))
+        c = P.human_joints(c)
+        return out_of_the_floor(on_the_floor(c, upright=False)) if kind == "up" else on_the_floor(c)
     else:
         r = S13.flat_feet(r, pos)
         r, pos = M.straighten(r, pos)

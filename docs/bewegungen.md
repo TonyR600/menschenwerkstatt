@@ -1,6 +1,6 @@
 # Bewegungen
 
-Diese Liste schreibt `pipeline/s15_library.py pack` aus `app/data/motion.mwd`: 337 Clips, zusammen 75 Minuten.
+Diese Liste schreibt `pipeline/s15_library.py pack` aus `app/data/motion.mwd`: 341 Clips, zusammen 75 Minuten.
 Was bei welcher Quelle zu nennen ist, steht in [SOURCES.md](../SOURCES.md).
 
 `@walk`, `@talk`, `@stand`, `@wait` und `@sit` sind keine Clips, sondern eine Wahl: Der Mensch geht, redet, steht, wartet oder sitzt auf die eigene Art.
@@ -16,7 +16,7 @@ Bei `@wait` schaut jemand auf die Uhr, hält Ausschau, stützt die Hände auf di
 | ACCAD | CC-BY-3.0 | 37 |
 | CMU | CMU | 31 |
 | BEAT | Apache-2.0 | 27 |
-| Kimodo | free (made with Kimodo) | 15 |
+| Kimodo | free (made with Kimodo) | 19 |
 | O3DE | Apache-2.0 or MIT | 11 |
 | Rocketbox | MIT, Apache-2.0 | 2 |
 | CMU | CMU, MIT | 2 |
@@ -219,6 +219,7 @@ Bei `@wait` schaut jemand auf die Uhr, hält Ausschau, stützt die Hände auf di
 | `turn_right_90_w2` | 1,4 s |  | O3DE TurnOnSpot1 | Apache-2.0 or MIT |
 | `turn_right_walk_m` | 1,0 s |  | Rocketbox m_turn_right_120_to_walk | MIT |
 | `turn_right_walk_w` | 1,1 s |  | Rocketbox f_turn_right_120_to_walk | MIT |
+| `walk_angry` | 3,4 s | ja | Kimodo angry_stomp 1 | free (made with Kimodo) |
 | `walk_back_m` | 1,2 s | ja | ACCAD Male1 B6_WalkBackwards | CC-BY-3.0 |
 | `walk_back_m2` | 1,1 s | ja | ACCAD Male2 B5_WalkBackwards | CC-BY-3.0 |
 | `walk_back_w` | 1,3 s | ja | ACCAD Female1 B05_WalkBackwards | CC-BY-3.0 |
@@ -239,6 +240,7 @@ Bei `@wait` schaut jemand auf die Uhr, hält Ausschau, stützt die Hände auf di
 | `walk_m6` | 4,3 s | ja | Schreiber and Moissenet 2019 2015041 C4 | CC-BY-4.0 |
 | `walk_m7` | 5,2 s | ja | Schreiber and Moissenet 2019 2014009 C4 | CC-BY-4.0 |
 | `walk_m8` | 5,0 s | ja | Schreiber and Moissenet 2019 2015042 C4 | CC-BY-4.0 |
+| `walk_scared` | 4,8 s | ja | Kimodo scared_look 7 | free (made with Kimodo) |
 | `walk_sneak` | 7,0 s | ja | Kimodo walk_sneak 0 | free (made with Kimodo) |
 | `walk_stand_m` | 7,7 s |  | CMU 104_19 | CMU |
 | `walk_tired` | 5,9 s | ja | Kimodo tired_trudge 1 | free (made with Kimodo) |
@@ -351,6 +353,7 @@ Bei `@wait` schaut jemand auf die Uhr, hält Ausschau, stützt die Hände auf di
 | `crouch_m` | 6,0 s |  | ACCAD Male1 A7_Crouch | CC-BY-3.0 |
 | `crouch_w` | 5,1 s |  | ACCAD Female1 A07_Crouch | CC-BY-3.0 |
 | `get_up` | 1,6 s |  | Quaternius UAL2 LayToIdle | CC0-1.0 |
+| `kneel_up` | 2,6 s |  | Kimodo kneelup 3 | free (made with Kimodo) |
 | `kneel_work` | 5,2 s |  | Quaternius UAL1 Fixing_Kneeling | CC0-1.0 |
 | `lie_down_m` | 6,6 s |  | ACCAD Male1 A8_CrouchToLie | CC-BY-3.0 |
 | `lie_down_w` | 6,5 s |  | ACCAD Female1 A08_CrouchToLie | CC-BY-3.0 |
@@ -368,6 +371,7 @@ Bei `@wait` schaut jemand auf die Uhr, hält Ausschau, stützt die Hände auf di
 | Name | Dauer | Schleife | Quelle | Lizenz |
 |---|---|---|---|---|
 | `cross` | 1,0 s |  | Quaternius UAL1 Punch_Cross | CC0-1.0 |
+| `dodge_back` | 1,9 s |  | Kimodo dodge_back 2 | free (made with Kimodo) |
 | `duck` | 2,8 s |  | ACCAD Male2 E21_DuckLeft | CC-BY-3.0 |
 | `hook` | 0,5 s |  | Quaternius UAL2 Melee_Hook | CC0-1.0 |
 | `jab` | 0,9 s |  | Quaternius UAL1 Punch_Jab | CC0-1.0 |

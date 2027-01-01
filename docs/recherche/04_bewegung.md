@@ -283,7 +283,7 @@ Beispielen, die NVIDIA mitliefert. Was dabei auffiel (selbst gemessen):
 | Ausgabe | Neben BVH immer auch NPZ mit fertigen Drehungen. Der Import nimmt am liebsten NPZ |
 
 **Nachtrag vom 1. Januar 2027:** Kimodo läuft auf einer RTX 5080 mit dem Textteil auf dem Prozessor. Zehn Bewegungen mit je vier
-Varianten sind erzeugt, später 50 weitere für „erschöpft“ und „in Deckung“. Eingebaut sind 15 Clips.
+Varianten sind erzeugt, später 50 weitere für „erschöpft“ und „in Deckung“ und 216 für die dritte Runde. Eingebaut sind 19 Clips.
 
 | Punkt | Befund |
 |---|---|
@@ -316,6 +316,24 @@ Zweite Runde nach den Korrekturen unten, mit neuen Varianten für die beiden Bew
 | in Deckung gehen | `take_cover` 1, `cover_quick` 2 | `cover_quick` 8 |
 | Sturz nach hinten | `fall_back` 2, 3 | |
 
+Dritte Runde, 43 Filme, vorher nach Messwerten und Streifenbildern aus 216 Varianten ausgesucht. Namen sind die der Aufträge:
+
+| Bewegung | gut (eingebaut) | geht | nein |
+|---|---|---|---|
+| frieren, im Stehen und Gehen | | | alle 6 |
+| Leiter, Mauer, Fels hochklettern | | | alle 6 |
+| ausweichen | `dodge_back` 2 | `dodge_side` 2, `dodge_duck` 4, `dodge_jump` 6 | `dodge_jump` 4, 5 |
+| wütend gehen | `angry_stomp` 1 | `angry_stomp` 2 | `angry_march` 2 |
+| ängstlich gehen | `scared_look` 7 | `scared_look` 1 | `scared_small` 4 |
+| stolz gehen | | `proud_chest` 5 | `proud_strut` 0, 3 |
+| Treffer in Rücken, Bein, Bauch | | je einer | die 6 anderen |
+| angeschlagen rennen | | 2 | |
+| vom Boden aufstehen | | `getup_a` 4 | 2 |
+| aus dem Knien aufstehen | `kneelup` 3 | `kneelup` 6 | |
+
+Was Kimodo schlecht kann: Arme, die den eigenen Körper umschlingen, alles mit unsichtbarem Gegenstand (Leiter, Mauer) und schnelles
+Laufen. Aus dem Stand kommt es gleichmäßig auf etwa 4 m/s, verlangt waren 5 und 7. Für solche Bewegungen zuerst nach Aufnahmen suchen.
+
 Am Körpernetz nachgemessen, was ineinandersteckt:
 
 | Punkt | Befund |
@@ -323,6 +341,7 @@ Am Körpernetz nachgemessen, was ineinandersteckt:
 | Sturz nach hinten | Kopf und Gesäß lagen 7 cm im Boden, auch in der guten Variante. Der Import hebt Liegende jetzt an (`on_the_floor`), übrig sind am Ende 0 bis 3 cm wie bei unseren Aufnahmen |
 | Hand am Kopf | Handgelenk und Unterarm steckten bis 5,6 cm im Kopf, weil das Programm nur Finger und Handrücken prüfte. Behoben in `motion.gd`; auch `wait3_m` springt nicht mehr mit der Hand durch den Kopf |
 | Treffer Schulter 3 | Der rechte Unterarm geht 7 cm durch den Bauch. Nicht behoben, Variante 1 ist gut |
+| Aufstehen | Knie, Ellbogen und Hände sanken schon bei Kimodo bis 17 cm ein. `out_of_the_floor` hebt sie heraus, übrig sind 0 bis 4 cm |
 | Kleidung | In tiefer Hocke sticht die Hose hinten durch die Jacke, auch bei `crouch_idle` und `crouch_walk`. Offen |
 
 ### 3.5 Lebendigkeit
