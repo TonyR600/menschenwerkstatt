@@ -332,6 +332,7 @@ static func dress(fig: Node3D) -> Dictionary:
 	# a shirt inside the trousers narrows towards the waistband
 	var belt := {}
 	var outer := 9.0                 # hem of the top worn over the others
+	var over := ""                   # and which one that is
 	for i in list.size():
 		if not list[i].get("tucked", false) or not forms.has(list[i].item):
 			continue
@@ -353,9 +354,11 @@ static func dress(fig: Node3D) -> Dictionary:
 	for i in range(list.size() - 1, -1, -1):
 		var e: Dictionary = list[i]
 		var it := item(e.item)
-		var a := _arrays(fig, it, hidden, under, lifts[i], e.get("own_color", false), forms.get(e.item, PackedVector3Array()), belt.get(e.item, -9.0), outer)
+		var a := _arrays(fig, it, hidden, under, lifts[i], e.get("own_color", false), forms.get(e.item, PackedVector3Array()), belt.get(e.item, -9.0), outer, over)
 		parts.append({name = e.item, arrays = a, material = _material(e, fig.recipe)})
 		if it.top and it.hem < 5.0:
+			if it.hem < outer:
+				over = e.item
 			outer = minf(outer, it.hem)
 		var h: PackedByteArray = it.hide
 		var above: float = it.hem + 0.03 if it.top and belt.get(e.item, -9.0) < 0.0 and it.hem < 5.0 else -9.0
@@ -782,7 +785,7 @@ static func _thicken(thick: PackedFloat32Array, fig: Node3D, it: Dictionary, sti
 				thick[q] = more[q]
 
 
-static func _arrays(fig: Node3D, it: Dictionary, hidden: PackedByteArray, under: PackedByteArray, lift_: PackedFloat32Array, stiff: bool, form: PackedVector3Array, belt := -9.0, outer := 9.0) -> Array:
+static func _arrays(fig: Node3D, it: Dictionary, hidden: PackedByteArray, under: PackedByteArray, lift_: PackedFloat32Array, stiff: bool, form: PackedVector3Array, belt := -9.0, outer := 9.0, over := "") -> Array:
 	var n: int = it.n
 	var p: PackedVector3Array = fig.points if form.is_empty() else form
 	var pn: PackedVector3Array = fig.normals if form.is_empty() else _normals(form, fig.normals)
@@ -881,10 +884,10 @@ static func _arrays(fig: Node3D, it: Dictionary, hidden: PackedByteArray, under:
 	var bi: PackedByteArray = data.bone_ids
 	var bwt: PackedFloat32Array = data.bone_weights
 	var legs := PackedInt32Array()
-	if it.top:
+	if it.top or outer < 5.0 and it.name in LEGS:
 		for l in ["LeftUpperLeg", "RightUpperLeg", "LeftUpperLegRoll0", "RightUpperLegRoll0", "LeftHipHalf", "RightHipHalf"]:
 			legs.append(data.bones.find(l))
-	var slack: float = LEG_SLACK.get(it.name, 0.0)
+	var slack: float = LEG_SLACK.get(it.name if over == "" else over, 0.0)
 	var hip: float = fig.joints.LeftUpperLeg.y
 	for i in n:
 		var sum := {}
@@ -898,8 +901,15 @@ static func _arrays(fig: Node3D, it: Dictionary, hidden: PackedByteArray, under:
 				if y > 0.0:
 					sum[bi[o + j]] = sum.get(bi[o + j], 0.0) + y
 		# in the middle both legs pull alike, otherwise the hem tears apart between them
-		if not legs.is_empty() and v[i].y < hip + 0.10 and _is_trunk(ids[i * 3]):
+		# what trousers have below a top goes along with that top, or they come through it; under its hem they find back to themselves
+		var along := 1.0
+		if not it.top and not legs.is_empty():
+			along = smoothstep(outer - 0.07, outer, v[i].y)
+			if v[i].y < hip - 0.03:      # not between the legs, each one is on its own there
+				along *= smoothstep(0.5, 0.1, -nn[i].x * signf(v[i].x))
+		if not legs.is_empty() and along > 0.0 and v[i].y < hip + 0.10 and _is_trunk(ids[i * 3]):
 			# The hem goes along evenly all around: same share of the legs at the same height, both legs alike in the middle.
+			var own := sum.duplicate()
 			var rest_ := 0.0
 			for l: int in legs:
 				sum.erase(l)
@@ -916,6 +926,14 @@ static func _arrays(fig: Node3D, it: Dictionary, hidden: PackedByteArray, under:
 			sum[legs[1]] = t_ * (1.0 - left) * (1.0 - slack)
 			sum[legs[4]] = t_ * left * slack
 			sum[legs[5]] = t_ * (1.0 - left) * slack
+			if along < 1.0:
+				var all := 0.0
+				for l: int in own:
+					all += own[l]
+				for l: int in sum:
+					sum[l] *= along
+				for l: int in own:
+					sum[l] = sum.get(l, 0.0) + own[l] / all * (1.0 - along)
 		var keys := sum.keys()
 		if keys.size() > 8:
 			keys.sort_custom(func(a: int, b: int) -> bool: return sum[a] > sum[b])
