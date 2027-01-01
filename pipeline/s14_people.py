@@ -2687,7 +2687,7 @@ def girdle(arm, m):
 SHOULDERS = {"Kimodo": np.array([[-1.5, 17.5, 5.8], [0.4, 0.5, 16.7]])}
 
 
-def own_shoulders(out):
+def own_shoulders(out, known=SHOULDERS):
     """Takes out of every recording what the shoulder does because of the arm, and keeps what somebody does with it beyond
     that (a shrug, a hunch). The skeletons of the sources differ: some hold the collar bone still, some let it hang low,
     some lift it twice as far. The program adds the measured rhythm to every pose, whatever arm and body it is."""
@@ -2705,8 +2705,8 @@ def own_shoulders(out):
             seen[k, S] = (arm, up, front, G[:, u], ch, m)
     fits = {}
     for g in set(map(group, out.values())):
-        if g in SHOULDERS:
-            fits[g] = SHOULDERS[g]
+        if g in known:
+            fits[g] = known[g]
             continue
         l = [v for (k, S), v in seen.items() if group(out[k]) == g]
         arm, up, front = (np.concatenate([v[i] for v in l]) for i in range(3))

@@ -1,6 +1,6 @@
 # Bewegungen
 
-Diese Liste schreibt `pipeline/s15_library.py pack` aus `app/data/motion.mwd`: 341 Clips, zusammen 75 Minuten.
+Diese Liste schreibt `pipeline/s15_library.py pack` aus `app/data/motion.mwd`: 349 Clips, zusammen 76 Minuten.
 Was bei welcher Quelle zu nennen ist, steht in [SOURCES.md](../SOURCES.md).
 
 `@walk`, `@talk`, `@stand`, `@wait` und `@sit` sind keine Clips, sondern eine Wahl: Der Mensch geht, redet, steht, wartet oder sitzt auf die eigene Art.
@@ -10,11 +10,11 @@ Bei `@wait` schaut jemand auf die Uhr, hält Ausschau, stützt die Hände auf di
 
 | Quelle | Lizenz | Clips |
 |---|---|---|
-| Rocketbox | MIT | 107 |
+| Rocketbox | MIT | 112 |
 | Schreiber | CC-BY-4.0 | 56 |
 | Quaternius | CC0-1.0 | 49 |
 | ACCAD | CC-BY-3.0 | 37 |
-| CMU | CMU | 31 |
+| CMU | CMU | 34 |
 | BEAT | Apache-2.0 | 27 |
 | Kimodo | free (made with Kimodo) | 19 |
 | O3DE | Apache-2.0 or MIT | 11 |
@@ -225,6 +225,7 @@ Bei `@wait` schaut jemand auf die Uhr, hält Ausschau, stützt die Hände auf di
 | `walk_back_w` | 1,3 s | ja | ACCAD Female1 B05_WalkBackwards | CC-BY-3.0 |
 | `walk_box_m` | 1,2 s | ja | ACCAD Male1 B20_WalkWithBox | CC-BY-3.0 |
 | `walk_box_w` | 1,3 s | ja | ACCAD Female1 B20_WalkWithBox | CC-BY-3.0 |
+| `walk_bruised_m` | 1,3 s | ja | Rocketbox m_walk_bruised | MIT |
 | `walk_carry` | 2,0 s | ja | Quaternius UAL2 Walk_Carry_Loop | CC0-1.0 |
 | `walk_curve_left_m` | 3,7 s |  | CMU 16_12 | CMU |
 | `walk_curve_right_m` | 4,0 s |  | CMU 16_14 | CMU |
@@ -232,6 +233,7 @@ Bei `@wait` schaut jemand auf die Uhr, hält Ausschau, stützt die Hände auf di
 | `walk_drunk2` | 8,0 s |  | Kimodo walk_drunk 2 | free (made with Kimodo) |
 | `walk_hurt` | 4,5 s | ja | Kimodo walk_hurt 1 | free (made with Kimodo) |
 | `walk_hurt2` | 1,5 s | ja | Kimodo walk_hurt 3 | free (made with Kimodo) |
+| `walk_hurt_w` | 1,2 s | ja | Rocketbox f_walk_injured | MIT |
 | `walk_m1` | 4,8 s | ja | Schreiber and Moissenet 2019 2014034 C4 | CC-BY-4.0 |
 | `walk_m2` | 4,5 s | ja | Schreiber and Moissenet 2019 2015002 C4 | CC-BY-4.0 |
 | `walk_m3` | 4,5 s | ja | Schreiber and Moissenet 2019 2014052 C4 | CC-BY-4.0 |
@@ -314,6 +316,8 @@ Bei `@wait` schaut jemand auf die Uhr, hält Ausschau, stützt die Hände auf di
 | `jog_m2` | 0,8 s | ja | CMU 35_17 | CMU |
 | `run_back_w` | 0,7 s | ja | ACCAD Female1 C07_RunBackwards | CC-BY-3.0 |
 | `run_fast_m` | 0,7 s | ja | CMU 16_45 | CMU |
+| `run_hurt_m` | 0,7 s | ja | Rocketbox m_run_injured | MIT |
+| `run_hurt_w` | 0,8 s | ja | Rocketbox f_run_injured | MIT |
 | `run_jump_m` | 3,5 s |  | ACCAD Male1 C20_Run2Jump2Walk | CC-BY-3.0 |
 | `run_m` | 0,8 s | ja | CMU 35_20 | CMU |
 | `run_m2` | 0,8 s | ja | CMU 09_05 | CMU |
@@ -322,6 +326,7 @@ Bei `@wait` schaut jemand auf die Uhr, hält Ausschau, stützt die Hände auf di
 | `run_turn_right_m` | 1,8 s |  | CMU 16_43 | CMU |
 | `skip_w` | 4,5 s |  | ACCAD Female1 A13_Skipping | CC-BY-3.0 |
 | `sprint` | 0,7 s | ja | CMU 16_46 | CMU |
+| `sprint2` | 0,6 s | ja | Rocketbox m_run_fast_01 | MIT |
 | `start_run_m` | 2,8 s |  | CMU 104_06 | CMU |
 | `start_sprint_m` | 2,5 s |  | CMU 104_53 | CMU |
 | `stop_run_m` | 2,9 s |  | CMU 104_09 | CMU |
@@ -370,6 +375,7 @@ Bei `@wait` schaut jemand auf die Uhr, hält Ausschau, stützt die Hände auf di
 
 | Name | Dauer | Schleife | Quelle | Lizenz |
 |---|---|---|---|---|
+| `avoid` | 4,6 s |  | CMU 76_03 | CMU |
 | `cross` | 1,0 s |  | Quaternius UAL1 Punch_Cross | CC0-1.0 |
 | `dodge_back` | 1,9 s |  | Kimodo dodge_back 2 | free (made with Kimodo) |
 | `duck` | 2,8 s |  | ACCAD Male2 E21_DuckLeft | CC-BY-3.0 |
@@ -412,6 +418,8 @@ Bei `@wait` schaut jemand auf die Uhr, hält Ausschau, stützt die Hände auf di
 | `jump_air` | 2,5 s | ja | Quaternius UAL1 Jump_Loop | CC0-1.0 |
 | `jump_land` | 1,3 s |  | Quaternius UAL1 Jump_Land | CC0-1.0 |
 | `jump_start` | 1,4 s |  | Quaternius UAL1 Jump_Start | CC0-1.0 |
+| `ladder` | 10,4 s |  | CMU 14_33 | CMU |
+| `ladder2` | 11,3 s |  | CMU 14_35 | CMU |
 | `swim` | 1,4 s | ja | Quaternius UAL1 Swim_Fwd_Loop | CC0-1.0 |
 | `swing_arms` | 5,8 s |  | ACCAD Male1 A3_SwingArms | CC-BY-3.0 |
 | `tread_water` | 3,4 s | ja | Quaternius UAL1 Swim_Idle_Loop | CC0-1.0 |

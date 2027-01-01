@@ -5,7 +5,7 @@ Kimodo knows no fingers: hands rest. Never use it for talking.
 python s17_kimodo.py ask            writes the commands for Kimodo: $MW_CACHE/roh/kimodo/ask.cmd and ask.sh
 python s17_kimodo.py look [part]    measures every sample that came back
 python s17_kimodo.py try [part]     app/data/motion.mwd and all samples in one library for looking at, $WORK/motion_kimodo.mwd
-python s17_kimodo.py keep           puts the samples named in KEEP into app/data/motion.mwd (s15_library.py pack does it, too)
+python s17_kimodo.py keep           puts the samples named in KEEP and the recordings of s18_later.py into app/data/motion.mwd (s15_library.py pack does it, too)
 """
 from common import *
 import re
@@ -291,14 +291,15 @@ def look(part=""):
 
 
 def add(clips, path):
-    """app/data/motion.mwd and these clips, written to path. Recordings stay as they are; what came from Kimodo before makes way
-    (it always lies at the end of the file)."""
+    """app/data/motion.mwd and these clips, written to path. The first recordings stay as they are; what came from Kimodo and from
+    s18_later.py before makes way (it always lies at the end of the file)."""
+    from s18_later import NAMES
     b = open(OUT + "/motion.mwd", "rb").read()
     n = 8 + struct.unpack("<I", b[4:8])[0]
     w = M.Writer()
     w.head = json.loads(b[8:n])
     all_ = w.head["clips"]
-    old = [k for k, c in all_.items() if c["source"].startswith("Kimodo")]
+    old = [k for k, c in all_.items() if c["source"].startswith("Kimodo") or k in NAMES]
     w.off = min([all_[k]["turns"][0] for k in old], default=len(b) - n)
     w.blob = [b[n:n + w.off]]
     for k in old:
@@ -318,9 +319,10 @@ def keep():
         if not f:
             raise SystemExit("KEEP wants sample %d of %s, it is not in %s" % (k, n, HOME))
         wanted[name] = (n, f, *cut)
-    c = make(wanted)
-    add(c, OUT + "/motion.mwd")
-    print(len(c), "motions of Kimodo")
+    import s18_later
+    later, c = s18_later.make(), make(wanted)
+    add({**later, **c}, OUT + "/motion.mwd")
+    print(len(later), "later recordings,", len(c), "motions of Kimodo")
 
 
 if __name__ == "__main__":

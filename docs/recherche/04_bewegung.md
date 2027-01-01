@@ -334,6 +334,24 @@ Dritte Runde, 43 Filme, vorher nach Messwerten und Streifenbildern aus 216 Varia
 Was Kimodo schlecht kann: Arme, die den eigenen Körper umschlingen, alles mit unsichtbarem Gegenstand (Leiter, Mauer) und schnelles
 Laufen. Aus dem Stand kommt es gleichmäßig auf etwa 4 m/s, verlangt waren 5 und 7. Für solche Bewegungen zuerst nach Aufnahmen suchen.
 
+Vierte Runde, 23 Filme, fast alles Aufnahmen echter Menschen für die Lücken, an denen Kimodo gescheitert war. Was gut war, bringt
+`pipeline/s18_later.py` herein:
+
+| Bewegung | gut (eingebaut) | geht | nein |
+|---|---|---|---|
+| frieren, im Stehen | | CMU 79_68, 80_41 | CMU 80_42 |
+| Leiter hoch und runter | CMU 14_33, 14_35 | | CMU 13_34 |
+| vom Boden aufstehen | | | CMU 77_17, 77_18, 111_08 |
+| ausweichen | CMU 76_03 | CMU 77_09, zweiter Teil | CMU 77_09, erster Teil |
+| stolz gehen | | 100STYLE Proud, zweite Schleife; Rocketbox `f_walk_self-assured` | 100STYLE Proud, erste Schleife; Strutting |
+| Treffer ins Bein | | `hitleg_b` 2 von Kimodo | |
+| angeschlagen rennen | Rocketbox `m_run_injured`, `f_run_injured` | | |
+| angeschlagen gehen | Rocketbox `f_walk_injured`, `m_walk_bruised` | | Rocketbox `f_walk_bruised` |
+| schnell laufen | Rocketbox `m_run_fast_01`, 6,3 m/s | | |
+
+Zusammensacken von Getroffenen gibt es nirgends frei als Aufnahme (gesucht in CMU, ACCAD und Rocketbox). Kimodo kann es gut, auch aus
+dem Laufen, wenn der Satz nur sagt, was geschieht: „A sprinting person suddenly loses strength, their leg gives way …“.
+
 Am Körpernetz nachgemessen, was ineinandersteckt:
 
 | Punkt | Befund |

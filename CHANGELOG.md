@@ -4,9 +4,11 @@ Newest first. Persons and motions saved with an older state keep working.
 
 ## 1 January 2027
 
+- **8 new motions of real people:** up and down a ladder (2), backing out of the way with the arms before the head, running with both hands on the
+  belly (2), limping, walking bruised, a fast run with 6.3 metres per second. From CMU and Microsoft Rocketbox, 349 motions in all.
 - **19 new motions:** limping (2), walking tired (2), sneaking, walking drunk (2), backing away (2), hit in the chest, hit in the shoulder,
   falling backwards (2), taking cover (2), walking angry, walking scared, leaning back from a punch, rising from one knee. Made from
-  sentences with NVIDIA Kimodo, chosen by eye in three rounds. 341 motions in all.
+  sentences with NVIDIA Kimodo, chosen by eye in three rounds.
 - `pipeline/s17_kimodo.py` brings in motions from Kimodo, [how to](pipeline/README.md#motions-from-a-sentence).
 - New pictures in the documents, with heads built from portraits of invented people.
 - Wrists and forearms stay out of the head. A hand no longer jumps through the head on its way to the front.

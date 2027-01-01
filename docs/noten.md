@@ -140,4 +140,4 @@ Gesprächsszenen reichen sie nicht. Zwischen den Runden schwankt eine Note um et
 - Handgemachte Haarkarten und zwei bis drei gescannte oder modellierte Kleidungsstücke mit passender Lizenz.
 - Eine eigene oder gekaufte Hautaufnahme (Farbe, Poren, Falten) mit Erlaubnis zur Weitergabe.
 - Eigene Bewegungsaufnahmen mit Fingern und Gesicht, gespielt zum gesprochenen Text.
-- 100STYLE (CC BY 4.0, 1,47 GB) für mehr Gangarten. Wegen der Größe bisher nicht geladen.
+- 100STYLE (CC BY 4.0) für mehr Gangarten. „Proud“ und „Strutting“ sind geprüft, von drei Schleifen war eine annehmbar und keine gut.

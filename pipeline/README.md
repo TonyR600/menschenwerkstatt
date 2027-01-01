@@ -12,7 +12,7 @@ about 2 GB for the raw data. `MW_CACHE` names the folder for raw data and interm
 | `$MW_CACHE/roh/mh/sys` | MakeHuman system assets (skins, clothes) | https://static.makehumancommunity.org |
 | `$MW_CACHE/roh/ual1/a.zip`, `ual2/a.zip` | Universal Animation Library 1 and 2, Standard | https://quaternius.com |
 | `$MW_CACHE/roh/accad/{Female1,Male1,Male2}.zip` | ACCAD BVH files | https://accad.osu.edu/research/motion-lab/mocap-system-and-data |
-| `$MW_CACHE/roh/rocketbox/<name>.fbx` | Rocketbox animations named in `s15_library.py` | https://github.com/microsoft/Microsoft-Rocketbox, `Assets/Animations`, without `.max` in the name |
+| `$MW_CACHE/roh/rocketbox/<name>.fbx` | Rocketbox animations named in `s15_library.py` and `s18_later.py` | https://github.com/microsoft/Microsoft-Rocketbox, `Assets/Animations`, without `.max` in the name |
 | `$MW_CACHE/roh/beat/<name>.bvh`, `.TextGrid` | BEAT recordings named in `s15_library.py` | https://huggingface.co/datasets/haiyangliu0/BEAT |
 | `$MW_CACHE/roh/schreiber/gait.zip` | Walking of 50 people, 381 MB | https://doi.org/10.6084/m9.figshare.7734767 |
 | `$MW_CACHE/roh/cmu` | CMU recordings as BVH | https://github.com/una-dinosauria/cmu-mocap |
@@ -33,6 +33,7 @@ about 2 GB for the raw data. `MW_CACHE` names the folder for raw data and interm
 | `s08_cloth.py`, `panels.py <garment>`, `s08_folds.py`, then `s08_pack.py maps` and `s08_pack.py data` | garments: cut, draped, laid flat, folds, maps, `cloth.mwd` |
 | `s15_library.py <part>` for `base`, `run`, `o3de`, `walk0` to `walk3`, `rocket0` to `rocket3`, `beat0` to `beat3`, then `s15_library.py pack` | `motion.mwd` and `docs/bewegungen.md`. Uses `s09_motion.py` (Quaternius, ACCAD, file format), `s12_walk.py` (walks from markers), `s13_cmu.py`, `s14_people.py` (Rocketbox, BEAT, repairs), `s16_o3de.py`, `fbx.py` |
 | `s17_kimodo.py` | optional: motions made with Kimodo, see below. `s15_library.py pack` adds the chosen ones by itself |
+| `s18_later.py` | recordings of CMU and Rocketbox that were added later. `s15_library.py pack` and `s17_kimodo.py keep` add them by themselves |
 | `joint_check.py` | checks every joint of all motions against the ranges measured on people |
 | `s10_face_net.py` | `face_net.mwd`: the two networks that find faces and their points |
 | `face_points.gd` (Godot), then `s11_face_points.py` | `face_points.json`: where these points lie on our head |
