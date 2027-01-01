@@ -283,7 +283,7 @@ Beispielen, die NVIDIA mitliefert. Was dabei auffiel (selbst gemessen):
 | Ausgabe | Neben BVH immer auch NPZ mit fertigen Drehungen. Der Import nimmt am liebsten NPZ |
 
 **Nachtrag vom 1. Januar 2027:** Kimodo läuft auf einer RTX 5080 mit dem Textteil auf dem Prozessor. Zehn Bewegungen mit je vier
-Varianten sind erzeugt, zehn Clips davon eingebaut.
+Varianten sind erzeugt, später 50 weitere für „erschöpft“ und „in Deckung“. Eingebaut sind 15 Clips.
 
 | Punkt | Befund |
 |---|---|
@@ -308,7 +308,15 @@ sieht komisch aus. Zahlen sind die Nummern der Varianten, schräg steht, was wir
 | Sturz nach hinten | 2 | 3 | *`fall_dead`* |
 | in Deckung gehen | | 0, 2 | |
 
-Danach am Körpernetz nachgemessen, was ineinandersteckt:
+Zweite Runde nach den Korrekturen unten, mit neuen Varianten für die beiden Bewegungen ohne „gut“. Namen wie in `ASK`:
+
+| Bewegung | gut (eingebaut) | geht |
+|---|---|---|
+| erschöpft gehen | `tired_trudge` 1, `tired_more` 8 | `tired_more` 5 |
+| in Deckung gehen | `take_cover` 1, `cover_quick` 2 | `cover_quick` 8 |
+| Sturz nach hinten | `fall_back` 2, 3 | |
+
+Am Körpernetz nachgemessen, was ineinandersteckt:
 
 | Punkt | Befund |
 |---|---|

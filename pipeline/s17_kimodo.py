@@ -22,7 +22,7 @@ MODEL, FPS, SAMPLES = "Kimodo-SOMA-RP-v1.2", 30, 4
 LIC = "free (made with Kimodo)"
 
 # name: sentence, seconds (10 at most), kind, tag. walk: a loop of several strides, shot: once from beginning to end, down: the same
-# for somebody who ends on the ground or comes from there
+# for somebody who ends on the ground or comes from there. More samples of something: how many and the seed at the end of the line
 ASK = {
     "walk_hurt": ("A person with an injured right leg limps forward slowly.", 10, "walk", "walk"),
     "walk_sneak": ("A person sneaks forward stealthily with bent knees and careful steps.", 10, "walk", "walk"),
@@ -34,10 +34,16 @@ ASK = {
     "fall_front": ("A person's knees give way and they collapse forward onto the ground and lie still.", 5, "down", "fall"),
     "fall_back": ("A person is knocked over backwards, falls onto their back and lies still.", 5, "down", "fall"),
     "take_cover": ("A person walking forward suddenly ducks down into a crouch and protects their head with both arms.", 5, "shot", "ground"),
+    "tired_more": ("An exhausted person walks forward slowly with hanging head and shoulders.", 10, "walk", "walk", 10, 501),
+    "tired_trudge": ("A very tired person trudges forward with heavy steps, arms hanging loosely at their sides.", 10, "walk", "walk", 10, 502),
+    "cover_quick": ("A person quickly crouches down on the spot and holds both forearms above their head for protection.", 5, "shot", "ground", 10, 504),
 }
-# What goes into the program: name: numbers of the samples. The second one is called name2. Chosen by eye, without knowing which
-# film came from where (docs/recherche/04_bewegung.md).
-KEEP = {"walk_hurt": (1, 3), "walk_sneak": (0,), "walk_drunk": (0, 2), "back_off": (0, 2), "hit_stagger": (3,), "hit_shoulder": (1,), "fall_back": (2,)}
+# What goes into the program: name: (name in ASK, number of the sample). Chosen by eye, without knowing which film came from
+# where (docs/recherche/04_bewegung.md).
+KEEP = {"walk_hurt": ("walk_hurt", 1), "walk_hurt2": ("walk_hurt", 3), "walk_tired": ("tired_trudge", 1), "walk_tired2": ("tired_more", 8),
+        "walk_sneak": ("walk_sneak", 0), "walk_drunk": ("walk_drunk", 0), "walk_drunk2": ("walk_drunk", 2), "back_off": ("back_off", 0), "back_off2": ("back_off", 2),
+        "hit_stagger": ("hit_stagger", 3), "hit_shoulder": ("hit_shoulder", 1), "fall_back": ("fall_back", 2), "fall_back2": ("fall_back", 3),
+        "take_cover": ("take_cover", 1), "take_cover2": ("cover_quick", 2)}
 
 # ---- the skeleton of Kimodo (SOMA): 77 joints in files, 30 in the examples of its makers
 TRUNK = ["Hips", "Spine1", "Spine2", "Chest", "Neck1", "Neck2", "Head"]
@@ -185,7 +191,7 @@ def make(wanted):
     out = {}
     for k, (n, f) in wanted.items():
         try:
-            out[k] = take(f, *ASK[n][2:], src="Kimodo %s %d" % (n, number(f)))
+            out[k] = take(f, *ASK[n][2:4], src="Kimodo %s %d" % (n, number(f)))
         except ValueError as e:
             print("  %s left out: %s" % (k, e))
     return P.own_shoulders(out) if out else out
@@ -194,12 +200,12 @@ def make(wanted):
 def ask():
     """One line for every motion. The text model of Kimodo is big: kimodo_textencoder in a second window keeps it loaded."""
     os.makedirs(HOME, exist_ok=True)
-    l = ['kimodo_gen "%s" --model %s --duration %.1f --num_samples %d --seed %d --output %s' % (t, MODEL, s, SAMPLES, 100 + i, n) for i, (n, (t, s, *_)) in enumerate(ASK.items())]
+    l = ['kimodo_gen "%s" --model %s --duration %.1f --num_samples %d --seed %d --output %s' % (t, MODEL, s, *(more or (SAMPLES, 100 + i)), n) for i, (n, (t, s, _, _, *more)) in enumerate(ASK.items())]
     with open(HOME + "/ask.cmd", "w", newline="\r\n") as fh:
         fh.write("\n".join(["@echo off", 'cd /d "%~dp0"'] + [x + " || exit /b 1" for x in l]) + "\n")
     with open(HOME + "/ask.sh", "w", newline="\n") as fh:
         fh.write("\n".join(["#!/bin/sh", "set -e", 'cd "$(dirname "$0")"'] + l) + "\n")
-    print("%d motions, %d samples each: %s/ask.cmd and ask.sh" % (len(l), SAMPLES, HOME))
+    print("%d lines: %s/ask.cmd and ask.sh" % (len(l), HOME))
 
 
 def slide(path):
@@ -259,12 +265,11 @@ def add(clips, path):
 def keep():
     l = samples() if KEEP else {}
     wanted = {}
-    for n, which in KEEP.items():
-        for i, k in enumerate(which):
-            f = next((f for f in l.get(n, ()) if number(f) == k), None)
-            if not f:
-                raise SystemExit("KEEP wants sample %d of %s, it is not in %s" % (k, n, HOME))
-            wanted[n + (str(i + 1) if i else "")] = (n, f)
+    for name, (n, k) in KEEP.items():
+        f = next((f for f in l.get(n, ()) if number(f) == k), None)
+        if not f:
+            raise SystemExit("KEEP wants sample %d of %s, it is not in %s" % (k, n, HOME))
+        wanted[name] = (n, f)
     c = make(wanted)
     add(c, OUT + "/motion.mwd")
     print(len(c), "motions of Kimodo")

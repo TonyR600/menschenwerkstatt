@@ -1,6 +1,6 @@
 # Bewegungen
 
-Diese Liste schreibt `pipeline/s15_library.py pack` aus `app/data/motion.mwd`: 332 Clips, zusammen 74 Minuten.
+Diese Liste schreibt `pipeline/s15_library.py pack` aus `app/data/motion.mwd`: 337 Clips, zusammen 75 Minuten.
 Was bei welcher Quelle zu nennen ist, steht in [SOURCES.md](../SOURCES.md).
 
 `@walk`, `@talk`, `@stand`, `@wait` und `@sit` sind keine Clips, sondern eine Wahl: Der Mensch geht, redet, steht, wartet oder sitzt auf die eigene Art.
@@ -16,8 +16,8 @@ Bei `@wait` schaut jemand auf die Uhr, hält Ausschau, stützt die Hände auf di
 | ACCAD | CC-BY-3.0 | 37 |
 | CMU | CMU | 31 |
 | BEAT | Apache-2.0 | 27 |
+| Kimodo | free (made with Kimodo) | 15 |
 | O3DE | Apache-2.0 or MIT | 11 |
-| Kimodo | free (made with Kimodo) | 10 |
 | Rocketbox | MIT, Apache-2.0 | 2 |
 | CMU | CMU, MIT | 2 |
 
@@ -241,6 +241,8 @@ Bei `@wait` schaut jemand auf die Uhr, hält Ausschau, stützt die Hände auf di
 | `walk_m8` | 5,0 s | ja | Schreiber and Moissenet 2019 2015042 C4 | CC-BY-4.0 |
 | `walk_sneak` | 7,0 s | ja | Kimodo walk_sneak 0 | free (made with Kimodo) |
 | `walk_stand_m` | 7,7 s |  | CMU 104_19 | CMU |
+| `walk_tired` | 5,9 s | ja | Kimodo tired_trudge 1 | free (made with Kimodo) |
+| `walk_tired2` | 4,3 s | ja | Kimodo tired_more 8 | free (made with Kimodo) |
 | `walk_to_run_m` | 2,7 s |  | ACCAD Male1 C05_WalkToRun | CC-BY-3.0 |
 | `walk_to_run_w` | 5,2 s |  | ACCAD Female1 C05_WalkToRun | CC-BY-3.0 |
 | `walk_turn_around_m` | 10,2 s |  | ACCAD Male1 B15_WalkTurnAround | CC-BY-3.0 |
@@ -358,6 +360,8 @@ Bei `@wait` schaut jemand auf die Uhr, hält Ausschau, stützt die Hände auf di
 | `slide` | 2,0 s | ja | Quaternius UAL2 Slide_Loop | CC0-1.0 |
 | `slide_exit` | 0,5 s |  | Quaternius UAL2 Slide_Exit | CC0-1.0 |
 | `slide_start` | 0,9 s |  | Quaternius UAL2 Slide_Start | CC0-1.0 |
+| `take_cover` | 5,0 s |  | Kimodo take_cover 1 | free (made with Kimodo) |
+| `take_cover2` | 5,0 s |  | Kimodo cover_quick 2 | free (made with Kimodo) |
 
 ## Kämpfen
 
@@ -385,6 +389,7 @@ Bei `@wait` schaut jemand auf die Uhr, hält Ausschau, stützt die Hände auf di
 | Name | Dauer | Schleife | Quelle | Lizenz |
 |---|---|---|---|---|
 | `fall_back` | 5,0 s |  | Kimodo fall_back 2 | free (made with Kimodo) |
+| `fall_back2` | 5,0 s |  | Kimodo fall_back 3 | free (made with Kimodo) |
 | `fall_dead` | 2,4 s |  | Quaternius UAL1 Death01 | CC0-1.0 |
 | `hit_chest` | 0,4 s |  | Quaternius UAL1 Hit_Chest | CC0-1.0 |
 | `hit_head` | 0,5 s |  | Quaternius UAL1 Hit_Head | CC0-1.0 |
