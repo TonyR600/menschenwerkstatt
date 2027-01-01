@@ -1,6 +1,6 @@
 # Bewegungen
 
-Diese Liste schreibt `pipeline/s15_library.py pack` aus `app/data/motion.mwd`: 322 Clips, zusammen 74 Minuten.
+Diese Liste schreibt `pipeline/s15_library.py pack` aus `app/data/motion.mwd`: 332 Clips, zusammen 74 Minuten.
 Was bei welcher Quelle zu nennen ist, steht in [SOURCES.md](../SOURCES.md).
 
 `@walk`, `@talk`, `@stand`, `@wait` und `@sit` sind keine Clips, sondern eine Wahl: Der Mensch geht, redet, steht, wartet oder sitzt auf die eigene Art.
@@ -17,6 +17,7 @@ Bei `@wait` schaut jemand auf die Uhr, hält Ausschau, stützt die Hände auf di
 | CMU | CMU | 31 |
 | BEAT | Apache-2.0 | 27 |
 | O3DE | Apache-2.0 or MIT | 11 |
+| Kimodo | free (made with Kimodo) | 10 |
 | Rocketbox | MIT, Apache-2.0 | 2 |
 | CMU | CMU, MIT | 2 |
 
@@ -190,6 +191,8 @@ Bei `@wait` schaut jemand auf die Uhr, hält Ausschau, stützt die Hände auf di
 
 | Name | Dauer | Schleife | Quelle | Lizenz |
 |---|---|---|---|---|
+| `back_off` | 6,0 s |  | Kimodo back_off 0 | free (made with Kimodo) |
+| `back_off2` | 6,0 s |  | Kimodo back_off 2 | free (made with Kimodo) |
 | `crouch_walk` | 2,0 s | ja | Quaternius UAL1 Crouch_Fwd_Loop | CC0-1.0 |
 | `start_walk_m` | 3,0 s |  | O3DE Walk1 | Apache-2.0 or MIT |
 | `start_walk_m2` | 4,8 s |  | CMU 16_32 | CMU |
@@ -224,6 +227,10 @@ Bei `@wait` schaut jemand auf die Uhr, hält Ausschau, stützt die Hände auf di
 | `walk_carry` | 2,0 s | ja | Quaternius UAL2 Walk_Carry_Loop | CC0-1.0 |
 | `walk_curve_left_m` | 3,7 s |  | CMU 16_12 | CMU |
 | `walk_curve_right_m` | 4,0 s |  | CMU 16_14 | CMU |
+| `walk_drunk` | 8,0 s |  | Kimodo walk_drunk 0 | free (made with Kimodo) |
+| `walk_drunk2` | 8,0 s |  | Kimodo walk_drunk 2 | free (made with Kimodo) |
+| `walk_hurt` | 4,5 s | ja | Kimodo walk_hurt 1 | free (made with Kimodo) |
+| `walk_hurt2` | 1,5 s | ja | Kimodo walk_hurt 3 | free (made with Kimodo) |
 | `walk_m1` | 4,8 s | ja | Schreiber and Moissenet 2019 2014034 C4 | CC-BY-4.0 |
 | `walk_m2` | 4,5 s | ja | Schreiber and Moissenet 2019 2015002 C4 | CC-BY-4.0 |
 | `walk_m3` | 4,5 s | ja | Schreiber and Moissenet 2019 2014052 C4 | CC-BY-4.0 |
@@ -232,6 +239,7 @@ Bei `@wait` schaut jemand auf die Uhr, hält Ausschau, stützt die Hände auf di
 | `walk_m6` | 4,3 s | ja | Schreiber and Moissenet 2019 2015041 C4 | CC-BY-4.0 |
 | `walk_m7` | 5,2 s | ja | Schreiber and Moissenet 2019 2014009 C4 | CC-BY-4.0 |
 | `walk_m8` | 5,0 s | ja | Schreiber and Moissenet 2019 2015042 C4 | CC-BY-4.0 |
+| `walk_sneak` | 7,0 s | ja | Kimodo walk_sneak 0 | free (made with Kimodo) |
 | `walk_stand_m` | 7,7 s |  | CMU 104_19 | CMU |
 | `walk_to_run_m` | 2,7 s |  | ACCAD Male1 C05_WalkToRun | CC-BY-3.0 |
 | `walk_to_run_w` | 5,2 s |  | ACCAD Female1 C05_WalkToRun | CC-BY-3.0 |
@@ -376,9 +384,12 @@ Bei `@wait` schaut jemand auf die Uhr, hält Ausschau, stützt die Hände auf di
 
 | Name | Dauer | Schleife | Quelle | Lizenz |
 |---|---|---|---|---|
+| `fall_back` | 5,0 s |  | Kimodo fall_back 2 | free (made with Kimodo) |
 | `fall_dead` | 2,4 s |  | Quaternius UAL1 Death01 | CC0-1.0 |
 | `hit_chest` | 0,4 s |  | Quaternius UAL1 Hit_Chest | CC0-1.0 |
 | `hit_head` | 0,5 s |  | Quaternius UAL1 Hit_Head | CC0-1.0 |
+| `hit_shoulder` | 3,0 s |  | Kimodo hit_shoulder 1 | free (made with Kimodo) |
+| `hit_stagger` | 4,0 s |  | Kimodo hit_stagger 3 | free (made with Kimodo) |
 | `knocked_back` | 0,9 s |  | Quaternius UAL2 Hit_Knockback | CC0-1.0 |
 
 ## Sonstiges

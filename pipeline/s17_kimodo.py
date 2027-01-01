@@ -35,8 +35,9 @@ ASK = {
     "fall_back": ("A person is knocked over backwards, falls onto their back and lies still.", 5, "down", "fall"),
     "take_cover": ("A person walking forward suddenly ducks down into a crouch and protects their head with both arms.", 5, "shot", "ground"),
 }
-# what goes into the program: name: number of the sample. Empty until somebody has looked at them.
-KEEP = {}
+# What goes into the program: name: numbers of the samples. The second one is called name2. Chosen by eye, without knowing which
+# film came from where (docs/recherche/04_bewegung.md).
+KEEP = {"walk_hurt": (1, 3), "walk_sneak": (0,), "walk_drunk": (0, 2), "back_off": (0, 2), "hit_stagger": (3,), "hit_shoulder": (1,), "fall_back": (2,)}
 
 # ---- the skeleton of Kimodo (SOMA): 77 joints in files, 30 in the examples of its makers
 TRUNK = ["Hips", "Spine1", "Spine2", "Chest", "Neck1", "Neck2", "Head"]
@@ -227,10 +228,14 @@ def add(clips, path):
 
 def keep():
     l = samples() if KEEP else {}
-    for n, k in KEEP.items():
-        if k not in map(number, l.get(n, ())):
-            raise SystemExit("KEEP wants sample %d of %s, it is not in %s" % (k, n, HOME))
-    c = make({n: (n, next(f for f in l[n] if number(f) == k)) for n, k in KEEP.items()})
+    wanted = {}
+    for n, which in KEEP.items():
+        for i, k in enumerate(which):
+            f = next((f for f in l.get(n, ()) if number(f) == k), None)
+            if not f:
+                raise SystemExit("KEEP wants sample %d of %s, it is not in %s" % (k, n, HOME))
+            wanted[n + (str(i + 1) if i else "")] = (n, f)
+    c = make(wanted)
     add(c, OUT + "/motion.mwd")
     print(len(c), "motions of Kimodo")
 

@@ -283,7 +283,7 @@ Beispielen, die NVIDIA mitliefert. Was dabei auffiel (selbst gemessen):
 | Ausgabe | Neben BVH immer auch NPZ mit fertigen Drehungen. Der Import nimmt am liebsten NPZ |
 
 **Nachtrag vom 1. Januar 2027:** Kimodo läuft auf einer RTX 5080 mit dem Textteil auf dem Prozessor. Zehn Bewegungen mit je vier
-Varianten sind erzeugt, eingebaut ist noch keine.
+Varianten sind erzeugt, zehn Clips davon eingebaut.
 
 | Punkt | Befund |
 |---|---|
@@ -292,6 +292,21 @@ Varianten sind erzeugt, eingebaut ist noch keine.
 | Brauchbar für den Blindvergleich | verletzt, erschöpft, schleichen, betrunken, zurückweichen, Treffer, Sturz nach hinten, in Deckung gehen |
 | Sturz nach vorn | unbrauchbar, auch mit drei weiteren Sätzen zu je acht Varianten. Schon roh stecken die Liegenden meist 8 bis 18 cm im Boden |
 | Offen im Import | Wer auf dem Bauch liegt, sinkt beim Umrechnen noch tiefer ein, und in `human_joints` springt dabei oft die Brust |
+
+Blindvergleich am selben Tag, 22 Filme, eine Person hat gewertet. „Geht“ heißt: passt im Grunde, aber etwas steckt ineinander oder
+sieht komisch aus. Zahlen sind die Nummern der Varianten, schräg steht, was wir schon hatten.
+
+| Bewegung | gut (eingebaut) | geht | nein |
+|---|---|---|---|
+| verletzt gehen | 1, 3 | 0 | |
+| erschöpft gehen | | 0 | 2 |
+| schleichen | 0 | | 3 |
+| betrunken gehen | 0, 2 | | |
+| zurückweichen | 0, 2 | *`walk_back_m2`* | |
+| Treffer Brust | 3 | 0 | *`hit_chest`* |
+| Treffer Schulter | 1 | 3 | |
+| Sturz nach hinten | 2 | 3 | *`fall_dead`* |
+| in Deckung gehen | | 0, 2 | |
 
 ### 3.5 Lebendigkeit
 
