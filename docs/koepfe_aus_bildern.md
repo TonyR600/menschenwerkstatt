@@ -7,6 +7,10 @@ läuft ganz auf dem eigenen Rechner und braucht kein Internet.
 
 *English version of the texts for ChatGPT at the end of this page.*
 
+![Acht Köpfe aus Bildern erfundener Menschen](bilder/gesichter.jpg)
+
+Alle acht sind aus je drei Porträts erfundener Menschen entstanden: von vorn, schräg und im Profil.
+
 ## Welche Bilder
 
 | Bilder | Ergebnis |

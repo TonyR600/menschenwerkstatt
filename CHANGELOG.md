@@ -7,6 +7,7 @@ Newest first. Persons and motions saved with an older state keep working.
 - **15 new motions:** limping (2), walking tired (2), sneaking, walking drunk (2), backing away (2), hit in the chest, hit in the shoulder,
   falling backwards (2), taking cover (2). Made from sentences with NVIDIA Kimodo, chosen in two blind comparisons. 337 motions in all.
 - `pipeline/s17_kimodo.py` brings in motions from Kimodo, [how to](pipeline/README.md#motions-from-a-sentence).
+- New pictures in the documents, with heads built from portraits of invented people.
 - Wrists and forearms stay out of the head. A hand no longer jumps through the head on its way to the front.
 
 ## 30 December 2026

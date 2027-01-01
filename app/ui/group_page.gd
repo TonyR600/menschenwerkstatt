@@ -61,10 +61,11 @@ func close() -> void:
 	desk.preview.set_group([] as Array[Node3D])
 
 
-func make() -> void:
-	folks = People.crowd(count, number, desk.wish)
+## of: these people instead of new ones
+func make(of: Array = []) -> void:
+	folks = of if not of.is_empty() else People.crowd(count, number, desk.wish)
 	figs = []
-	var row := ceili(count / 2.0) if count > 6 else count
+	var row := ceili(folks.size() / 2.0) if folks.size() > 6 else folks.size()
 	for i in folks.size():
 		desk.wait(t("building") + "  " + t("busy_of") % [i + 1, folks.size()])
 		var f: Node3D = Figure.new()

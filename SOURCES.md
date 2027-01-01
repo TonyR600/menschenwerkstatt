@@ -69,3 +69,6 @@ SMPL and its relatives, AMASS, Mixamo, MetaHuman, Daz, LaFAN1, FaceScape, BFM: t
 
 The people are drawn by chance from statistics. No real person is built in. Heads from pictures are made on the computer of the user from the pictures of the user;
 they belong to the user, and so does the duty to ask the person shown.
+
+The heads on the pictures in `docs/bilder` were built with this program from portraits of invented people, made with ChatGPT. They show nobody who exists.
+Neither the portraits nor these heads are part of the repository, only the finished pictures.

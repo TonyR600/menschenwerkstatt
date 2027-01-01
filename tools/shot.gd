@@ -1,6 +1,7 @@
 extends SceneTree
 ## Renders pictures off screen: godot --path app -s ../tools/shot.gd -- jobs.json
 ## jobs: {out, size:[w,h], sun, recipe:{}|file, pose, expression, cams:[[azimuth, elevation, distance, x, y, z, fov]], cols}
+## of a person too: mood {smile: 0.6}, gaze true (the eyes look into the camera)
 
 var jobs := {}
 var fig: Node3D
@@ -89,6 +90,11 @@ func _run() -> void:
 			fig.show_pose(load("res://core/motion.gd").sample(q.clip, float(q.get("t", 0.0))))
 		if q.has("expression"):
 			fig.set_expression(q.expression)
+		var mood := {}
+		for k: String in q.get("mood", {}):
+			load("res://core/face_motion.gd").add(mood, load("res://core/face_motion.gd").MOODS[k], q.mood[k])
+		if not mood.is_empty():
+			fig.set_expression(mood)
 		print("person ", Time.get_ticks_msec() - t, " ms, height ", snappedf(fig.joints.HeadTop.y, 0.001))
 		var shots := []
 		for c: Array in q.get("cams", jobs.get("cams", [])):
@@ -118,6 +124,10 @@ func _run() -> void:
 			cam.fov = c[6] if c.size() > 6 else 22.0
 			cam.position = at + Vector3(sin(az) * cos(el), sin(el), cos(az) * cos(el)) * float(c[2])
 			cam.look_at(at)
+			if q.get("gaze", false):
+				var e := Vector2(clampf(c[0], -28.0, 28.0), clampf(c[1], -15.0, 15.0))
+				fig.look(e, e)
+				fig.set_expression(mood.merged({eyeLookOut_L = maxf(e.x, 0.0) / 34.0, eyeLookIn_R = maxf(e.x, 0.0) / 34.0, eyeLookIn_L = maxf(-e.x, 0.0) / 34.0, eyeLookOut_R = maxf(-e.x, 0.0) / 34.0}))
 			for i in 6:
 				await process_frame
 			await RenderingServer.frame_post_draw

@@ -1,5 +1,6 @@
 extends SceneTree
-## Pictures of every page of the window: godot --path app -s ../tools/ui_shots.gd -- folder [pages] [language]
+## Pictures of every page of the window: godot --path app -s ../tools/ui_shots.gd -- folder [pages] [language] [people]
+## people: files with commas between them. The first is the person in the window, all of them are the group.
 
 func _initialize() -> void:
 	_run.call_deferred()
@@ -15,6 +16,12 @@ func _run() -> void:
 		m._build()
 	while m._first:
 		await process_frame
+	var folks: Array = Array(a[3].split(",")).map(func(f: String) -> RefCounted: return load("res://core/recipe.gd").load_file(f)) if a.size() > 3 else []
+	if not folks.is_empty():
+		m.take(folks[0])
+		for i in 300:      # the new build runs beside the window
+			await process_frame
+		m.preview.view("full", true)
 	var pages: PackedStringArray = a[1].split(",") if a.size() > 1 and a[1] != "" else PackedStringArray(["person", "body", "face", "skin", "eyes", "hair", "clothes", "motion", "pose", "mimic", "crowd", "export"])
 	for p in pages:
 		m.show_page(p)
@@ -34,7 +41,7 @@ func _run() -> void:
 			m.motion_pages.set_key(Vector3(0, 0, -50))
 			m.show_page()
 		if p == "crowd":
-			await m.group_page.make()
+			await m.group_page.make(folks)
 			m.show_page()
 		for i in 40:
 			await process_frame

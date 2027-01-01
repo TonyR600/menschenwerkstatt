@@ -3,7 +3,9 @@
 **Menschen und ihre Bewegungen gestalten und ins eigene Spiel übernehmen.** Freies Programm, freie Daten, auch für verkaufte Spiele.
 [English version](README.md)
 
-![Acht Personen aus dem Programm](docs/bilder/gesichter.jpg)
+![Acht Personen, mit dem Programm gemacht](docs/bilder/gesichter.jpg)
+
+Die Köpfe auf allen Bildern hier hat das Programm aus Porträts erfundener Menschen gebaut, die mit ChatGPT entstanden sind: je drei Bilder, von vorn, schräg und im Profil. Haare und Kleidung kommen aus dem Programm. Zufällig erzeugte Personen ohne Bilder haben schlichtere Gesichter.
 
 ## Was es kann
 
@@ -16,9 +18,14 @@
 
 ![Sechs Personen von Kopf bis Fuß](docs/bilder/koerper.jpg)
 ![Gehen](docs/bilder/gehen.jpg)
+![Laufen](docs/bilder/laufen.jpg)
+![Hinsetzen und reden](docs/bilder/sitzen.jpg)
 ![Humpeln, erschöpft, betrunken, getroffen, nach hinten stürzen, in Deckung](docs/bilder/kimodo.jpg)
 ![Mimik](docs/bilder/mimik.jpg)
-![Das Fenster](docs/bilder/fenster_kleidung.jpg)
+![Das Fenster: Bewegung auf der Zeitleiste](docs/bilder/fenster_bewegung.jpg)
+![Das Fenster: Gesicht](docs/bilder/fenster_gesicht.jpg)
+![Das Fenster: Kleidung](docs/bilder/fenster_kleidung.jpg)
+![Das Fenster: Gruppe](docs/bilder/fenster_gruppe.jpg)
 
 ## Wie gut ist es?
 
@@ -35,6 +42,7 @@ Alle Noten und Gründe: [docs/noten.md](docs/noten.md).
 
 - In tiefer Hocke sticht die Hose hinten durch die Jacke.
 - Kleidung und Haare folgen dem Skelett, sie schwingen nicht.
+- Locken verlieren in den groben Detailstufen einige Strähnen an der Stirn.
 - Ein guter Sturz nach vorn fehlt noch, und auf dem Bauch liegen ist nicht gelöst.
 - Geprüft ist nur Windows 11. Linux und macOS sollten gehen, soweit Godot dort läuft, ausprobiert hat es niemand.
 

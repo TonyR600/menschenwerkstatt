@@ -3,7 +3,9 @@
 **Design people and their motion, and take them into your game.** Free program, free data, commercial use allowed.
 [Deutsche Fassung](README.de.md)
 
-![Eight people from the program](docs/bilder/gesichter.jpg)
+![Eight people made with the program](docs/bilder/gesichter.jpg)
+
+The heads on all pictures here were built with the program from portraits of invented people, made with ChatGPT: three pictures each, from the front, half from the side and in profile. Hair and clothes come from the program. People made by chance, without pictures, have plainer faces.
 
 ## What it does
 
@@ -16,9 +18,13 @@
 
 ![Six people from head to toe](docs/bilder/koerper.jpg)
 ![Walking](docs/bilder/gehen.jpg)
+![Running](docs/bilder/laufen.jpg)
+![Sitting down and talking](docs/bilder/sitzen.jpg)
 ![Limping, tired, drunk, hit, falling backwards, taking cover](docs/bilder/kimodo.jpg)
 ![Expressions](docs/bilder/mimik.jpg)
-![The window](docs/bilder/fenster_bewegung.jpg)
+![The window: motion on the time line](docs/bilder/fenster_bewegung_en.jpg)
+![The window: the face](docs/bilder/fenster_gesicht_en.jpg)
+![The window: a group](docs/bilder/fenster_gruppe_en.jpg)
 
 ## How good is it?
 
@@ -35,6 +41,7 @@ All marks and the reasons are in [docs/noten.md](docs/noten.md) (German).
 
 - Somebody who squats low shows the trousers through the back of the jacket.
 - Clothes and hair follow the skeleton, they do not swing.
+- Curls lose some locks at the forehead in the coarse detail levels.
 - Nobody falls forward well yet, and lying on the belly is not solved.
 - Only tested on Windows 11. Linux and macOS should work, as far as Godot does, but nobody has tried.
 

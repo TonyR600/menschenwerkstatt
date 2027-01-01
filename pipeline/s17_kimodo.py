@@ -22,7 +22,8 @@ MODEL, FPS, SAMPLES = "Kimodo-SOMA-RP-v1.2", 30, 4
 LIC = "free (made with Kimodo)"
 
 # name: sentence, seconds (10 at most), kind, tag. walk: a loop of several strides, shot: once from beginning to end, down: the same
-# for somebody who ends on the ground or comes from there. More samples of something: how many and the seed at the end of the line
+# for somebody who ends on the ground or comes from there, climb: for somebody who leaves it with hands and feet, stand: a loop on
+# the spot. More samples of something: how many and the seed at the end of the line
 ASK = {
     "walk_hurt": ("A person with an injured right leg limps forward slowly.", 10, "walk", "walk"),
     "walk_sneak": ("A person sneaks forward stealthily with bent knees and careful steps.", 10, "walk", "walk"),
@@ -38,7 +39,7 @@ ASK = {
     "tired_trudge": ("A very tired person trudges forward with heavy steps, arms hanging loosely at their sides.", 10, "walk", "walk", 10, 502),
     "cover_quick": ("A person quickly crouches down on the spot and holds both forearms above their head for protection.", 5, "shot", "ground", 10, 504),
 }
-# What goes into the program: name: (name in ASK, number of the sample). Chosen by eye, without knowing which film came from
+# What goes into the program: name: (name in ASK, number of the sample, from, to: seconds, if not all of it). Chosen by eye, without knowing which film came from
 # where (docs/recherche/04_bewegung.md).
 KEEP = {"walk_hurt": ("walk_hurt", 1), "walk_hurt2": ("walk_hurt", 3), "walk_tired": ("tired_trudge", 1), "walk_tired2": ("tired_more", 8),
         "walk_sneak": ("walk_sneak", 0), "walk_drunk": ("walk_drunk", 0), "walk_drunk2": ("walk_drunk", 2), "back_off": ("back_off", 0), "back_off2": ("back_off", 2),
@@ -146,12 +147,19 @@ def strides(r, pos, count=4):
     return best[1]
 
 
-def take(path, kind="shot", tag="other", src=""):
+def take(path, kind="shot", tag="other", src="", cut=()):
     r, pos, fps = convert(path)
     M.FPS = S13.FPS = fps
     r = P.settle(r, fps)
-    if kind == "shot":
-        c = P.finish(r, pos, fps, src, LIC, look="look", tag=tag)
+    if cut:
+        a, b = (int(round(x * fps)) for x in cut)
+        r, pos = r[a:b + 1], pos[a:b + 1]
+    if kind in ("shot", "stand"):
+        c = P.finish(r, pos, fps, src, LIC, look="look", tag=tag, loop=kind == "stand")
+    elif kind == "climb":      # steps and ledges are where Kimodo puts them, only the first one is ours
+        r, pos = M.straighten(r, pos, "look")
+        pos, ank, con = M.feet(r, pos - E_(0, 0.011, 0), ground=False)
+        return P.human_joints(dict(r=r, pos=pos, ank=ank, con=con, vel=np.zeros(3), loop=False, fps=fps, src=src, lic=LIC, tag=tag))
     elif kind == "down":      # who lies has no soles to find the ground by; Kimodo knows where it is
         r, pos = M.straighten(r, pos, "look")
         pos, ank, con = M.feet(r, pos - E_(0, 0.011, 0), ground=False)      # its people stand that much above it on our legs
@@ -187,11 +195,11 @@ def number(path):
 
 
 def make(wanted):
-    """{name in the library: (name in ASK, file)} -> clips"""
+    """{name in the library: (name in ASK, file, from, to)} -> clips"""
     out = {}
-    for k, (n, f) in wanted.items():
+    for k, (n, f, *cut) in wanted.items():
         try:
-            out[k] = take(f, *ASK[n][2:4], src="Kimodo %s %d" % (n, number(f)))
+            out[k] = take(f, *ASK[n][2:4], src="Kimodo %s %d" % (n, number(f)), cut=cut)
         except ValueError as e:
             print("  %s left out: %s" % (k, e))
     return P.own_shoulders(out) if out else out
@@ -265,11 +273,11 @@ def add(clips, path):
 def keep():
     l = samples() if KEEP else {}
     wanted = {}
-    for name, (n, k) in KEEP.items():
+    for name, (n, k, *cut) in KEEP.items():
         f = next((f for f in l.get(n, ()) if number(f) == k), None)
         if not f:
             raise SystemExit("KEEP wants sample %d of %s, it is not in %s" % (k, n, HOME))
-        wanted[name] = (n, f)
+        wanted[name] = (n, f, *cut)
     c = make(wanted)
     add(c, OUT + "/motion.mwd")
     print(len(c), "motions of Kimodo")
