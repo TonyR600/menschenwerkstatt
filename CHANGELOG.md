@@ -13,7 +13,8 @@ Newest first. Persons and motions saved with an older state keep working.
 - New pictures in the documents, with heads built from portraits of invented people.
 - Trousers no longer come through the hem of jackets and sweaters when somebody crouches or bends, and shirts no longer through the
   shoulders of a jacket when the arms cross.
-- Wrists and forearms stay out of the head. A hand no longer jumps through the head on its way to the front.
+- Wrists, forearms and fingertips stay out of the head, cheeks and chin included. A hand no longer jumps through the head on its way to the
+  front.
 
 ## 30 December 2026
 

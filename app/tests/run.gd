@@ -1146,6 +1146,39 @@ func test_collar() -> void:
 		f.free()
 
 
+## Hands that go to the face stay on it: no fingertip lies behind the skin of mouth, cheeks and chin.
+func test_hands_at_face() -> void:
+	for n in 2:
+		var f := person_of(n)
+		var at: int = f.skeleton.find_bone("Head")
+		var face := PackedVector3Array()
+		for i: int in f._surf["head"].point:
+			var p: Vector3 = f.points[i] - f.joints.Head
+			if p.y < 0.03 and p.z > 0.02 and f._mostly(i) == Array(f.data.bones).find("Head"):
+				face.append(p)
+		for c: String in ["touch_face_m", "touch_face_w", "think_m", "think_w", "hit_stagger", "take_cover2"]:
+			var deep := 0.0
+			var play := Play.of(c)
+			for k in int(Motion.length(c) * 5.0):
+				f.show_moment(play, k / 5.0)
+				var h: Transform3D = f.skeleton.get_bone_global_pose(at) * Transform3D(f.skeleton.get_bone_global_rest(at).basis.inverse(), Vector3.ZERO)
+				for b: String in ["LeftIndex", "LeftMiddle", "LeftRing", "RightIndex", "RightMiddle", "RightRing"]:
+					var p: Vector3 = h.affine_inverse() * f.skeleton.get_bone_global_pose(f.skeleton.find_bone(b + "Distal")).origin
+					if p.z < 0.02 or p.y > 0.0 or p.y < -0.09:
+						continue
+					var skin := -1.0
+					var side := 0.0
+					for q in face:
+						if absf(q.y - p.y) < 0.008:
+							side = maxf(side, absf(q.x))
+							if absf(q.x - p.x) < 0.008:
+								skin = maxf(skin, q.z)
+					if skin > 0.0:
+						deep = maxf(deep, minf(skin - p.z, side - absf(p.x)))
+			check(deep < 0.012, "%s: a finger is %.1f cm deep in the face of person %d" % [c, deep * 100.0, n])
+		f.free()
+
+
 ## Nobody is ever undressed: without clothes, or with pieces the data does not know, there is underwear.
 func test_always_dressed() -> void:
 	for sex in [0.0, 1.0]:

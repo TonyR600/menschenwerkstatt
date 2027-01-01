@@ -139,14 +139,30 @@ func _girth() -> Dictionary:
 		r[k] = r[k] / maxf(c[k], 1.0) + 0.012
 	var lo := Vector3(9, 9, 9)
 	var hi := -lo
+	var face := PackedVector3Array()      # mouth, jaw and chin
+	var nod: int = Array(data.bones).find("Head")
 	for s: String in ["head", "body"]:
 		for i: int in _surf[s].point:
 			var p := points[i]
 			if p.y > joints.Head.y + 0.02 and absf(p.x) < 0.076:      # without the ears
 				lo = lo.min(p)
 				hi = hi.max(p)
+			elif p.y < joints.Head.y - 0.02 and p.y > joints.Neck.y and p.z > joints.Head.z and _mostly(i) == nod:
+				face.append(p)
 	lo.y = joints.Head.y - 0.025
-	return {skull = [(lo + hi) * 0.5 - joints.Head, (hi - lo) * 0.5], thigh = r, trunk = rows, trunk_from = y0 - joints.Hips.y, trunk_to = y1 - joints.Hips.y, trunk_z = mid - joints.Hips.z}
+	var chin := 1.0      # as many times as far from the middle as the skull would end there
+	for p in face:
+		chin = maxf(chin, ((p - (lo + hi) * 0.5) / ((hi - lo) * 0.5)).length())
+	return {skull = [(lo + hi) * 0.5 - joints.Head, (hi - lo) * 0.5], chin = chin, thigh = r, trunk = rows, trunk_from = y0 - joints.Hips.y, trunk_to = y1 - joints.Hips.y, trunk_z = mid - joints.Hips.z}
+
+
+## The bone that moves a point most.
+func _mostly(point: int) -> int:
+	var best := 0
+	for k in 8:
+		if data.bone_weights[point * 8 + k] > data.bone_weights[point * 8 + best]:
+			best = k
+	return data.bone_ids[point * 8 + best]
 
 
 ## Area weighted normals over all parts; scan head and body share their points, so the seam stays smooth.

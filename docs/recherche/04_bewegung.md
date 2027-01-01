@@ -367,6 +367,7 @@ Am Körpernetz nachgemessen, was ineinandersteckt:
 |---|---|
 | Sturz nach hinten | Kopf und Gesäß lagen 7 cm im Boden, auch in der guten Variante. Der Import hebt Liegende jetzt an (`on_the_floor`), übrig sind am Ende 0 bis 3 cm wie bei unseren Aufnahmen |
 | Hand am Kopf | Handgelenk und Unterarm steckten bis 5,6 cm im Kopf, weil das Programm nur Finger und Handrücken prüfte. Behoben in `motion.gd`; auch `wait3_m` springt nicht mehr mit der Hand durch den Kopf |
+| Finger im Kinn | Fingerspitzen steckten bis 4 cm in Wange und Kinn, weil der Kopf für das Programm nur aus dem Schädel bestand. Jetzt gehört das Kinn dazu, gemessen an der jeweiligen Person. Ändert 22 bis 28 der 350 Bewegungen, je nach Person, alle mit der Hand am Kopf. `test_hands_at_face` prüft das |
 | Treffer Schulter 3 | Der rechte Unterarm geht 7 cm durch den Bauch. Nicht behoben, Variante 1 ist gut |
 | Aufstehen | Knie, Ellbogen und Hände sanken schon bei Kimodo bis 17 cm ein. `out_of_the_floor` hebt sie heraus, übrig sind 0 bis 4 cm |
 | Kleidung | In tiefer Hocke sticht die Hose hinten durch die Jacke, auch bei `crouch_idle` und `crouch_walk`, bis 3 cm. Behoben am 1. Januar 2027: Was von der Hose unter dem Oberteil liegt, folgt denselben Knochen wie das Oberteil. Nachgemessen an vier Personen mit je zehn Bewegungen: nichts sticht mehr durch |
