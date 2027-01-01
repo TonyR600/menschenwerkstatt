@@ -3,7 +3,7 @@
 ## Zweck
 
 Menschen gestalten, bewegen und an Spiele weitergeben. Alles, was herauskommt, darf in verkauften Spielen benutzt werden.
-Grundlage sind die vier Berichte in [recherche/](recherche/).
+Grundlage sind die fünf Berichte in [recherche/](recherche/).
 
 ## Technik und Gründe
 
@@ -12,7 +12,8 @@ Grundlage sind die vier Berichte in [recherche/](recherche/).
 | Programm in Godot 4.8, GDScript | Beide Zielspiele laufen damit. Was man sieht, sieht im Spiel ähnlich aus. Kein eigener Bildaufbau nötig. |
 | Kopf aus ICT-FaceKit Light (MIT) | Einziges geprüftes Kopfmodell aus echten Messungen, das Weitergabe und Verkauf erlaubt, mit 100 Formrichtungen und 53 Ausdrücken. |
 | Körper aus MakeHuman-Daten (CC0) | Breite Auswahl an Alter, Statur und Maßen. Der AGPL-Programmcode ist nicht benutzt. |
-| Bewegungen von Quaternius (CC0) und ACCAD (CC BY 3.0) | Frei für Spiele. ACCAD verlangt eine Nennung. |
+| Bewegungen aus Aufnahmen echter Menschen (Rocketbox, Schreiber und Moissenet, ACCAD, CMU, BEAT, O3DE), dazu Quaternius | Alle frei für Spiele, die meisten verlangen eine Nennung ([SOURCES.md](../SOURCES.md)). |
+| Kimodo nur für Lücken | Erzeugt Bewegungen aus Sätzen: verletzt, betrunken, Stürze. Dafür gibt es keine freien Aufnahmen. Es kennt keine Finger, darum nie zum Reden. |
 | Eigene Dateien `.mwd` statt fremder Formate | Ein Kopf mit Verzeichnis, gepackte Blöcke, lädt in Sekunden. |
 | Blender nur als Helfer für FBX | FBX ist nicht offen beschrieben. Ohne Blender geht alles andere. |
 

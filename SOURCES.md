@@ -7,7 +7,7 @@ Datendateien oder ausgegebene Figuren weitergegeben werden, also auch in einem S
 aber nicht für sich allein verkauft werden. Keine Rechtsberatung.
 
 Code in this repository: MIT, see [LICENSE](LICENSE). No code of other projects is included.
-Checked on 28 December 2026. This is not legal advice.
+Checked on 28 December 2026, Kimodo on 1 January 2027. This is not legal advice.
 
 ## What is built in
 
@@ -19,12 +19,12 @@ Checked on 28 December 2026. This is not legal advice.
 | Shoes and boots | MakeHuman system assets `shoes01`, `shoes02` | CC0 1.0 | fitted, maps recomputed | `cloth.mwd`, `cloth_shoes*.png`, `cloth_boots*.png` |
 | 109 motions: talking, listening, standing, sitting, turning, everyday things | [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), folder Assets/Animations | MIT, text in [licences/Rocketbox-MIT.txt](licences/Rocketbox-MIT.txt) | other skeleton, feet locked, some slowed, cut or joined | `app/data/motion.mwd` |
 | 56 walks of 14 people in four speeds | [Schreiber and Moissenet 2019](https://doi.org/10.1038/s41597-019-0124-4), a multimodal dataset of human gait at different walking speeds, [data](https://doi.org/10.6084/m9.figshare.7734767) | **CC BY 4.0** | joints computed from markers, arms eased, loops cut | `app/data/motion.mwd` |
-| 21 motions, mostly running (two with a hand from Rocketbox) | [CMU Graphics Lab Motion Capture Database](http://mocap.cs.cmu.edu), created with funding from NSF EIA-0196217 | free to use and pass on; the data must not be sold by themselves, not even converted | other skeleton, feet mended and locked, arms of runners swing more | `app/data/motion.mwd` |
+| 33 motions, mostly running (two with a hand from Rocketbox) | [CMU Graphics Lab Motion Capture Database](http://mocap.cs.cmu.edu), created with funding from NSF EIA-0196217 | free to use and pass on; the data must not be sold by themselves, not even converted | other skeleton, feet mended and locked, arms of runners swing more | `app/data/motion.mwd` |
 | 27 talks | [BEAT](https://github.com/PantoMatrix/BEAT), Liu et al., ECCV 2022 | Apache-2.0 (since 18 November 2026), text in [licences/BEAT-Apache-2.0.txt](licences/BEAT-Apache-2.0.txt) | other skeleton, 30 frames per second, wrists and trunk corrected; no voices, no text | `app/data/motion.mwd` |
 | 11 motions: first and last steps, turns | [Open 3D Engine](https://github.com/o3de/o3de/tree/development/Gems/MotionMatching), Motion Matching gem | Apache-2.0 or MIT, text in [licences/O3DE-Apache-2.0.txt](licences/O3DE-Apache-2.0.txt) | other skeleton, single moves cut out, feet locked | `app/data/motion.mwd` |
 | 49 motions | [Quaternius](https://quaternius.com), Universal Animation Library 1 and 2, Standard | CC0 1.0 | other skeleton, feet locked, loops cut | `app/data/motion.mwd` |
 | 37 motions | [ACCAD Open Motion Project](https://accad.osu.edu/research/motion-lab/mocap-system-and-data), The Ohio State University | **CC BY 3.0** | other skeleton, feet locked, loops cut | `app/data/motion.mwd` |
-| 15 motions: hurt, tired, sneaking, drunk, backing away, hit, falling, taking cover | made by us from sentences with [NVIDIA Kimodo](https://github.com/nv-tlabs/kimodo), model Kimodo-SOMA-RP-v1.2. They are not recordings of people | code Apache-2.0, model NVIDIA Open Model License, which claims nothing on what comes out; neither is included here | other skeleton, feet locked, loops cut | `app/data/motion.mwd` |
+| 15 motions: hurt, tired, sneaking, drunk, backing away, hit, falling, taking cover | made by us from sentences with [NVIDIA Kimodo](https://github.com/nv-tlabs/kimodo), model Kimodo-SOMA-RP-v1.2. They are not recordings of people | code Apache-2.0, model NVIDIA Open Model License: "NVIDIA claims no ownership rights in outputs". Neither is included here | other skeleton, feet locked, loops cut | `app/data/motion.mwd` |
 | Finding faces and 478 points in pictures | [MediaPipe Face Landmarker](https://github.com/google-ai-edge/mediapipe) (BlazeFace short range, Face Mesh V2), Google | Apache 2.0, text in [licences/MediaPipe-Apache-2.0.txt](licences/MediaPipe-Apache-2.0.txt) | other file format, run by our own code | `app/data/face_net.mwd` |
 | Hair, brows, lashes, beards, all other clothes, pores and wrinkles, eye maps, shaders, corrective joints | made by the programs in [pipeline/](pipeline/README.md) | MIT like the code | | `hair.mwd`, `cloth.mwd`, `tex/` |
 

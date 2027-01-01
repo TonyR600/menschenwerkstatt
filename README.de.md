@@ -10,12 +10,13 @@
 - **Menschen:** Alter, Geschlecht, Statur, Proportionen, Gesicht, Haut, Augen, Haare, Bart, Kleidung. Mit Reglern oder per Zufall, einzeln oder als Gruppe, in der keiner dem anderen gleicht.
 - **Köpfe aus Bildern:** Aus einem oder mehreren fotoähnlichen Bildern eines Gesichts, zum Beispiel erfundenen aus ChatGPT, werden Form, Haut und Frisur des Kopfes. [So geht es](docs/koepfe_aus_bildern.md). Nur die Köpfe, für ein Spiel mit eigenen Körpern: [Dateiaufbau](docs/kopf_ausgeben.md)
 - **Mimik:** 55 Gesichtsformen, 17 Stimmungen, Lippenbewegung aus deutschem und englischem Text, Blinzeln, Blicke, Atmung.
-- **Bewegung:** 322 Clips, die meisten von echten Menschen aufgenommen, auch Reden mit allen Fingern. Jede Person geht, steht, wartet, sitzt und redet auf ihre eigene Art, vom Schlendern bis zum Laufen; Gesten fallen auf betonte Wörter. Dazu Ebenen für einzelne Körperteile, eigene Gelenkstellungen, Hände und Griffe. Füße bleiben stehen, wo sie auftreten.
+- **Bewegung:** 337 Clips, die meisten von echten Menschen aufgenommen, auch Reden mit allen Fingern. Humpeln, Betrunkene, Erschöpfte, Treffer, Stürze und In-Deckung-Gehen sind aus Sätzen entstanden, mit [NVIDIA Kimodo](https://github.com/nv-tlabs/kimodo). Jede Person geht, steht, wartet, sitzt und redet auf ihre eigene Art, vom Schlendern bis zum Laufen; Gesten fallen auf betonte Wörter. Dazu Ebenen für einzelne Körperteile, eigene Gelenkstellungen, Hände und Griffe. Füße bleiben stehen, wo sie auftreten.
 - **Ausgabe:** GLB, FBX, BVH und Godot-`.res`, mit bis zu vier Detailstufen, fertigen Bildern und Bewegungen.
 - **Stapelbetrieb** für alles, ohne störendes Fenster.
 
 ![Sechs Personen von Kopf bis Fuß](docs/bilder/koerper.jpg)
 ![Gehen](docs/bilder/gehen.jpg)
+![Humpeln, erschöpft, betrunken, getroffen, nach hinten stürzen, in Deckung](docs/bilder/kimodo.jpg)
 ![Mimik](docs/bilder/mimik.jpg)
 ![Das Fenster](docs/bilder/fenster_kleidung.jpg)
 
@@ -26,18 +27,30 @@ Noten einer unabhängigen KI, die das Ziel nicht kannte; 10 sind die besten aktu
 - **Gesamtbild: 5,0 bis 5,3** in acht Runden. Das reicht für Menschen im Hintergrund und in mittlerer Entfernung, nicht für lange Nahaufnahmen. Am besten ist die Haut, am schwächsten sind Haare und Hände.
 - **Bewegung allein: 7,5 bis 8,1** in den letzten Runden, seit sie auf Aufnahmen echter Menschen beruht. Am besten sind Gehen und Laufen, am schwächsten Gesten beim Reden und das Drehen auf der Stelle. Die Prüfer sahen Bildfolgen, keinen laufenden Film.
 
+Die 15 Bewegungen von Kimodo sind neuer als diese Noten. Sie sind von Hand aus 114 Varianten ausgewählt, in der ersten Runde ohne zu wissen, welcher Film von Kimodo kam und welcher eine ältere Bewegung von uns war.
+
 Alle Noten und Gründe: [docs/noten.md](docs/noten.md).
+
+**Bekannte Schwächen**
+
+- In tiefer Hocke sticht die Hose hinten durch die Jacke.
+- Kleidung und Haare folgen dem Skelett, sie schwingen nicht.
+- Ein guter Sturz nach vorn fehlt noch, und auf dem Bauch liegen ist nicht gelöst.
+- Geprüft ist nur Windows 11. Linux und macOS sollten gehen, soweit Godot dort läuft, ausprobiert hat es niemand.
 
 ## Starten
 
 Nötig sind [Godot 4.8](https://godotengine.org/download) (Standardversion) und eine Grafikkarte mit Vulkan. Geprüft nur unter Windows 11.
 
 ```
+git clone https://github.com/TonyR600/menschenwerkstatt.git
+cd menschenwerkstatt
 godot --headless --path app --import     einmal, dauert etwa eine Minute
 godot --path app
 ```
 
-Die Sprache lässt sich oben rechts umschalten. Personen und Bewegungen werden als kleine JSON-Dateien gespeichert.
+**Erste Schritte:** So oft auf **Neuer Mensch** drücken, bis jemand gefällt, nach Wunsch ändern, auf der Seite **Bewegung** etwas aussuchen und beides auf der Seite **Export** ausgeben.
+Die Sprache lässt sich oben rechts umschalten. Personen und Bewegungen werden als kleine JSON-Dateien gespeichert, Köpfe aus Bildern brauchen etwa ein halbes Megabyte.
 
 ## Stapelbetrieb
 
@@ -66,21 +79,39 @@ Ausprobieren: `cd examples`, dann `..\menschen.cmd run jobs.json` (Windows) oder
 
 Eine Person hat etwa 100.000, 45.000, 18.000 und 8.000 Dreiecke und braucht 25 bis 42 MB, mit kleinen Bildern und ohne Mimik 12 MB.
 
-
 ![Ausgabe in einem eigenen Godot-Projekt, drei Detailstufen](docs/bilder/export_godot.jpg)
+
+## Eigene Bewegungen
+
+- **Zusammenstellen:** Clips hintereinander auf der Zeitleiste, Ebenen für Körperteile, eigene Gelenkstellungen, Sprache. Gespeichert als `*.motion.json`, siehe [Beispiel](examples/greeting.motion.json).
+- **Aus einem Satz:** Mit einer NVIDIA-Karte erzeugt Kimodo neue, der Import gehört zu diesem Projekt. [So geht es](pipeline/README.md#motions-from-a-sentence) (englisch)
 
 ## Prüfungen
 
 ```
-godot --headless --path app -s tests/run.gd
+godot --headless --path app -s tests/run.gd                  alle, dauert einige Minuten
+godot --headless --path app -s tests/run.gd -- clips export  nur Prüfungen mit diesen Wörtern im Namen
 ```
+
+## Was liegt wo
+
+| Ordner | Inhalt |
+|---|---|
+| `app` | das Programm, ein Godot-Projekt: `core` ohne Fenster, `ui`, `cli` für den Stapelbetrieb, `data`, `tests` |
+| `app/addons/menschen` | Shader und Bilder, dazu `game_rig.gd` für Spiele |
+| `examples` | Personen, eine Bewegung und eine Auftragsdatei zum Ausprobieren |
+| `pipeline` | Bau der Grunddaten in Python. Zum Benutzen nicht nötig |
+| `tools` | Bilder und Kontrollen für Entwickler |
+| `docs` | [Entwurf, Anleitungen, Recherche](docs/README.md) |
 
 ## Lizenzen
 
-Der Programmcode steht unter der [MIT-Lizenz](LICENSE). Die Daten stammen von ICT-FaceKit (MIT), MakeHuman (CC0), Quaternius (CC0), ACCAD (CC BY 3.0), Microsoft Rocketbox (MIT), BEAT und O3DE (Apache 2.0), Schreiber und Moissenet (CC BY 4.0), CMU und MediaPipe (Apache 2.0).
+Der Programmcode steht unter der [MIT-Lizenz](LICENSE). Die Daten stammen von ICT-FaceKit (MIT), MakeHuman (CC0), Quaternius (CC0), ACCAD (CC BY 3.0), Microsoft Rocketbox (MIT), BEAT und O3DE (Apache 2.0), Schreiber und Moissenet (CC BY 4.0), CMU und MediaPipe (Apache 2.0). Einige Bewegungen sind mit NVIDIA Kimodo erzeugt; das Modell selbst ist nicht enthalten.
 **Wer Ausgaben benutzt, nennt, was in [SOURCES.md](SOURCES.md) steht:** den MIT-Hinweis des Kopfmodells und bei Bewegungen einen fertigen Absatz zum Einfügen.
 Eingebaut sind keine echten Personen. Für Köpfe aus Bildern bitte nur erfundene Personen, dich selbst oder Menschen, die zugestimmt haben.
 
 ## Mehr
 
-[Entwurf](docs/entwurf.md), [Recherche mit Quellen](docs/recherche), [Liste der Bewegungen](docs/bewegungen.md), [Bau der Daten](pipeline/README.md) (englisch).
+[Was sich geändert hat](CHANGELOG.md) (englisch), [alle Dokumente](docs/README.md), [Liste der Bewegungen](docs/bewegungen.md), [Bau der Daten](pipeline/README.md) (englisch).
+
+Fehler gefunden oder etwas vermisst? Gern als [Issue](https://github.com/TonyR600/menschenwerkstatt/issues), auf Deutsch oder Englisch. Am meisten hilft die JSON-Datei der Person und der Bewegung.
