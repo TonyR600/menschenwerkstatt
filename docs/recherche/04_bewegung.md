@@ -282,6 +282,17 @@ Beispielen, die NVIDIA mitliefert. Was dabei auffiel (selbst gemessen):
 | Tempo | laut NVIDIA 2 bis 5 s je Bewegung auf einer RTX 3090 |
 | Ausgabe | Neben BVH immer auch NPZ mit fertigen Drehungen. Der Import nimmt am liebsten NPZ |
 
+**Nachtrag vom 1. Januar 2027:** Kimodo läuft auf einer RTX 5080 mit dem Textteil auf dem Prozessor. Zehn Bewegungen mit je vier
+Varianten sind erzeugt, eingebaut ist noch keine.
+
+| Punkt | Befund |
+|---|---|
+| Tempo | rund 20 s je Bewegung mit vier Varianten, Laden eingerechnet |
+| Füße | rutschen roh mit 0,6 bis 5,6 cm/s |
+| Brauchbar für den Blindvergleich | verletzt, erschöpft, schleichen, betrunken, zurückweichen, Treffer, Sturz nach hinten, in Deckung gehen |
+| Sturz nach vorn | unbrauchbar, auch mit drei weiteren Sätzen zu je acht Varianten. Schon roh stecken die Liegenden meist 8 bis 18 cm im Boden |
+| Offen im Import | Wer auf dem Bauch liegt, sinkt beim Umrechnen noch tiefer ein, und in `human_joints` springt dabei oft die Brust |
+
 ### 3.5 Lebendigkeit
 
 - Kleine Schwankung nach Abschnitt 1.7, langsam und gleitend statt zufällig je Bild.
