@@ -283,7 +283,7 @@ Beispielen, die NVIDIA mitliefert. Was dabei auffiel (selbst gemessen):
 | Ausgabe | Neben BVH immer auch NPZ mit fertigen Drehungen. Der Import nimmt am liebsten NPZ |
 
 **Nachtrag vom 1. Januar 2027:** Kimodo läuft auf einer RTX 5080 mit dem Textteil auf dem Prozessor. Zehn Bewegungen mit je vier
-Varianten sind erzeugt, später 50 weitere für „erschöpft“ und „in Deckung“ und 216 für die dritte Runde. Eingebaut sind 19 Clips.
+Varianten sind erzeugt, später 50 weitere für „erschöpft“ und „in Deckung“ und 216 für die dritte Runde. Eingebaut sind 20 Clips.
 
 | Punkt | Befund |
 |---|---|
@@ -348,6 +348,15 @@ Vierte Runde, 23 Filme, fast alles Aufnahmen echter Menschen für die Lücken, a
 | angeschlagen rennen | Rocketbox `m_run_injured`, `f_run_injured` | | |
 | angeschlagen gehen | Rocketbox `f_walk_injured`, `m_walk_bruised` | | Rocketbox `f_walk_bruised` |
 | schnell laufen | Rocketbox `m_run_fast_01`, 6,3 m/s | | |
+
+Fünfte Runde, sechs Filme: die sechs „geht“ der vierten, nachdem Kleidung, Hände und Haltung verbessert waren.
+
+| Bewegung | gut (eingebaut) | geht | nein |
+|---|---|---|---|
+| Treffer ins Bein | `hitleg_b` 2 von Kimodo | | |
+| frieren, im Stehen | | CMU 79_68 | CMU 80_41 |
+| stolz gehen | | 100STYLE Proud, zweite Schleife; Rocketbox `f_walk_self-assured` | |
+| ausweichen | | CMU 77_09, zweiter Teil | |
 
 Zusammensacken von Getroffenen gibt es nirgends frei als Aufnahme (gesucht in CMU, ACCAD und Rocketbox). Kimodo kann es gut, auch aus
 dem Laufen, wenn der Satz nur sagt, was geschieht: „A sprinting person suddenly loses strength, their leg gives way …“.

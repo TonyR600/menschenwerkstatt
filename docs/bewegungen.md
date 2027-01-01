@@ -1,6 +1,6 @@
 # Bewegungen
 
-Diese Liste schreibt `pipeline/s15_library.py pack` aus `app/data/motion.mwd`: 349 Clips, zusammen 76 Minuten.
+Diese Liste schreibt `pipeline/s15_library.py pack` aus `app/data/motion.mwd`: 350 Clips, zusammen 76 Minuten.
 Was bei welcher Quelle zu nennen ist, steht in [SOURCES.md](../SOURCES.md).
 
 `@walk`, `@talk`, `@stand`, `@wait` und `@sit` sind keine Clips, sondern eine Wahl: Der Mensch geht, redet, steht, wartet oder sitzt auf die eigene Art.
@@ -16,7 +16,7 @@ Bei `@wait` schaut jemand auf die Uhr, hält Ausschau, stützt die Hände auf di
 | ACCAD | CC-BY-3.0 | 37 |
 | CMU | CMU | 34 |
 | BEAT | Apache-2.0 | 27 |
-| Kimodo | free (made with Kimodo) | 19 |
+| Kimodo | free (made with Kimodo) | 20 |
 | O3DE | Apache-2.0 or MIT | 11 |
 | Rocketbox | MIT, Apache-2.0 | 2 |
 | CMU | CMU, MIT | 2 |
@@ -403,6 +403,7 @@ Bei `@wait` schaut jemand auf die Uhr, hält Ausschau, stützt die Hände auf di
 | `fall_dead` | 2,4 s |  | Quaternius UAL1 Death01 | CC0-1.0 |
 | `hit_chest` | 0,4 s |  | Quaternius UAL1 Hit_Chest | CC0-1.0 |
 | `hit_head` | 0,5 s |  | Quaternius UAL1 Hit_Head | CC0-1.0 |
+| `hit_leg` | 4,5 s |  | Kimodo hitleg_b 2 | free (made with Kimodo) |
 | `hit_shoulder` | 3,0 s |  | Kimodo hit_shoulder 1 | free (made with Kimodo) |
 | `hit_stagger` | 4,0 s |  | Kimodo hit_stagger 3 | free (made with Kimodo) |
 | `knocked_back` | 0,9 s |  | Quaternius UAL2 Hit_Knockback | CC0-1.0 |

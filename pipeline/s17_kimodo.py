@@ -42,6 +42,7 @@ ASK = {
     "angry_stomp": ("An angry person walks forward with fast heavy steps and clenched fists.", 10, "walk", "walk", 8, 631),
     "scared_look": ("A frightened person walks forward hesitantly and looks around nervously.", 10, "walk", "walk", 8, 641),
     "kneelup": ("A person kneeling on one knee stands up, one hand pushing on their thigh, and stands still.", 3, "up", "ground", 8, 903),
+    "hitleg_b": ("A standing person's right leg gives way, they sink onto one knee, get back up and stand.", 5, "up", "fall", 8, 712),
 }
 # What goes into the program: name: (name in ASK, number of the sample, from, to: seconds, if not all of it). Chosen by eye, without knowing which film came from
 # where (docs/recherche/04_bewegung.md).
@@ -49,7 +50,8 @@ KEEP = {"walk_hurt": ("walk_hurt", 1), "walk_hurt2": ("walk_hurt", 3), "walk_tir
         "walk_sneak": ("walk_sneak", 0), "walk_drunk": ("walk_drunk", 0), "walk_drunk2": ("walk_drunk", 2), "back_off": ("back_off", 0), "back_off2": ("back_off", 2),
         "hit_stagger": ("hit_stagger", 3), "hit_shoulder": ("hit_shoulder", 1), "fall_back": ("fall_back", 2), "fall_back2": ("fall_back", 3),
         "take_cover": ("take_cover", 1), "take_cover2": ("cover_quick", 2),
-        "walk_angry": ("angry_stomp", 1), "walk_scared": ("scared_look", 7), "dodge_back": ("dodge_back", 2, 0.2, 2.1), "kneel_up": ("kneelup", 3, 0.3, 2.9)}
+        "walk_angry": ("angry_stomp", 1), "walk_scared": ("scared_look", 7), "dodge_back": ("dodge_back", 2, 0.2, 2.1), "kneel_up": ("kneelup", 3, 0.3, 2.9),
+        "hit_leg": ("hitleg_b", 2, 0, 4.5)}
 
 # ---- the skeleton of Kimodo (SOMA): 77 joints in files, 30 in the examples of its makers
 TRUNK = ["Hips", "Spine1", "Spine2", "Chest", "Neck1", "Neck2", "Head"]

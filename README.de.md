@@ -12,7 +12,7 @@ Die Köpfe auf allen Bildern hier hat das Programm aus Porträts erfundener Mens
 - **Menschen:** Alter, Geschlecht, Statur, Proportionen, Gesicht, Haut, Augen, Haare, Bart, Kleidung. Mit Reglern oder per Zufall, einzeln oder als Gruppe, in der keiner dem anderen gleicht.
 - **Köpfe aus Bildern:** Aus einem oder mehreren fotoähnlichen Bildern eines Gesichts, zum Beispiel erfundenen aus ChatGPT, werden Form, Haut und Frisur des Kopfes. [So geht es](docs/koepfe_aus_bildern.md). Nur die Köpfe, für ein Spiel mit eigenen Körpern: [Dateiaufbau](docs/kopf_ausgeben.md)
 - **Mimik:** 55 Gesichtsformen, 17 Stimmungen, Lippenbewegung aus deutschem und englischem Text, Blinzeln, Blicke, Atmung.
-- **Bewegung:** 349 Clips, die meisten von echten Menschen aufgenommen, auch Reden mit allen Fingern. Betrunkene, Erschöpfte, Wütende, Ängstliche, Treffer, Stürze, In-Deckung-Gehen und zwei der drei Humpelnden sind aus Sätzen entstanden, mit [NVIDIA Kimodo](https://github.com/nv-tlabs/kimodo). Jede Person geht, steht, wartet, sitzt und redet auf ihre eigene Art, vom Schlendern bis zum Laufen; Gesten fallen auf betonte Wörter. Dazu Ebenen für einzelne Körperteile, eigene Gelenkstellungen, Hände und Griffe. Füße bleiben stehen, wo sie auftreten.
+- **Bewegung:** 350 Clips, die meisten von echten Menschen aufgenommen, auch Reden mit allen Fingern. Betrunkene, Erschöpfte, Wütende, Ängstliche, Treffer, Stürze, In-Deckung-Gehen und zwei der drei Humpelnden sind aus Sätzen entstanden, mit [NVIDIA Kimodo](https://github.com/nv-tlabs/kimodo). Jede Person geht, steht, wartet, sitzt und redet auf ihre eigene Art, vom Schlendern bis zum Laufen; Gesten fallen auf betonte Wörter. Dazu Ebenen für einzelne Körperteile, eigene Gelenkstellungen, Hände und Griffe. Füße bleiben stehen, wo sie auftreten.
 - **Ausgabe:** GLB, FBX, BVH und Godot-`.res`, mit bis zu vier Detailstufen, fertigen Bildern und Bewegungen.
 - **Stapelbetrieb** für alles, ohne störendes Fenster.
 
@@ -34,7 +34,7 @@ Noten einer unabhängigen KI, die das Ziel nicht kannte; 10 sind die besten aktu
 - **Gesamtbild: 5,0 bis 5,3** in acht Runden. Das reicht für Menschen im Hintergrund und in mittlerer Entfernung, nicht für lange Nahaufnahmen. Am besten ist die Haut, am schwächsten sind Haare und Hände.
 - **Bewegung allein: 7,5 bis 8,1** in den letzten Runden, seit sie auf Aufnahmen echter Menschen beruht. Am besten sind Gehen und Laufen, am schwächsten Gesten beim Reden und das Drehen auf der Stelle. Die Prüfer sahen Bildfolgen, keinen laufenden Film.
 
-Die 19 Bewegungen von Kimodo und 8 zugleich ergänzte Aufnahmen sind neuer als diese Noten. Die von Kimodo hat ein Mensch nach Augenschein aus über 300 Varianten ausgewählt, in der ersten Runde ohne zu wissen, welcher Film von Kimodo kam und welcher eine ältere Bewegung von uns war.
+Die 20 Bewegungen von Kimodo und 8 zugleich ergänzte Aufnahmen sind neuer als diese Noten. Die von Kimodo hat ein Mensch nach Augenschein aus über 300 Varianten ausgewählt, in der ersten Runde ohne zu wissen, welcher Film von Kimodo kam und welcher eine ältere Bewegung von uns war.
 
 Alle Noten und Gründe: [docs/noten.md](docs/noten.md).
 
