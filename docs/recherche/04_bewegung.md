@@ -308,6 +308,15 @@ sieht komisch aus. Zahlen sind die Nummern der Varianten, schräg steht, was wir
 | Sturz nach hinten | 2 | 3 | *`fall_dead`* |
 | in Deckung gehen | | 0, 2 | |
 
+Danach am Körpernetz nachgemessen, was ineinandersteckt:
+
+| Punkt | Befund |
+|---|---|
+| Sturz nach hinten | Kopf und Gesäß lagen 7 cm im Boden, auch in der guten Variante. Der Import hebt Liegende jetzt an (`on_the_floor`), übrig sind am Ende 0 bis 3 cm wie bei unseren Aufnahmen |
+| Hand am Kopf | Handgelenk und Unterarm steckten bis 5,6 cm im Kopf, weil das Programm nur Finger und Handrücken prüfte. Behoben in `motion.gd`; auch `wait3_m` springt nicht mehr mit der Hand durch den Kopf |
+| Treffer Schulter 3 | Der rechte Unterarm geht 7 cm durch den Bauch. Nicht behoben, Variante 1 ist gut |
+| Kleidung | In tiefer Hocke sticht die Hose hinten durch die Jacke, auch bei `crouch_idle` und `crouch_walk`. Offen |
+
 ### 3.5 Lebendigkeit
 
 - Kleine Schwankung nach Abschnitt 1.7, langsam und gleitend statt zufällig je Bild.

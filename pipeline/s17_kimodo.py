@@ -13,8 +13,8 @@ import struct
 import sys
 import s09_motion as M
 import s14_people as P
-from s09_motion import Bvh, E_
-from s12_walk import unit
+from s09_motion import IX, Bvh, E_, qinv, qmul, qrot
+from s12_walk import quat, unit
 import s13_cmu as S13
 
 HOME = os.path.join(RAW, "kimodo")
@@ -88,6 +88,36 @@ def convert(path):
     return P.hands_at_rest(r), pos, fps
 
 
+# The back of the body as seen from its joints, metres (up and to the front): five built people, about their average. The seat
+# is 3 cm flatter than this, but the program puts the hips of somebody who lies that much lower than they are in here.
+BACK = {"Hips": (0, 0, -0.07), "Chest": (0, 0, -0.08), "UpperChest": (0, 0.05, -0.085), "Head": (0, 0.06, -0.10)}
+
+
+def on_the_floor(c, deep=0.02):
+    """Our people are thicker than the skeleton of Kimodo, so who lies on the back would lie in the floor. Hips go up until the
+    trunk lies on it (deep: that much is flesh and gives way), then the neck bends until the head does. Feet stay."""
+    r, pos, fps = c["r"].copy(), c["pos"].copy(), c["fps"]
+    n = len(r)
+
+    def low(b):
+        G, X = M.fk(r, pos)
+        g = qmul(G[:, IX[b]], np.broadcast_to(qinv(M.GREST[IX[b]]), (n, 4)))
+        return (X[:, IX[b]] + qrot(g, np.broadcast_to(E_(*BACK[b]), (n, 3))))[:, 1]
+
+    def eased(x):      # never less than x, without corners
+        k = max(int(0.12 * fps), 1)
+        x = np.pad(np.maximum(x, 0), 2 * k, mode="edge")
+        x = np.array([x[max(i - k, 0):i + k + 1].max() for i in range(len(x))])
+        w = np.hanning(2 * k + 3)[1:-1]
+        return np.convolve(x, w / w.sum(), "same")[2 * k:-2 * k]
+    pos[:, 1] += eased(-deep - np.min([low(b) for b in ("Hips", "Chest", "UpperChest")], 0))
+    for _ in range(2):
+        a = eased(-deep - low("Head")) / 0.19      # from the neck to the back of the head
+        for b in ("Neck", "Head"):
+            r[:, IX[b]] = qmul(r[:, IX[b]], quat(np.stack([a / 2, 0 * a, 0 * a], 1)))
+    return dict(c, r=P.legs_to(r, pos, c["ank"]), pos=pos)
+
+
 def strides(r, pos, count=4):
     """The best few strides for a loop: from one landing of the left foot to a later one that looks the same. -> frames"""
     con, _ = S13.contacts(r, pos)
@@ -120,7 +150,7 @@ def take(path, kind="shot", tag="other", src=""):
         r, pos = M.straighten(r, pos, "look")
         pos, ank, con = M.feet(r, pos - E_(0, 0.011, 0), ground=False)      # its people stand that much above it on our legs
         c = dict(r=r, pos=pos, ank=ank, con=con, vel=np.zeros(3), loop=False, fps=fps, src=src, lic=LIC, tag=tag)
-        return P.human_joints(c)
+        return on_the_floor(P.human_joints(c))
     else:
         r = S13.flat_feet(r, pos)
         r, pos = M.straighten(r, pos)

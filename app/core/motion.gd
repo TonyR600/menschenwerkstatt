@@ -832,10 +832,53 @@ static func to_head(s: Dictionary, m: Dictionary) -> void:
 			var d: float = (u.length() - 1.0) * (p - mid).length() / maxf(u.length(), 0.01) - 0.013
 			if d < least:
 				least = d
-				way = (q * (u / (m.skull[1] as Vector3))).normalized()
+				way = q * _round_the_head(u / (m.skull[1] as Vector3), u.length(), side)
 		var move := -least if least < 0.0 else -least * (1.0 - smoothstep(0.015, 0.085, least))
 		if absf(move) > 0.0005:
 			reach(s, m, side, Transform3D(Basis(s.g[hand]), x[hand] + way * move), 1.0, true, false)
+		_past_the_head(s, m, side)
+
+
+## Which way leads out of the head: the nearest. Deep inside it goes over the top on the arm's own side, or a hand on its way
+## from behind to the front would jump through the middle from one picture to the next. u: 0 in the middle, 1 at the skin.
+static func _round_the_head(n: Vector3, u: float, side: int) -> Vector3:
+	return (n.normalized() * u + Vector3(0.5 if side == 0 else -0.5, 1.0, 0.0) * 1.5 * smoothstep(0.75, 0.15, u)).normalized()
+
+
+## Wrist and forearm stay outside of the head as well, for example in somebody who ducks and holds the arms over it.
+static func _past_the_head(s: Dictionary, m: Dictionary, side: int) -> void:
+	var l: Array = m.arms[side]
+	var hand: int = l[2]
+	var h: int = _index.Head
+	var q: Quaternion = (s.g[h] as Quaternion) * Quaternion(Rig.profile().Head.global).inverse()
+	var half: Vector3 = m.skull[1]
+	for turn in 4:
+		var x: PackedVector3Array = s.x
+		var mid := x[h] + q * (m.skull[0] as Vector3)
+		var name: String = "Left" if side == 0 else "Right"
+		var knuckle: Vector3 = x[_index[name + "MiddleProximal"]]
+		var most := Vector3.ZERO      # the deepest place has the most to say, flowing from one to the other
+		var all := 1e-12
+		var places := [[x[hand].lerp(knuckle, 0.5), 0.026, 1.0], [x[hand], 0.030, 1.0]]
+		for b: String in ["ThumbProximal", "ThumbDistal", "IndexProximal", "MiddleProximal", "LittleProximal", "LittleDistal"]:
+			places.append([x[_index[name + b]], 0.004, 1.0])
+		for k: Array in [[0.85, 0.033], [0.7, 0.038], [0.5, 0.042]]:
+			places.append([x[l[1]].lerp(x[hand], k[0]), k[1], k[0]])
+		for k: Array in places:
+			var e := half + Vector3.ONE * (float(k[1]) + SOFT)
+			var v := q.inverse() * ((k[0] as Vector3) - mid)
+			var u := (v / e).length()
+			if u >= 1.0:
+				continue
+			var n := _round_the_head(v / (e * e), u, side)
+			var d := _soft(q * n * ((1.0 - u) * v.length() / maxf(u, 0.2))) / float(k[2])      # the wrist goes further than the middle of the forearm
+			var w := pow(d.length(), 3.0)
+			most += d * w
+			all += w
+		most /= all
+		if most.length() < 0.0005:
+			return
+		reach(s, m, side, Transform3D(Basis(s.g[hand]), x[hand] + most), 1.0, true, false)
 
 
 ## The way out of the body begins softly, so that a hand on its way past the thigh is not knocked aside.
