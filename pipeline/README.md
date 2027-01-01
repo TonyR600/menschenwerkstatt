@@ -55,9 +55,11 @@ Llama 3 8B: ask for access on [its page](https://huggingface.co/meta-llama/Meta-
 
 1. Install Kimodo in an environment of its own and sign in once:
    `pip install git+https://github.com/nv-tlabs/kimodo.git`, then `hf auth login`.
+   On Windows it needs the C++ build tools of Visual Studio. Install `torch` (with CUDA), `setuptools wheel cmake` first, put
+   `Lib/site-packages/cmake/data/bin` of the environment in front of `PATH` and add `--no-build-isolation`.
 2. `python s17_kimodo.py ask` writes `ask.cmd` (Windows) and `ask.sh` to `$MW_CACHE/roh/kimodo`. The sentences stand in `ASK`.
 3. In the environment of Kimodo start `kimodo_textencoder` in one window and `ask.cmd` or `ask.sh` in another. With a small card
-   set `TEXT_ENCODER_DEVICE=cpu` before.
+   set `TEXT_ENCODER_DEVICE=cpu` before. Set `GRADIO_SERVER_NAME=127.0.0.1` as well, or the whole network can reach the text model.
 4. `python s17_kimodo.py look` measures every sample, `python s17_kimodo.py try` puts all of them beside our motions in
    `$MW_CACHE/work/motion_kimodo.mwd`. Set `MENSCHEN_MOTION` to this file and start the program to see them.
 5. Write the good ones into `KEEP` and run `python s17_kimodo.py keep`. German names go to `CLIPS` in `app/ui/words.gd`, a line
