@@ -146,6 +146,7 @@ const LEGS := ["trousers", "jeans", "chinos", "shorts"]
 const TOPS := ["tanktop", "tshirt", "longsleeve", "shirt", "sweater", "blouson", "vest", "jacket"]
 const LEG_SLACK := {jacket = 0.38, vest = 0.38, blouson = 0.38, shirt = 0.32, sweater = 0.35, tshirt = 0.3, longsleeve = 0.3}      # tops hang on the pelvis, a lifted leg only pushes them: this share turns half as far
 const HANG := {tanktop = [14, 0.014], longsleeve = [22, 0.0095], tshirt = [30, 0.0065], sweater = [40, 0.0055], jacket = [50, 0.004], shirt = [32, 0.006], blouson = [44, 0.005], vest = [50, 0.004], chinos = [5, 1.0], trousers = [5, 1.0], jeans = [5, 1.0], shorts = [5, 1.0]}
+const COLLARS := ["jacket", "blouson", "shirt"]      ## stand up round the neck, so that nobody looks below
 const AROUND := 44
 const ROWS := 30
 
@@ -350,11 +351,13 @@ static func dress(fig: Node3D) -> Dictionary:
 					f[k] = f[k].lerp(g[k], smoothstep(y + 0.07, y + 0.004, f[k].y))
 				forms[list[i].item] = f
 	_footwear(fig, list)
+	var yoke := PackedByteArray()    # round a collar, where only skin and other tops lie below
+	yoke.resize(n)
 	# from the outside in: what is covered by an outer layer is left out
 	for i in range(list.size() - 1, -1, -1):
 		var e: Dictionary = list[i]
 		var it := item(e.item)
-		var a := _arrays(fig, it, hidden, under, lifts[i], e.get("own_color", false), forms.get(e.item, PackedVector3Array()), belt.get(e.item, -9.0), outer, over)
+		var a := _arrays(fig, it, _both(hidden, yoke) if it.top else hidden, under, lifts[i], e.get("own_color", false), forms.get(e.item, PackedVector3Array()), belt.get(e.item, -9.0), outer, over)
 		parts.append({name = e.item, arrays = a, material = _material(e, fig.recipe)})
 		if it.top and it.hem < 5.0:
 			if it.hem < outer:
@@ -370,13 +373,44 @@ static func dress(fig: Node3D) -> Dictionary:
 			for k in n:
 				if fig.points[k].y > it.hem + 0.03 and fig.points[k].y < to and _is_trunk(k):
 					hidden[k] = 1
+		if it.name in COLLARS:
+			_below_collar(fig, it, yoke)
 		if e.layer >= 1:
 			h = it.cover
 			var from: float = it.hem + 0.012 if it.top and belt.get(e.item, -9.0) < 0.0 and it.hem < 5.0 else -9.0
 			for k in n:
 				if h[k >> 3] & (1 << (k & 7)) and (fig.points[k].y > from or not _is_trunk(k)):
 					under[k] = 1
-	return {parts = parts, hidden = hidden}
+	return {parts = parts, hidden = _both(hidden, yoke)}
+
+
+static func _both(a: PackedByteArray, b: PackedByteArray) -> PackedByteArray:
+	var o := a.duplicate()
+	for k in o.size():
+		if b[k]:
+			o[k] = 1
+	return o
+
+
+## The shoulders and the chest up to the edge of a collar: what is below would come through there when the shoulders go forward, and
+## nobody can see it. Right at the edge it stays, there one looks into the collar.
+static func _below_collar(fig: Node3D, it: Dictionary, out: PackedByteArray) -> void:
+	var c: PackedByteArray = it.cover
+	var low: float = fig.joints.Chest.y
+	var wide: float = fig.joints.LeftUpperArm.x * 0.8
+	var rim := {}
+	var t: PackedInt32Array = fig.point_triangles("body")
+	for i in range(0, t.size(), 3):
+		if fig.points[t[i]].y < low:
+			continue
+		for j in 3:
+			if not (c[t[i + j] >> 3] & (1 << (t[i + j] & 7))):
+				for q in 3:
+					rim[t[i + q]] = true
+				break
+	for k in out.size():
+		if fig.points[k].y > low and absf(fig.points[k].x) < wide and c[k >> 3] & (1 << (k & 7)) and not rim.has(k):
+			out[k] = 1
 
 
 ## Cloth is stiffer than skin: the front of tops is evened out so that nothing below shows through.

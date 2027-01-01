@@ -361,6 +361,7 @@ Am Körpernetz nachgemessen, was ineinandersteckt:
 | Treffer Schulter 3 | Der rechte Unterarm geht 7 cm durch den Bauch. Nicht behoben, Variante 1 ist gut |
 | Aufstehen | Knie, Ellbogen und Hände sanken schon bei Kimodo bis 17 cm ein. `out_of_the_floor` hebt sie heraus, übrig sind 0 bis 4 cm |
 | Kleidung | In tiefer Hocke sticht die Hose hinten durch die Jacke, auch bei `crouch_idle` und `crouch_walk`, bis 3 cm. Behoben am 1. Januar 2027: Was von der Hose unter dem Oberteil liegt, folgt denselben Knochen wie das Oberteil. Nachgemessen an vier Personen mit je zehn Bewegungen: nichts sticht mehr durch |
+| Hemd unter der Jacke | Bei verschränkten Armen kamen neben dem Kragen weiße Flecken vom Hemd durch. Behoben am 1. Januar 2027: Unter einem stehenden Kragen (Jacke, Blouson, Hemd) bleiben Hemd und Haut nur noch direkt am Rand stehen |
 
 ### 3.5 Lebendigkeit
 

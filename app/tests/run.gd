@@ -1126,6 +1126,26 @@ func test_export() -> void:
 	ex.free()
 
 
+## Under a standing collar nothing is left that could come through the jacket. Without a collar the skin stays all around the neckline.
+func test_collar() -> void:
+	for n: String in ["jacket", "sweater"]:
+		var r: RefCounted = Recipe.new()
+		r.outfit = ["tshirt", n, "jeans"]
+		var f: Node3D = Figure.new()
+		f.with_shapes = false
+		root.add_child(f)
+		f.build(r)
+		var it := Cloth.item(n)
+		var hidden: PackedByteArray = Cloth.dress(f).hidden
+		var left := 0      # covered by this top, but there
+		for k in hidden.size():
+			var p: Vector3 = f.points[k]
+			if p.y > f.joints.Chest.y and absf(p.x) < 0.1 and it.cover[k >> 3] & (1 << (k & 7)) and not hidden[k]:
+				left += 1
+		check(left < 150 if n == "jacket" else left > 150, "%s: %d points of the skin left at the neck" % [n, left])
+		f.free()
+
+
 ## Nobody is ever undressed: without clothes, or with pieces the data does not know, there is underwear.
 func test_always_dressed() -> void:
 	for sex in [0.0, 1.0]:
